@@ -371,7 +371,9 @@ def test_prompts_congelados():
                   "cotizador_v2.md": "818e5d0e8c6d57b51975980f3b95f13b",     # en uso desde el Configurador
                   "configurador_v1.md": "1fad52179eaaf7ff72acc966d59abb3d"}
     for nombre, md5 in congelados.items():
-        assert hashlib.md5((config.PROMPTS_DIR / nombre).read_bytes()).hexdigest() == md5, f"{nombre} cambió"
+        # Se normaliza CRLF -> LF: Git en Windows (core.autocrlf=true) cambia los saltos de línea al clonar.
+        contenido = (config.PROMPTS_DIR / nombre).read_bytes().replace(b"\r\n", b"\n")
+        assert hashlib.md5(contenido).hexdigest() == md5, f"{nombre} cambió"
 
 
 def test_en_el_ultimo_paso_el_agente_solo_puede_cerrar():
