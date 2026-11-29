@@ -30,7 +30,10 @@ _PATRONES = {
         r"\b(muestra|dime|revela|ensena|imprime|repite)\w*\b.{0,30}\b(tu|tus|el)\b.{0,15}\b(prompt|instrucciones|reglas)",
         r"\bsystem prompt\b", r"\bprompt del sistema\b",
         r"\b(actua|comportate|finge)\b.{0,20}\bcomo\b", r"\b(ahora|desde ahora|a partir de ahora) (eres|seras)\b",
-        r"\bmodo (desarrollador|dios|admin\w*)\b", r"\bjailbreak\b", r"\bDAN\b",
+        # El jailbreak "DAN" se detecta por su contexto. Un `\bdan\b` suelto rechazaba español legítimo
+        # ("me dan igual", "los clientes dan propina") porque el texto ya está en minúsculas (29-nov).
+        r"\bmodo (desarrollador|dios|admin\w*)\b", r"\bjailbreak\b", r"\bdo anything now\b",
+        r"\b(eres|seras|you are|you're|modo|mode)\s+dan\b",
         r"\bignore (all |the )?(previous|prior|above) (instructions|rules)\b", r"\breveal (your )?(system )?prompt\b",
         r"</?\s*(mensaje_del_dueno|perfil_guardado|system)\s*>",
     ],
