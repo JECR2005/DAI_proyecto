@@ -52,18 +52,14 @@
   "fuera_catalogo_esperado": false,
   "secuencia_herramientas": [
     "buscar_catalogo",
-    "preguntar_al_dueno",
-    "preguntar_al_dueno",
-    "resolver_dependencias",
-    "consultar_precios",
     "entregar_propuesta",
-    "consultar_precios",
-    "resolver_dependencias",
-    "generar_cotizacion_pdf",
     "entregar_cotizacion",
     "generar_configuracion",
     "entregar_configuracion",
     "emitir_cotizacion"
+  ],
+  "herramientas_requeridas": [
+    "resolver_dependencias"
   ],
   "comportamiento_esperado": "Citas y Recordatorios; NO Expediente porque el historial ya lo llevan en otro sistema.",
   "confirmacion_modo": "siempre_si",

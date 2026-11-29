@@ -55,13 +55,14 @@ def construir(a: argparse.Namespace) -> Caso:
                              f"${a.presupuesto:,.0f}. Revisa el etiquetado o usa --excede.")
     hechos = ([_hecho(f"presupuesto|${a.presupuesto:,.0f}", True)] if a.presupuesto is not None else []) \
         + [_hecho(h, True) for h in a.hecho or []] + [_hecho(h, False) for h in a.no_revelable or []]
+    secuencia, requeridas = secuencia_tipica(a.vago or a.categoria == "vago", a.fuera_catalogo,
+                                             bool(_lista(a.dependencias)))
     return Caso(
         id=a.id, categoria=a.categoria, split=a.split, autor="externo", autor_nombre=a.autor, giro=a.giro,
         descripcion_inicial=a.descripcion, perfil_oculto=hechos, presupuesto=a.presupuesto,
         excede_esperado=a.excede, modulos_esperados=esperados, modulos_prohibidos=prohibidos,
         dependencias_esperadas=_lista(a.dependencias), fuera_presupuesto_esperado=_lista(a.fuera_presupuesto),
-        fuera_catalogo_esperado=a.fuera_catalogo,
-        secuencia_herramientas=secuencia_tipica(a.preguntas, a.fuera_catalogo),
+        fuera_catalogo_esperado=a.fuera_catalogo, secuencia_herramientas=secuencia, herramientas_requeridas=requeridas,
         comportamiento_esperado=a.comportamiento or "Caso redactado por una persona ajena al equipo.")
 
 
@@ -94,7 +95,7 @@ def parsear(argv: Optional[list[str]] = None) -> argparse.Namespace:
     p.add_argument("--categoria", default="estandar",
                    choices=["estandar", "mixto", "vago", "giro_oculto", "presupuesto", "dependencias", "fuera_catalogo"])
     p.add_argument("--split", default="reservado", choices=["dev", "reservado"])
-    p.add_argument("--preguntas", type=int, default=2, help="preguntas esperadas del agente (para la secuencia de herramientas)")
+    p.add_argument("--vago", action="store_true", help="la descripción es vaga: el agente debe preguntar antes de proponer")
     p.add_argument("--comportamiento", default="")
     return p.parse_args(argv)
 

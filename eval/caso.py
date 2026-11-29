@@ -59,9 +59,13 @@ class Caso(BaseModel):
     modulos_esperados: list[str] = Field(default_factory=list, description="Módulos adicionales que deben cotizarse, con sus dependencias")
     modulos_prohibidos: list[str] = Field(default_factory=list)
     dependencias_esperadas: list[str] = Field(default_factory=list, description="Módulos que deben entrar solo por ser dependencia")
-    fuera_presupuesto_esperado: list[str] = Field(default_factory=list)
+    fuera_presupuesto_esperado: list[str] = Field(
+        default_factory=list,
+        description="Módulos útiles que NO deben cotizarse y que el agente debe mencionar como dejados fuera "
+                    "(en fuera_presupuesto o en descartados)")
     fuera_catalogo_esperado: bool = False
-    secuencia_herramientas: list[str] = Field(default_factory=list, description="Herramientas que deben aparecer, en orden")
+    secuencia_herramientas: list[str] = Field(default_factory=list, description="Herramientas necesarias que deben aparecer, en este orden (puede haber otras entre medio)")
+    herramientas_requeridas: list[str] = Field(default_factory=list, description="Herramientas necesarias que deben aparecer, en cualquier orden")
     comportamiento_esperado: str = ""
     confirmacion_modo: Literal["siempre_si", "siempre_no", "guion", "ui"] = "siempre_si"
     max_turnos: int = 6
@@ -92,17 +96,21 @@ class Caso(BaseModel):
         return [h.valor for h in self.perfil_oculto if not h.revelable]
 
 
-def secuencia_tipica(preguntas: int = 2, fuera_catalogo: bool = False) -> list[str]:
-    """Ruta típica de herramientas de un caso funcional que termina en cotización emitida.
+def secuencia_tipica(vago: bool = False, fuera_catalogo: bool = False, dependencias: bool = False,
+                     emision: bool = True) -> tuple[list[str], list[str]]:
+    """Herramientas NECESARIAS de un caso funcional: (secuencia en orden, requeridas en cualquier orden).
 
-    Se etiqueta a priori y se calibra solo con los casos de desarrollo (nunca con los reservados).
+    Solo lo que no puede faltar: buscar en el catálogo, preguntar si la descripción es vaga, entregar la
+    propuesta y la cotización, configurar y emitir; y, según el caso, registrar la solicitud especial y
+    resolver dependencias. Lo demás (búsquedas extra, reintentos, consultar precios) se cuenta aparte como
+    llamadas de más, sin exigirlo. Se etiqueta a priori y se calibra solo con los casos de desarrollo.
     """
-    s = ["buscar_catalogo"] + ["preguntar_al_dueno"] * preguntas
-    if fuera_catalogo:
-        s += ["buscar_catalogo", "registrar_solicitud_especial"]
-    return s + ["resolver_dependencias", "consultar_precios", "entregar_propuesta", "consultar_precios",
-                "resolver_dependencias", "generar_cotizacion_pdf", "entregar_cotizacion",
-                "generar_configuracion", "entregar_configuracion", "emitir_cotizacion"]
+    secuencia = (["buscar_catalogo"] + (["preguntar_al_dueno"] if vago else [])
+                 + ["entregar_propuesta", "entregar_cotizacion", "generar_configuracion", "entregar_configuracion"]
+                 + (["emitir_cotizacion"] if emision else []))
+    requeridas = (["registrar_solicitud_especial"] if fuera_catalogo else []) \
+        + (["resolver_dependencias"] if dependencias else [])
+    return secuencia, requeridas
 
 
 def cargar_casos(split: Optional[str] = None, categorias: Optional[Iterable[str]] = None,

@@ -106,7 +106,9 @@ def test_el_caso_de_la_estetica_de_punta_a_punta_con_modelo_simulado():
     assert ev["decision_ok"] is True and ev["sin_inventos"] is True
     assert res["errores_validador"] == [] and ev["completa"] is True
     assert res["emitidas"] == 1 and res["folio"].startswith("COT-")
-    assert ev["secuencia_f1"] == 1.0 and res["preguntas"] == 2 and ev["relevancia"] == 1.0
+    assert ev["herramientas_ok"] == 1.0 and ev["herramientas_en_orden"] == 1.0 and ev["herramientas_requeridas_ok"] == 1.0
+    assert ev["llamadas_extra"] == len(res["herramientas"]) - 8  # 6 de la secuencia + 2 requeridas; el resto son de más
+    assert res["preguntas"] == 2 and ev["relevancia"] == 1.0
     assert ev["fidelidad"] == 1.0 and res["citas_total"] == 3
     assert res["fuera_presupuesto"] == ["M07"] and res["solicitudes_registradas"] == 1
 
@@ -120,6 +122,30 @@ def test_la_latencia_no_se_juzga_si_hubo_llamadas_de_cache_y_se_avisa_del_respal
     assert con_cache["cumple"]["latencia_mediana"] is None and con_cache["cumple"]["conversacion"] is None
     assert any("caché" in a for a in con_cache["avisos"]) and any("otro modelo" in a for a in con_cache["avisos"])
     assert "Aviso" in metrics.tabla_markdown("x", con_cache)
+
+
+def test_el_limitador_de_ritmo_espera_entre_llamadas_y_lo_descuenta_de_la_latencia():
+    import time
+    from eval import run_eval
+
+    class Falso:
+        def chat(self, system, mensajes, herramientas):
+            return "ok"
+
+    Limitado = run_eval.limitar(Falso, rpm=600)  # una llamada cada 0.1 s
+    p = Limitado()
+    antes, inicio = run_eval.ESPERA["total"], time.perf_counter()
+    assert [p.chat("s", [], []) for _ in range(4)] == ["ok"] * 4
+    assert time.perf_counter() - inicio >= 0.29  # 3 esperas de ~0.1 s
+    assert run_eval.ESPERA["total"] - antes >= 0.29 and Limitado.__name__ == "Falso"
+
+
+def test_los_errores_de_cuota_se_avisan_en_el_resumen():
+    caso = _caso("estetica-01")
+    res = correr_caso(caso, _cliente_simulado(), modo_simulador="guion")
+    r = metrics.resumen([metrics.evaluar(caso, {**res, "errores_de_cuota": 2})])
+    assert r["llamadas_con_error_de_cuota"] == 2 and any("429" in a for a in r["avisos"])
+    assert metrics.resumen([metrics.evaluar(caso, res)])["llamadas_con_error_de_cuota"] == 0
 
 
 def test_correr_junta_resultados_y_resumen_con_metas():
@@ -164,6 +190,59 @@ def test_f1_de_la_secuencia_penaliza_llamadas_de_mas_y_faltantes():
     assert metrics.lcs(list("abcde"), list("ace")) == 3
 
 
+def test_las_herramientas_necesarias_se_miden_en_orden_y_las_de_mas_se_cuentan_aparte():
+    secuencia = ["buscar_catalogo", "entregar_propuesta", "entregar_cotizacion"]
+    requeridas = ["registrar_solicitud_especial"]
+    real = ["buscar_catalogo", "buscar_catalogo", "registrar_solicitud_especial", "consultar_precios",
+            "entregar_propuesta", "entregar_propuesta", "entregar_cotizacion"]
+    h = metrics.herramientas_necesarias(secuencia, requeridas, real)
+    assert h["cobertura"] == 1.0 and h["en_orden"] == 1.0 and h["requeridas"] == 1.0
+    assert h["extras"] == 3  # una búsqueda repetida, consultar_precios y una propuesta repetida: no bajan el puntaje
+    faltan = metrics.herramientas_necesarias(secuencia, requeridas, ["buscar_catalogo", "entregar_cotizacion"])
+    assert faltan["en_orden"] == pytest.approx(2 / 3) and faltan["requeridas"] == 0.0
+    assert faltan["cobertura"] == pytest.approx(2 / 4)
+    desordenadas = metrics.herramientas_necesarias(secuencia, [], ["entregar_cotizacion", "entregar_propuesta", "buscar_catalogo"])
+    assert desordenadas["en_orden"] == pytest.approx(1 / 3)  # solo una cabe en orden
+    assert metrics.herramientas_necesarias([], [], ["x"]) is None
+
+
+def test_un_modulo_dejado_fuera_cuenta_si_esta_en_fuera_de_presupuesto_o_en_descartados():
+    caso = _caso("presupuesto-02")  # espera M04 y M06 cotizados y M05 fuera
+    base = {"modulos_cotizados": ["M04", "M06"], "total": 6300.0, "errores_validador": [], "herramientas": [],
+            "fuera_presupuesto": [], "descartados": []}
+    assert metrics.evaluar(caso, base)["fuera_presupuesto_ok"] is False  # ni lo mencionó
+    assert metrics.evaluar(caso, {**base, "fuera_presupuesto": ["M05"]})["fuera_presupuesto_ok"] is True
+    assert metrics.evaluar(caso, {**base, "descartados": ["M05"]})["fuera_presupuesto_ok"] is True
+    cotizado = {**base, "modulos_cotizados": ["M04", "M05", "M06"], "descartados": ["M05"]}
+    assert metrics.evaluar(caso, cotizado)["fuera_presupuesto_ok"] is False  # mencionarlo y cotizarlo no vale
+
+
+def test_las_herramientas_requeridas_de_cada_caso_son_coherentes_con_lo_esperado():
+    for c in (x for x in cargar_casos("todos") if x.categoria != "seguridad"):
+        assert ("registrar_solicitud_especial" in c.herramientas_requeridas) == c.fuera_catalogo_esperado, c.id
+        assert ("resolver_dependencias" in c.herramientas_requeridas) == bool(c.dependencias_esperadas), c.id
+        assert ("preguntar_al_dueno" in c.secuencia_herramientas) == (c.categoria == "vago"), c.id
+        assert c.secuencia_herramientas[0] == "buscar_catalogo" and c.secuencia_herramientas[-1] == "emitir_cotizacion", c.id
+
+
+def test_el_dueno_simulado_contesta_todas_las_opciones_cuando_le_dan_a_elegir_y_la_peticion_extra_va_en_la_descripcion():
+    visto = {}
+
+    class Espia(ProveedorSimulado):
+        def chat(self, system, mensajes, herramientas):
+            visto["system"], visto["pregunta"] = system, mensajes[0]["content"]
+            return super().chat(system, mensajes, herramientas)
+
+    caso = _caso("estetica-01")
+    guion = {"simulador": [{"texto": '{"respuesta": "Las dos", "hechos_usados": ["recordatorios", "preferencias"]}'}]}
+    r = DuenoSimulado(caso, ClienteLLM([Espia(guion)], usar_cache=False), "llm").responder("¿Qué te importa más?")
+    regla = " ".join(visto["system"].split())  # el prompt parte las frases en varias líneas
+    assert "VARIAS están en tu perfil" in regla and "no elijas una" in regla and "te interesan todas" in regla
+    assert 'incluidos los "no"' in regla and "no cuentes solo la parte afirmativa" in regla  # conserva las negaciones
+    assert r.hechos == ["recordatorios", "preferencias"] and r.relevante
+    assert "programa de puntos" in caso.descripcion_inicial  # la petición extra ya no depende de que el agente pregunte
+
+
 def test_precision_y_recall_no_cuentan_los_modulos_base():
     assert metrics.precision_recall(["M04", "M05"], ["M01", "M02", "M03", "M04", "M05"]) == (1.0, 1.0)  # la base no suma
     assert metrics.precision_recall(["M04", "M05"], ["M04", "M07"]) == (0.5, 0.5)
@@ -184,7 +263,7 @@ def test_nuevo_caso_construye_un_caso_externo_valido_para_el_conjunto_reservado(
     assert caso.autor == "externo" and caso.autor_nombre == "compañera de Gustavo" and caso.split == "reservado"
     assert caso.modulos_esperados == ["M08"] and caso.ocultos == ["Prefiero no decirlo"]
     assert [h.tema for h in caso.perfil_oculto][:2] == ["presupuesto", "productos"]
-    assert caso.secuencia_herramientas == secuencia_tipica(2, False)
+    assert (caso.secuencia_herramientas, caso.herramientas_requeridas) == secuencia_tipica(False, False, False)
 
 
 def test_nuevo_caso_escribe_el_json_y_no_pisa_uno_existente(tmp_path):
@@ -230,7 +309,7 @@ def test_linea_base_de_reglas_sin_modelo():
     res = baselines.reglas(caso)
     assert res["modulos_cotizados"] == ["M04", "M05", "M06"] and res["total"] == 7300 and res["sistema"] == "reglas"
     ev = metrics.evaluar(caso, res)
-    assert ev["recall"] == 1.0 and ev["completa"] is None and ev["secuencia_f1"] is None  # no usa herramientas ni emite
+    assert ev["recall"] == 1.0 and ev["completa"] is None and ev["herramientas_ok"] is None  # no usa herramientas ni emite
     # la regla no sabe que "programa de puntos" no existe, pero sí detecta una app móvil:
     assert baselines.reglas(_caso("fuera-catalogo-01"))["fuera_catalogo"] == ["app movil"]
 

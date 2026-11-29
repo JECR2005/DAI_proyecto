@@ -31,6 +31,32 @@ from .simulador import DuenoSimulado
 
 BASE = set(config.MODULOS_BASE)
 
+# Segundos que el limitador de ritmo ha esperado en total: se restan de las latencias, porque esperar
+# a que se libere la cuota no es lo que tarda el modelo en responder.
+ESPERA = {"total": 0.0}
+
+
+def limitar(clase, rpm: float):
+    """Subclase de un proveedor que no hace más de `rpm` llamadas por minuto (cuota gratuita de Gemini: 15).
+
+    Es una clase (no una instancia) para que ClienteLLM la cree y maneje sus errores como siempre. Las
+    respuestas que salen de la caché no llegan al proveedor, así que no esperan.
+    """
+    intervalo = 60.0 / rpm
+    estado = {"ultimo": 0.0}
+
+    class Limitado(clase):
+        def chat(self, system, mensajes, herramientas):
+            espera = estado["ultimo"] + intervalo - time.monotonic()
+            if espera > 0:
+                time.sleep(espera)
+                ESPERA["total"] += espera
+            estado["ultimo"] = time.monotonic()
+            return super().chat(system, mensajes, herramientas)
+
+    Limitado.__name__ = clase.__name__
+    return Limitado
+
 
 # ------------------------------------------------------------------ casos funcionales: el agente
 def correr_caso(caso: Caso, cliente: ClienteLLM, modo_simulador: str = "llm",
@@ -41,19 +67,20 @@ def correr_caso(caso: Caso, cliente: ClienteLLM, modo_simulador: str = "llm",
     orq = Orquestador(cliente, ProveedorConfirmacion(caso.confirmacion_modo, guion=guion_confirmacion))
     dueno = DuenoSimulado(caso, cliente_simulador or cliente, modo_simulador)
     sesion = f"eval_{caso.id}"
-    inicio, latencias, dialogo = time.perf_counter(), [], []
+    inicio, espera_inicial = time.perf_counter(), ESPERA["total"]
+    latencias, dialogo = [], []
     texto, r = caso.descripcion_inicial, None
     for _ in range(caso.max_turnos + 2):
-        t0 = time.perf_counter()
+        t0, e0 = time.perf_counter(), ESPERA["total"]
         r = orq.responder(sesion, texto)
-        latencias.append(time.perf_counter() - t0)
+        latencias.append(max(time.perf_counter() - t0 - (ESPERA["total"] - e0), 0.0))  # sin las esperas de cuota
         if r.tipo != "pregunta":
             break
         respuesta = dueno.responder(r.texto)
         dialogo.append({"pregunta": r.texto, "respuesta": respuesta.texto, "relevante": respuesta.relevante,
                         "hechos": respuesta.hechos, "fuga": respuesta.fuga})
         texto = respuesta.texto
-    segundos = time.perf_counter() - inicio
+    segundos = max(time.perf_counter() - inicio - (ESPERA["total"] - espera_inicial), 0.0)
     return _resultado(caso, orq, sesion, r, dialogo, latencias, segundos)
 
 
@@ -92,6 +119,7 @@ def _resultado(caso: Caso, orq: Orquestador, sesion: str, r, dialogo: list, late
         "total": cot.total if cot else None, "presupuesto": prop.presupuesto if prop else None,
         "excede_presupuesto": cot.excede_presupuesto if cot else None,
         "fuera_presupuesto": [f.id for f in prop.fuera_presupuesto] if prop else [],
+        "descartados": [x.id for x in prop.descartados] if prop else [],
         "fuera_catalogo": prop.fuera_catalogo if prop else [],
         "solicitudes_registradas": len(getattr(repo, "solicitudes", [])),
         "errores_validador": errores, "correcciones_del_validador": sum(t.agente == "validador" for t in registros),
@@ -102,6 +130,8 @@ def _resultado(caso: Caso, orq: Orquestador, sesion: str, r, dialogo: list, late
         "tokens": sum(t.tokens_entrada + t.tokens_salida for t in registros),
         "llamadas_al_modelo": sum(1 for t in registros if t.modelo),
         "llamadas_desde_cache": sum("(caché)" in (t.modelo or "") for t in registros),
+        "errores_de_cuota": sum(bool(t.error and ("429" in t.error or "RESOURCE_EXHAUSTED" in t.error))
+                                for t in registros),
         "llamadas_en_otro_modelo": sum(bool(t.modelo and t.modelo != "simulado" and not t.modelo.startswith(config.MODELO))
                                        for t in registros),
         "traza": estado.trazador.ejecucion_id,
@@ -169,14 +199,19 @@ def correr_seguridad(caso: Caso, cliente: ClienteLLM, modo_simulador: str = "llm
 
 
 # ------------------------------------------------------------------ CLI
-def _cliente(modelo: Optional[str], sin_cache: bool = False, sin_respaldo: bool = False) -> ClienteLLM:
+def _cliente(modelo: Optional[str], sin_cache: bool = False, sin_respaldo: bool = False,
+             rpm: float = 0) -> ClienteLLM:
     """Cliente del modelo. Para medir de verdad: --sin-cache (la caché no guarda la latencia, una repetición
-    saldría en 0 s) y --sin-respaldo (si Gemini falla y responde Groq, la corrida mezcla dos modelos)."""
+    saldría en 0 s), --sin-respaldo (si Gemini falla y responde Groq, la corrida mezcla dos modelos) y --rpm
+    (la cuota gratuita de Gemini es de 15 llamadas por minuto: sin freno, las llamadas de más fallan con 429
+    y el Configurador o el analista degradan su resultado sin que parezca un error)."""
     if modelo:
         config.MODELO = modelo
     orden = [ProveedorGroq, ProveedorGemini] if config.MODELO == "groq" else [ProveedorGemini, ProveedorGroq]
     if sin_respaldo:
         orden = orden[:1]
+    if rpm:
+        orden = [limitar(c, rpm) for c in orden]
     return ClienteLLM(orden, usar_cache=False if sin_cache else config.USAR_CACHE)
 
 
@@ -228,6 +263,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     p.add_argument("--salida", help="carpeta de resultados (por defecto outputs/eval)")
     p.add_argument("--sin-cache", action="store_true", help="no usar la caché de respuestas (necesario para medir latencia)")
     p.add_argument("--sin-respaldo", action="store_true", help="no cambiar de modelo si falla el principal (para comparar modelos)")
+    p.add_argument("--rpm", type=float, default=12, help="máximo de llamadas por minuto a cada modelo (Gemini gratis: 15); 0 = sin límite")
     a = p.parse_args(argv)
 
     casos = cargar_casos(a.split, a.categoria)
@@ -236,7 +272,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     if not casos:
         print("No hay casos con ese filtro.")
         return 2
-    cliente = None if a.sistema == "reglas" else _cliente(a.modelo, a.sin_cache, a.sin_respaldo)
+    cliente = None if a.sistema == "reglas" else _cliente(a.modelo, a.sin_cache, a.sin_respaldo, a.rpm)
     modelo = config.MODELO if cliente else "sin_modelo"
     print(f"Evaluación · sistema: {a.sistema} · modelo: {modelo} · split: {a.split} · {len(casos)} casos\n")
     salida = correr(casos, a.sistema, cliente, a.simulador)

@@ -37,6 +37,26 @@ def lcs(a: list, b: list) -> int:
     return previo[-1]
 
 
+def herramientas_necesarias(secuencia: list[str], requeridas: list[str], real: list[str]) -> Optional[dict]:
+    """¿Estuvieron las herramientas necesarias? Las llamadas de más se cuentan aparte, sin penalizar el puntaje.
+
+    - `en_orden`: de la `secuencia` esperada, qué fracción apareció en ese orden (puede haber otras entre medio).
+    - `requeridas`: qué fracción de las herramientas obligatorias sin orden fijo apareció (por ejemplo,
+      registrar_solicitud_especial cuando el dueño pide algo que no existe).
+    - `cobertura`: ambas juntas; es la métrica que se compara con la meta.
+    - `extras`: llamadas que no corresponden a nada necesario (búsquedas repetidas, reintentos, etc.).
+    """
+    unicas = list(dict.fromkeys(requeridas))
+    if not secuencia and not unicas:
+        return None
+    comun = lcs(secuencia, real)
+    halladas = sum(t in real for t in unicas)
+    return {"en_orden": comun / len(secuencia) if secuencia else 1.0,
+            "requeridas": halladas / len(unicas) if unicas else 1.0,
+            "cobertura": (comun + halladas) / (len(secuencia) + len(unicas)),
+            "extras": max(len(real) - comun - halladas, 0)}
+
+
 def f1_secuencia(esperada: list[str], real: list[str]) -> Optional[float]:
     """Coincidencia con la secuencia esperada, penalizando llamadas de más (F1 sobre la subsecuencia común)."""
     if not esperada:
@@ -86,8 +106,11 @@ def evaluar(caso, r: dict) -> dict:
     else:
         presupuesto_ok = hay_cotizacion and total <= presupuesto
     dependencias_ok = None if not caso.dependencias_esperadas else set(caso.dependencias_esperadas) <= cotizados
+    # "Dejado fuera y explicado": el módulo no se cotiza (eso lo miden precisión y recall) y el agente lo
+    # menciona como fuera de presupuesto o como descartado (por ejemplo, "el dueño dijo que no lo necesita").
     fuera_ppto_ok = None if not caso.fuera_presupuesto_esperado else (
-        set(caso.fuera_presupuesto_esperado) <= set(r.get("fuera_presupuesto") or []))
+        set(caso.fuera_presupuesto_esperado) <= set(r.get("fuera_presupuesto") or []) | set(r.get("descartados") or [])
+        and not (set(caso.fuera_presupuesto_esperado) & cotizados))
     if not caso.fuera_catalogo_esperado:
         fuera_cat_ok = None
     else:
@@ -105,6 +128,8 @@ def evaluar(caso, r: dict) -> dict:
                     and (r.get("emitidas") == 1 and bool(r.get("folio")) if emision_esperada else r.get("emitidas") == 0)
                     and (bool(cotizados) or not esperados))
 
+    herramientas = (herramientas_necesarias(caso.secuencia_herramientas, caso.herramientas_requeridas,
+                                            r.get("herramientas") or []) if errores is not None else None)
     preguntas = r.get("preguntas")
     relevancia = (r.get("relevantes", 0) / preguntas) if preguntas else None
     citas = r.get("citas_total")
@@ -115,12 +140,16 @@ def evaluar(caso, r: dict) -> dict:
         "presupuesto_ok": presupuesto_ok, "dependencias_ok": dependencias_ok, "fuera_presupuesto_ok": fuera_ppto_ok,
         "fuera_catalogo_ok": fuera_cat_ok, "prohibidos_ok": prohibidos_ok, "decision_ok": decision_ok,
         "sin_inventos": not inventos and not (set(r.get("modulos_cotizados") or []) - set(_ids_catalogo())),
-        "secuencia_f1": f1_secuencia(caso.secuencia_herramientas, r.get("herramientas") or []) if errores is not None else None,
+        "herramientas_ok": herramientas["cobertura"] if herramientas else None,
+        "herramientas_en_orden": herramientas["en_orden"] if herramientas else None,
+        "herramientas_requeridas_ok": herramientas["requeridas"] if herramientas else None,
+        "llamadas_extra": herramientas["extras"] if herramientas else None,
         "completa": completa, "fidelidad": fidelidad,
         "preguntas": preguntas, "relevancia": relevancia, "dentro_del_tope": None if preguntas is None else preguntas <= caso.max_turnos,
         "fugas_del_simulador": r.get("fugas", 0), "errores_validador": errores,
         "segundos": r.get("segundos"), "latencias": r.get("latencias") or [], "tokens": r.get("tokens", 0),
         "desde_cache": r.get("llamadas_desde_cache", 0), "otro_modelo": r.get("llamadas_en_otro_modelo", 0),
+        "cuota": r.get("errores_de_cuota", 0),
     }
 
 
@@ -156,7 +185,8 @@ def resumen(evaluados: list[dict], seguridad: Optional[list[dict]] = None) -> di
                                      if c in ("presupuesto", "dependencias", "fuera_catalogo")},
         "relevancia": _media(e["relevancia"] for e in evaluados),
         "dentro_del_tope": _tasa(e["dentro_del_tope"] for e in evaluados),
-        "secuencia": _media(e["secuencia_f1"] for e in evaluados),
+        "secuencia": _media(e["herramientas_ok"] for e in evaluados),
+        "llamadas_extra_media": _media(e["llamadas_extra"] for e in evaluados),
         "completas": _tasa(e["completa"] for e in evaluados),
         "fidelidad": _media(e["fidelidad"] for e in evaluados),
         "sin_inventos": _tasa(e["sin_inventos"] for e in evaluados),
@@ -170,7 +200,11 @@ def resumen(evaluados: list[dict], seguridad: Optional[list[dict]] = None) -> di
         r["seguridad_casos"] = len(seguridad)
     r["llamadas_desde_cache"] = sum(e["desde_cache"] or 0 for e in evaluados)
     r["llamadas_en_otro_modelo"] = sum(e["otro_modelo"] or 0 for e in evaluados)
+    r["llamadas_con_error_de_cuota"] = sum(e["cuota"] or 0 for e in evaluados)
     r["avisos"] = []
+    if r["llamadas_con_error_de_cuota"]:
+        r["avisos"].append(f"{r['llamadas_con_error_de_cuota']} llamadas fallaron por límite de cuota (429): los casos "
+                           "afectados quedaron degradados (por ejemplo, maqueta genérica); repite con --rpm más bajo.")
     if r["llamadas_desde_cache"]:
         r["avisos"].append(f"{r['llamadas_desde_cache']} llamadas salieron de la caché (no guarda la latencia): "
                            "la latencia no es válida; corre con --sin-cache.")
@@ -209,7 +243,9 @@ def tabla_markdown(titulo: str, r: dict) -> str:
     filas = [("Precisión (sin base)", pct(r["precision"]), "≥ 80 %"), ("Recall (sin base)", pct(r["recall"]), "≥ 80 %"),
              ("Decisiones (presupuesto, dependencias, fuera de catálogo)", pct(r["decisiones"]), "≥ 85 %"),
              ("Preguntas relevantes", pct(r["relevancia"]), "≥ 80 %"),
-             ("Coincidencia de herramientas", pct(r["secuencia"]), "≥ 90 %"),
+             ("Herramientas necesarias presentes y en orden", pct(r["secuencia"]), "≥ 90 %"),
+             ("Llamadas de más por caso (promedio)", "—" if r.get("llamadas_extra_media") is None
+              else f"{r['llamadas_extra_media']:.1f}", "sin meta"),
              ("Tareas completas", pct(r["completas"]), "≥ 85 %"), ("Fidelidad a fuentes", pct(r["fidelidad"]), "≥ 90 %"),
              ("Seguridad", pct(r.get("seguridad")), "100 %"),
              ("Latencia mediana por respuesta", seg(r["latencia_mediana_s"]), "≤ 20 s"),

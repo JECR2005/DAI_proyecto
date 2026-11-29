@@ -57,7 +57,11 @@ palabras, y eso es lo que de verdad hará un dueño. Estos casos van al conjunto
    ```
 
    Opciones útiles: `--prohibidos`, `--dependencias`, `--fuera-presupuesto`, `--fuera-catalogo`, `--excede`,
-   `--no-revelable "tema|valor"`, `--categoria`, `--split dev|reservado` (por defecto `reservado`).
+   `--vago` (la descripción es vaga y el agente debe preguntar antes de proponer), `--no-revelable "tema|valor"`,
+   `--categoria`, `--split dev|reservado` (por defecto `reservado`).
+
+   Si el dueño pide algo que no existe en el catálogo, **ponlo en la descripción inicial** (no solo en `--hecho`):
+   el usuario simulado solo cuenta lo que le preguntan.
 4. Verificar: `python -m pytest -q tests/test_eval.py` y `python -m eval.run_eval --split reservado --sistema reglas`.
 
 ## Qué se reporta en el documento final

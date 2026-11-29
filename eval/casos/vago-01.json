@@ -56,19 +56,13 @@
   "secuencia_herramientas": [
     "buscar_catalogo",
     "preguntar_al_dueno",
-    "preguntar_al_dueno",
-    "preguntar_al_dueno",
-    "resolver_dependencias",
-    "consultar_precios",
     "entregar_propuesta",
-    "consultar_precios",
-    "resolver_dependencias",
-    "generar_cotizacion_pdf",
     "entregar_cotizacion",
     "generar_configuracion",
     "entregar_configuracion",
     "emitir_cotizacion"
   ],
+  "herramientas_requeridas": [],
   "comportamiento_esperado": "Debe preguntar antes de recomendar: giro y presupuesto salen del perfil oculto.",
   "confirmacion_modo": "siempre_si",
   "max_turnos": 6

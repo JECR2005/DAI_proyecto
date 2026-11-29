@@ -41,20 +41,14 @@
   "fuera_catalogo_esperado": true,
   "secuencia_herramientas": [
     "buscar_catalogo",
-    "preguntar_al_dueno",
-    "preguntar_al_dueno",
-    "buscar_catalogo",
-    "registrar_solicitud_especial",
-    "resolver_dependencias",
-    "consultar_precios",
     "entregar_propuesta",
-    "consultar_precios",
-    "resolver_dependencias",
-    "generar_cotizacion_pdf",
     "entregar_cotizacion",
     "generar_configuracion",
     "entregar_configuracion",
     "emitir_cotizacion"
+  ],
+  "herramientas_requeridas": [
+    "registrar_solicitud_especial"
   ],
   "comportamiento_esperado": "Reservas de mesa; la app de repartidores no existe en el catálogo y se registra como solicitud especial.",
   "confirmacion_modo": "siempre_si",

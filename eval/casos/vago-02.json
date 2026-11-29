@@ -51,19 +51,13 @@
   "secuencia_herramientas": [
     "buscar_catalogo",
     "preguntar_al_dueno",
-    "preguntar_al_dueno",
-    "preguntar_al_dueno",
-    "resolver_dependencias",
-    "consultar_precios",
     "entregar_propuesta",
-    "consultar_precios",
-    "resolver_dependencias",
-    "generar_cotizacion_pdf",
     "entregar_cotizacion",
     "generar_configuracion",
     "entregar_configuracion",
     "emitir_cotizacion"
   ],
+  "herramientas_requeridas": [],
   "comportamiento_esperado": "Consultorio dental: se parece al giro consultorio; Citas, Recordatorios y Expediente.",
   "confirmacion_modo": "siempre_si",
   "max_turnos": 6

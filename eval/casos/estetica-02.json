@@ -55,19 +55,13 @@
   "fuera_catalogo_esperado": false,
   "secuencia_herramientas": [
     "buscar_catalogo",
-    "preguntar_al_dueno",
-    "preguntar_al_dueno",
-    "resolver_dependencias",
-    "consultar_precios",
     "entregar_propuesta",
-    "consultar_precios",
-    "resolver_dependencias",
-    "generar_cotizacion_pdf",
     "entregar_cotizacion",
     "generar_configuracion",
     "entregar_configuracion",
     "emitir_cotizacion"
   ],
+  "herramientas_requeridas": [],
   "comportamiento_esperado": "Citas, Recordatorios y Expediente dentro del presupuesto; sin Inventario ni Catálogo porque no vende productos.",
   "confirmacion_modo": "siempre_si",
   "max_turnos": 6
