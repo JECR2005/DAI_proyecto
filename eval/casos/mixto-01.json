@@ -1,0 +1,81 @@
+{
+  "id": "mixto-01",
+  "categoria": "mixto",
+  "split": "reservado",
+  "autor": "equipo",
+  "giro": "veterinaria o consultorio",
+  "descripcion_inicial": "Tengo una veterinaria y además vendo alimento y accesorios para mascotas. Agendo consultas por teléfono y quiero ordenar todo. Presupuesto de $12,000.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$12,000",
+      "revelable": true
+    },
+    {
+      "tema": "consultas",
+      "valor": "Unas 10 consultas al día.",
+      "revelable": true
+    },
+    {
+      "tema": "agenda_en_linea",
+      "valor": "Quiero que los dueños agenden en línea y reciban aviso de vacunas.",
+      "revelable": true
+    },
+    {
+      "tema": "inventario",
+      "valor": "Sí, necesito controlar el inventario del alimento.",
+      "revelable": true
+    },
+    {
+      "tema": "catalogo",
+      "valor": "Quiero mostrar mis productos en la página.",
+      "revelable": true
+    },
+    {
+      "tema": "historial",
+      "valor": "El historial clínico ya lo llevo en papel y no es prioridad.",
+      "revelable": true
+    },
+    {
+      "tema": "pedidos",
+      "valor": "No quiero pedidos en línea por ahora.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 12000,
+  "modulos_esperados": [
+    "M04",
+    "M05",
+    "M07",
+    "M08"
+  ],
+  "modulos_prohibidos": [
+    "M06",
+    "M09",
+    "M10",
+    "M11",
+    "M12"
+  ],
+  "dependencias_esperadas": [],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": false,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "preguntar_al_dueno",
+    "preguntar_al_dueno",
+    "preguntar_al_dueno",
+    "resolver_dependencias",
+    "consultar_precios",
+    "entregar_propuesta",
+    "consultar_precios",
+    "resolver_dependencias",
+    "generar_cotizacion_pdf",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "comportamiento_esperado": "Combina módulos de veterinaria (Citas, Recordatorios) y de tienda (Inventario, Catálogo).",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}

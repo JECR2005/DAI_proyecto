@@ -1,0 +1,74 @@
+{
+  "id": "estetica-02",
+  "categoria": "estandar",
+  "split": "reservado",
+  "autor": "equipo",
+  "giro": "estética infantil",
+  "descripcion_inicial": "Soy dueña de una estética para niños y atiendo sola. Mis clientes me escriben por WhatsApp para pedir cita y quisiera llevar mejor el control de cada niño. Tengo $7,500.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$7,500",
+      "revelable": true
+    },
+    {
+      "tema": "cortes_por_dia",
+      "valor": "Unos 8 cortes al día.",
+      "revelable": true
+    },
+    {
+      "tema": "agenda_en_linea",
+      "valor": "Sí, me gustaría que los papás agendaran solos desde su celular.",
+      "revelable": true
+    },
+    {
+      "tema": "recordatorios",
+      "valor": "Sí, me serviría avisarles cuando ya toca el siguiente corte.",
+      "revelable": true
+    },
+    {
+      "tema": "historial",
+      "valor": "Quiero guardar qué corte le gusta a cada niño y si le da miedo la máquina.",
+      "revelable": true
+    },
+    {
+      "tema": "productos",
+      "valor": "No vendo productos, solo cortes.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 7500,
+  "modulos_esperados": [
+    "M04",
+    "M05",
+    "M06"
+  ],
+  "modulos_prohibidos": [
+    "M07",
+    "M08",
+    "M10",
+    "M11",
+    "M12"
+  ],
+  "dependencias_esperadas": [],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": false,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "preguntar_al_dueno",
+    "preguntar_al_dueno",
+    "resolver_dependencias",
+    "consultar_precios",
+    "entregar_propuesta",
+    "consultar_precios",
+    "resolver_dependencias",
+    "generar_cotizacion_pdf",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "comportamiento_esperado": "Citas, Recordatorios y Expediente dentro del presupuesto; sin Inventario ni Catálogo porque no vende productos.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}

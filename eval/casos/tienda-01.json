@@ -1,0 +1,68 @@
+{
+  "id": "tienda-01",
+  "categoria": "estandar",
+  "split": "dev",
+  "autor": "equipo",
+  "giro": "ferretería o tienda",
+  "descripcion_inicial": "Tengo una ferretería de barrio. El inventario lo llevo en Excel y muchos clientes me preguntan por WhatsApp si tengo algo. Quisiera que pudieran ver mis productos y pedir en línea. Tengo $9,000.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$9,000",
+      "revelable": true
+    },
+    {
+      "tema": "productos",
+      "valor": "Manejo como 600 productos.",
+      "revelable": true
+    },
+    {
+      "tema": "entrega",
+      "valor": "Los pedidos los recogen en la tienda o los entrego cerca.",
+      "revelable": true
+    },
+    {
+      "tema": "citas",
+      "valor": "No doy citas ni reservaciones.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 9000,
+  "modulos_esperados": [
+    "M07",
+    "M08",
+    "M09"
+  ],
+  "modulos_prohibidos": [
+    "M04",
+    "M10",
+    "M11"
+  ],
+  "dependencias_esperadas": [
+    "M08"
+  ],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": false,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "preguntar_al_dueno",
+    "preguntar_al_dueno",
+    "resolver_dependencias",
+    "consultar_precios",
+    "entregar_propuesta",
+    "consultar_precios",
+    "resolver_dependencias",
+    "generar_cotizacion_pdf",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "comportamiento_esperado": "Inventario, Catálogo en línea y Pedidos en línea (que requiere el Catálogo).",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6,
+  "guion": [
+    "Manejo como 600 productos. Los pedidos los recogen en la tienda o los entrego cerca.",
+    "No doy citas ni reservaciones."
+  ]
+}

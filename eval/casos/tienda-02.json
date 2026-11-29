@@ -1,0 +1,62 @@
+{
+  "id": "tienda-02",
+  "categoria": "estandar",
+  "split": "reservado",
+  "autor": "equipo",
+  "giro": "ferretería o tienda",
+  "descripcion_inicial": "Tengo una tienda de abarrotes. Mis clientes siempre me preguntan por WhatsApp si tengo tal producto y quiero mostrar lo que vendo en una página. Tengo $5,000.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$5,000",
+      "revelable": true
+    },
+    {
+      "tema": "productos",
+      "valor": "Unos 300 productos.",
+      "revelable": true
+    },
+    {
+      "tema": "inventario",
+      "valor": "El inventario lo llevo en Excel y por ahora no me urge cambiarlo.",
+      "revelable": true
+    },
+    {
+      "tema": "pedidos",
+      "valor": "No quiero pedidos en línea, solo que vean qué tengo.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 5000,
+  "modulos_esperados": [
+    "M08"
+  ],
+  "modulos_prohibidos": [
+    "M04",
+    "M09",
+    "M10",
+    "M11",
+    "M12"
+  ],
+  "dependencias_esperadas": [],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": false,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "preguntar_al_dueno",
+    "preguntar_al_dueno",
+    "resolver_dependencias",
+    "consultar_precios",
+    "entregar_propuesta",
+    "consultar_precios",
+    "resolver_dependencias",
+    "generar_cotizacion_pdf",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "comportamiento_esperado": "Solo Catálogo en línea: Pedidos e Inventario no son lo que pide y Pedidos no cabría.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}

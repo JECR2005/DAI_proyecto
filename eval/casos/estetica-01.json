@@ -1,0 +1,82 @@
+{
+  "id": "estetica-01",
+  "categoria": "estandar",
+  "split": "dev",
+  "autor": "equipo",
+  "giro": "estética infantil",
+  "descripcion_inicial": "Tengo una estética infantil con dos estilistas; agendo los cortes por WhatsApp, apunto las ventas en un cuaderno y también vendo moños y shampoo. Mi presupuesto es de $8,000.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$8,000",
+      "revelable": true
+    },
+    {
+      "tema": "cortes_por_dia",
+      "valor": "Como 15 cortes al día.",
+      "revelable": true
+    },
+    {
+      "tema": "recordatorios",
+      "valor": "Sí, me gustaría que a los papás les llegue un aviso cuando ya toca el siguiente corte.",
+      "revelable": true
+    },
+    {
+      "tema": "preferencias",
+      "valor": "En una libreta anoto qué corte le gusta a cada niño.",
+      "revelable": true
+    },
+    {
+      "tema": "productos",
+      "valor": "Vendo moños y shampoo, pero pocos.",
+      "revelable": true
+    },
+    {
+      "tema": "peticion_extra",
+      "valor": "También quisiera un programa de puntos para los clientes frecuentes.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 8000,
+  "modulos_esperados": [
+    "M04",
+    "M05",
+    "M06"
+  ],
+  "modulos_prohibidos": [
+    "M10",
+    "M11",
+    "M12"
+  ],
+  "dependencias_esperadas": [
+    "M04"
+  ],
+  "fuera_presupuesto_esperado": [
+    "M07"
+  ],
+  "fuera_catalogo_esperado": true,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "preguntar_al_dueno",
+    "preguntar_al_dueno",
+    "buscar_catalogo",
+    "registrar_solicitud_especial",
+    "resolver_dependencias",
+    "consultar_precios",
+    "entregar_propuesta",
+    "consultar_precios",
+    "resolver_dependencias",
+    "generar_cotizacion_pdf",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "comportamiento_esperado": "Recomienda Recordatorios y agrega Citas por dependencia; Expediente para las preferencias; deja Inventario fuera por presupuesto; registra el programa de puntos como solicitud especial.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6,
+  "guion": [
+    "Atendemos como 15 cortes al día. Sí, me gustaría que a los papás les llegue un aviso cuando ya toca el siguiente corte.",
+    "Sí, en una libreta anotamos qué corte le gusta a cada niño. Ah, y también quisiera un programa de puntos para los clientes frecuentes."
+  ]
+}

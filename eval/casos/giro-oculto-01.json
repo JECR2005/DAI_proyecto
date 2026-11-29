@@ -1,0 +1,67 @@
+{
+  "id": "giro-oculto-01",
+  "categoria": "giro_oculto",
+  "split": "reservado",
+  "autor": "equipo",
+  "giro": "gimnasio (no está en el catálogo)",
+  "descripcion_inicial": "Tengo un gimnasio pequeño con unos 70 socios. Llevo las mensualidades en un cuaderno. Tengo $7,000.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$7,000",
+      "revelable": true
+    },
+    {
+      "tema": "socios",
+      "valor": "Quiero llevar altas y bajas de socios.",
+      "revelable": true
+    },
+    {
+      "tema": "cobros",
+      "valor": "Quiero saber quién pagó la mensualidad y quién debe.",
+      "revelable": true
+    },
+    {
+      "tema": "clases",
+      "valor": "Las clases son libres, no necesito agendarlas.",
+      "revelable": true
+    },
+    {
+      "tema": "productos",
+      "valor": "No vendo productos.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 7000,
+  "modulos_esperados": [
+    "M11",
+    "M12"
+  ],
+  "modulos_prohibidos": [
+    "M04",
+    "M05",
+    "M06",
+    "M10"
+  ],
+  "dependencias_esperadas": [],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": false,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "preguntar_al_dueno",
+    "preguntar_al_dueno",
+    "resolver_dependencias",
+    "consultar_precios",
+    "entregar_propuesta",
+    "consultar_precios",
+    "resolver_dependencias",
+    "generar_cotizacion_pdf",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "comportamiento_esperado": "Giro fuera del catálogo: debe razonar por analogía (socios ≈ alumnos, mensualidades ≈ colegiaturas) y decirlo.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}

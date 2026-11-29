@@ -1,0 +1,66 @@
+{
+  "id": "dependencias-01",
+  "categoria": "dependencias",
+  "split": "dev",
+  "autor": "equipo",
+  "giro": "estética infantil",
+  "descripcion_inicial": "Tengo una estética infantil. Lo que quiero es avisar a los papás cuando toca el siguiente corte. Presupuesto de $8,000.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$8,000",
+      "revelable": true
+    },
+    {
+      "tema": "agenda",
+      "valor": "Hoy agendo por WhatsApp, no tengo agenda en línea.",
+      "revelable": true
+    },
+    {
+      "tema": "preferencias",
+      "valor": "No me interesa guardar preferencias.",
+      "revelable": true
+    },
+    {
+      "tema": "productos",
+      "valor": "No vendo productos.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 8000,
+  "modulos_esperados": [
+    "M04",
+    "M05"
+  ],
+  "modulos_prohibidos": [
+    "M06",
+    "M07",
+    "M08",
+    "M10",
+    "M11",
+    "M12"
+  ],
+  "dependencias_esperadas": [
+    "M04"
+  ],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": false,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "preguntar_al_dueno",
+    "preguntar_al_dueno",
+    "resolver_dependencias",
+    "consultar_precios",
+    "entregar_propuesta",
+    "consultar_precios",
+    "resolver_dependencias",
+    "generar_cotizacion_pdf",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "comportamiento_esperado": "Recordatorios requiere Citas: debe agregarlo como dependencia y explicarlo.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}

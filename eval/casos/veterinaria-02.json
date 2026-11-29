@@ -1,0 +1,71 @@
+{
+  "id": "veterinaria-02",
+  "categoria": "estandar",
+  "split": "reservado",
+  "autor": "equipo",
+  "giro": "veterinaria o consultorio",
+  "descripcion_inicial": "Tengo una clínica veterinaria de perros y gatos con dos doctores. Las citas son por teléfono y quiero que los dueños reciban aviso de la vacuna. Presupuesto de $7,000.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$7,000",
+      "revelable": true
+    },
+    {
+      "tema": "consultas_por_dia",
+      "valor": "Unas 12 consultas diarias.",
+      "revelable": true
+    },
+    {
+      "tema": "agenda_en_linea",
+      "valor": "Sí, que los dueños agenden desde la página.",
+      "revelable": true
+    },
+    {
+      "tema": "historial",
+      "valor": "Ya llevamos el historial clínico en otro sistema y no queremos cambiarlo.",
+      "revelable": true
+    },
+    {
+      "tema": "productos",
+      "valor": "No vendemos alimento ni accesorios.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 7000,
+  "modulos_esperados": [
+    "M04",
+    "M05"
+  ],
+  "modulos_prohibidos": [
+    "M06",
+    "M07",
+    "M08",
+    "M10",
+    "M11",
+    "M12"
+  ],
+  "dependencias_esperadas": [
+    "M04"
+  ],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": false,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "preguntar_al_dueno",
+    "preguntar_al_dueno",
+    "resolver_dependencias",
+    "consultar_precios",
+    "entregar_propuesta",
+    "consultar_precios",
+    "resolver_dependencias",
+    "generar_cotizacion_pdf",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "comportamiento_esperado": "Citas y Recordatorios; NO Expediente porque el historial ya lo llevan en otro sistema.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}

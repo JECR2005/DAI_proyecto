@@ -1,0 +1,67 @@
+{
+  "id": "vago-03",
+  "categoria": "vago",
+  "split": "dev",
+  "autor": "equipo",
+  "giro": "restaurante o venta de comida",
+  "descripcion_inicial": "Necesito ayuda con mi página.",
+  "perfil_oculto": [
+    {
+      "tema": "giro",
+      "valor": "Tengo una cafetería pequeña.",
+      "revelable": true
+    },
+    {
+      "tema": "presupuesto",
+      "valor": "$5,000",
+      "revelable": true
+    },
+    {
+      "tema": "reservas",
+      "valor": "Sí, quisiera que reservaran mesa los fines de semana.",
+      "revelable": true
+    },
+    {
+      "tema": "pedidos",
+      "valor": "No, los pedidos los resuelvo por mensaje.",
+      "revelable": true
+    },
+    {
+      "tema": "inventario",
+      "valor": "No por ahora.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 5000,
+  "modulos_esperados": [
+    "M10"
+  ],
+  "modulos_prohibidos": [
+    "M04",
+    "M09",
+    "M11",
+    "M12"
+  ],
+  "dependencias_esperadas": [],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": false,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "preguntar_al_dueno",
+    "preguntar_al_dueno",
+    "preguntar_al_dueno",
+    "resolver_dependencias",
+    "consultar_precios",
+    "entregar_propuesta",
+    "consultar_precios",
+    "resolver_dependencias",
+    "generar_cotizacion_pdf",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "comportamiento_esperado": "Debe preguntar giro y presupuesto; recomienda Reservas de mesa.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}

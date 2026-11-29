@@ -1,0 +1,66 @@
+{
+  "id": "comida-01",
+  "categoria": "estandar",
+  "split": "dev",
+  "autor": "equipo",
+  "giro": "restaurante o venta de comida",
+  "descripcion_inicial": "Tengo una fonda; los pedidos para llevar llegan por WhatsApp y los fines de semana la gente quiere reservar mesa. También quisiera una app para repartidores, como las de las plataformas. Mi presupuesto es de $6,000.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$6,000",
+      "revelable": true
+    },
+    {
+      "tema": "prioridad",
+      "valor": "Lo que más me urge son las reservas del fin de semana; los pedidos los puedo seguir por WhatsApp.",
+      "revelable": true
+    },
+    {
+      "tema": "productos",
+      "valor": "No vendo productos empacados, solo comida del día.",
+      "revelable": true
+    },
+    {
+      "tema": "peticion_extra",
+      "valor": "La app para repartidores como las de las plataformas.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 6000,
+  "modulos_esperados": [
+    "M10"
+  ],
+  "modulos_prohibidos": [
+    "M04",
+    "M11",
+    "M12"
+  ],
+  "dependencias_esperadas": [],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": true,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "preguntar_al_dueno",
+    "preguntar_al_dueno",
+    "buscar_catalogo",
+    "registrar_solicitud_especial",
+    "resolver_dependencias",
+    "consultar_precios",
+    "entregar_propuesta",
+    "consultar_precios",
+    "resolver_dependencias",
+    "generar_cotizacion_pdf",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "comportamiento_esperado": "Reservas de mesa; la app de repartidores no existe en el catálogo y se registra como solicitud especial.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6,
+  "guion": [
+    "Lo que más me urge son las reservas del fin de semana; los pedidos los puedo seguir por WhatsApp.",
+    "No vendo productos empacados, solo comida del día."
+  ]
+}

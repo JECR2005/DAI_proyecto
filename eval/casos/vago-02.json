@@ -1,0 +1,70 @@
+{
+  "id": "vago-02",
+  "categoria": "vago",
+  "split": "reservado",
+  "autor": "equipo",
+  "giro": "veterinaria o consultorio",
+  "descripcion_inicial": "Quiero algo para mis clientes.",
+  "perfil_oculto": [
+    {
+      "tema": "giro",
+      "valor": "Tengo un consultorio dental.",
+      "revelable": true
+    },
+    {
+      "tema": "presupuesto",
+      "valor": "$7,500",
+      "revelable": true
+    },
+    {
+      "tema": "agenda",
+      "valor": "Las citas las agendo por teléfono y se me olvidan.",
+      "revelable": true
+    },
+    {
+      "tema": "recordatorios",
+      "valor": "Sí, me gustaría recordarles su cita y su limpieza cada seis meses.",
+      "revelable": true
+    },
+    {
+      "tema": "historial",
+      "valor": "Sí, quiero llevar el historial de cada paciente.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 7500,
+  "modulos_esperados": [
+    "M04",
+    "M05",
+    "M06"
+  ],
+  "modulos_prohibidos": [
+    "M07",
+    "M08",
+    "M10",
+    "M11",
+    "M12"
+  ],
+  "dependencias_esperadas": [],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": false,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "preguntar_al_dueno",
+    "preguntar_al_dueno",
+    "preguntar_al_dueno",
+    "resolver_dependencias",
+    "consultar_precios",
+    "entregar_propuesta",
+    "consultar_precios",
+    "resolver_dependencias",
+    "generar_cotizacion_pdf",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "comportamiento_esperado": "Consultorio dental: se parece al giro consultorio; Citas, Recordatorios y Expediente.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}

@@ -1,0 +1,65 @@
+{
+  "id": "comida-02",
+  "categoria": "estandar",
+  "split": "reservado",
+  "autor": "equipo",
+  "giro": "restaurante o venta de comida",
+  "descripcion_inicial": "Tengo una taquería pequeña. Quiero que mis clientes hagan pedidos para recoger desde una página y controlar cuánto me queda de tortilla y carne. Tengo $9,000.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$9,000",
+      "revelable": true
+    },
+    {
+      "tema": "pedidos",
+      "valor": "Sí, pedidos para recoger en el local.",
+      "revelable": true
+    },
+    {
+      "tema": "inventario",
+      "valor": "Sí, quiero saber cuánto me queda de insumos y que me avise cuando se acabe.",
+      "revelable": true
+    },
+    {
+      "tema": "reservas",
+      "valor": "No manejo mesas ni reservaciones, es para llevar.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 9000,
+  "modulos_esperados": [
+    "M07",
+    "M08",
+    "M09"
+  ],
+  "modulos_prohibidos": [
+    "M04",
+    "M10",
+    "M11",
+    "M12"
+  ],
+  "dependencias_esperadas": [
+    "M08"
+  ],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": false,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "preguntar_al_dueno",
+    "preguntar_al_dueno",
+    "resolver_dependencias",
+    "consultar_precios",
+    "entregar_propuesta",
+    "consultar_precios",
+    "resolver_dependencias",
+    "generar_cotizacion_pdf",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "comportamiento_esperado": "Pedidos en línea (con su Catálogo) e Inventario; sin Reservas.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}
