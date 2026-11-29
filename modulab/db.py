@@ -15,7 +15,7 @@ from datetime import date, datetime, timedelta
 from typing import Optional, Protocol
 
 from . import config
-from .schemas import Perfil
+from .schemas import Perfil, Traza
 
 _ALFABETO = string.ascii_uppercase + string.digits
 
@@ -43,6 +43,8 @@ class Repositorio(Protocol):
                           codigo_negocio: Optional[str]) -> dict: ...
     def cotizaciones(self) -> list[dict]: ...
     def guardar_mensaje(self, sesion: str, rol: str, contenido: str, codigo_negocio: Optional[str] = None) -> None: ...
+    def guardar_traza(self, traza: Traza) -> None: ...
+    def leer_trazas(self, ejecucion_id: str) -> list[Traza]: ...
 
 
 # ------------------------------------------------------------------ memoria
@@ -56,6 +58,7 @@ class RepositorioMemoria:
         self.solicitudes: list[dict] = []
         self._cotizaciones: list[dict] = []
         self.mensajes: list[dict] = []
+        self.trazas: list[Traza] = []
         self._folio = 0
 
     def leer_perfil(self, codigo):
@@ -102,6 +105,13 @@ class RepositorioMemoria:
 
     def guardar_mensaje(self, sesion, rol, contenido, codigo_negocio=None):
         self.mensajes.append({"sesion": sesion, "rol": rol, "contenido": contenido, "codigo_negocio": codigo_negocio})
+
+    def guardar_traza(self, traza):
+        with self._lock:
+            self.trazas.append(traza.model_copy(deep=True))
+
+    def leer_trazas(self, ejecucion_id):
+        return [t.model_copy(deep=True) for t in self.trazas if t.ejecucion_id == ejecucion_id]
 
 
 # ------------------------------------------------------------------ SQL Server
@@ -245,6 +255,17 @@ class RepositorioSQLServer:
     def guardar_mensaje(self, sesion, rol, contenido, codigo_negocio=None):
         self._ejecutar("INSERT INTO dbo.conversaciones (sesion, codigo_negocio, rol, contenido) VALUES (?, ?, ?, ?)",
                        sesion, codigo_negocio, rol, contenido)
+
+    def guardar_traza(self, traza):
+        """Un renglón por paso del agente; `datos` es la traza completa en JSON (la tabla exige ISJSON)."""
+        self._ejecutar("INSERT INTO dbo.trazas (ejecucion_id, agente, paso, herramienta, datos) VALUES (?, ?, ?, ?, ?)",
+                       traza.ejecucion_id, traza.agente[:40], traza.paso,
+                       traza.herramienta[:60] if traza.herramienta else None, traza.model_dump_json())
+
+    def leer_trazas(self, ejecucion_id):
+        filas = self._ejecutar("SELECT datos FROM dbo.trazas WHERE ejecucion_id = ? ORDER BY id",
+                               ejecucion_id, commit=False) or []
+        return [Traza.model_validate_json(f[0]) for f in filas]
 
 
 # ------------------------------------------------------------------ fábrica

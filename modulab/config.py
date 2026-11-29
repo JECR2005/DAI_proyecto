@@ -29,6 +29,8 @@ GROQ_API_KEY = _env("GROQ_API_KEY")
 TEMPERATURA = 0.0
 REINTENTOS_POR_PROVEEDOR = int(_env("REINTENTOS_POR_PROVEEDOR", "2"))
 USAR_CACHE = _env("USAR_CACHE", "1") == "1"
+# Trazas: siempre se escriben en outputs/trazas/*.jsonl; con TRAZAS_EN_BASE=1 también en dbo.trazas.
+TRAZAS_EN_BASE = _env("TRAZAS_EN_BASE", "1") == "1"
 
 # --- Topes del ciclo (ficha, sección 6) ----------------------------------
 MAX_PASOS_POR_TURNO = 8

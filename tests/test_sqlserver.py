@@ -51,6 +51,17 @@ def test_la_app_no_puede_modificar_cotizaciones(repo):
         repo.modificar_cotizacion(folio)
 
 
+def test_las_trazas_se_guardan_y_se_leen_en_orden(repo):
+    from modulab.schemas import Traza
+    ejecucion = "t" + __import__("uuid").uuid4().hex[:10]
+    repo.guardar_traza(Traza(ejecucion_id=ejecucion, agente="analista", paso=1, herramienta="buscar_catalogo",
+                             args={"consulta": "estética"}, tokens_entrada=12, modelo="gemini:x"))
+    repo.guardar_traza(Traza(ejecucion_id=ejecucion, agente="analista", paso=2, herramienta="entregar_propuesta"))
+    leidas = repo.leer_trazas(ejecucion)
+    assert [t.paso for t in leidas] == [1, 2] and leidas[0].args == {"consulta": "estética"}
+    assert leidas[0].modelo == "gemini:x" and repo.leer_trazas("no-existe") == []
+
+
 def test_solicitud_especial_y_mensajes(repo):
     assert repo.registrar_solicitud("Programa de puntos", "estética infantil", "s", None) > 0
     repo.guardar_mensaje("s", "dueno", "hola")
