@@ -1,0 +1,23 @@
+{
+  "id": "externo-09",
+  "origen": "amigo de un integrante",
+  "giro": "comida corrida",
+  "categoria": "presupuesto",
+  "presupuesto": 3500,
+  "mensaje_inicial": "Mi mamá vende comida corrida de lunes a viernes. Todos los días tiene que mandar foto del menú del día a sus grupos de WhatsApp y apuntar quién pidió qué para llevar. Quiere un link donde ella cambie el menú cada mañana y la gente pida su comida por ahí antes de la 1. Tiene $3,500 pesos.",
+  "peticion_extra": "Quiere que la página avise cuando ya se acabó un guisado en tiempo real para que no lo sigan pidiendo.",
+  "hechos": [
+    {
+      "tema": "comidas_al_dia",
+      "valor": "Vende unas 50 comidas diarias."
+    },
+    {
+      "tema": "cobro",
+      "valor": "Cobra en efectivo al entregar o por transferencia."
+    },
+    {
+      "tema": "urgencia",
+      "valor": "Le urge poder cambiar los platillos del día súper fácil desde su celular."
+    }
+  ]
+}

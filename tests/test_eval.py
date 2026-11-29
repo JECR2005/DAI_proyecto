@@ -286,13 +286,75 @@ def test_nuevo_caso_rechaza_lo_que_no_es_coherente(extra, mensaje, capsys):
     assert nuevo_caso.main(ARGV_EXTERNO + extra) == 2  # en argparse, la última aparición de --esperados gana
     assert mensaje in capsys.readouterr().out
 
+# ------------------------------------------------------------------ fuentes externas
+def test_las_fuentes_externas_son_validas_y_todavia_no_son_casos():
+    import re
+    from eval import fuentes
+    fs = fuentes.cargar_fuentes()
+    assert [f["id"] for f in fs] == [f"externo-{n:02d}" for n in range(1, 11)]
+    assert [f["id"] for f in fuentes.pendientes()] == [f["id"] for f in fs]  # ninguna está ya como caso
+    assert len(cargar_casos("todos")) == 40  # y el runner no las carga: no entran incompletas a la evaluación
+    for f in fs:
+        assert f["presupuesto"] > 0 and f"${f['presupuesto']:,.0f}" in f["mensaje_inicial"], f["id"]
+        assert f["hechos"] and f["categoria"] in ("giro_oculto", "fuera_catalogo", "presupuesto"), f["id"]
+        assert not re.search(r"\d", f["origen"]), f"{f['id']}: el origen no lleva nombres ni números"
+        todo = fuentes.descripcion_inicial(f) + " ".join(v for _, v in fuentes.hechos(f))
+        assert not re.search(r"\d{7,}", todo), f"{f['id']}: parece traer un teléfono"
+        descripcion = fuentes.descripcion_inicial(f)
+        assert descripcion.startswith(f["mensaje_inicial"])
+        if f.get("peticion_extra"):  # la petición rara va en el mensaje inicial: el simulador solo cuenta lo que le preguntan
+            assert descripcion.endswith(f["peticion_extra"]), f["id"]
+
+
+def test_la_hoja_incluye_las_fuentes_sin_respuesta_y_no_pisa_lo_que_ya_se_lleno(tmp_path):
+    import json as _json
+    from eval import etiquetado
+    ruta = etiquetado.plantilla("persona", carpeta=tmp_path)
+    hoja = _json.loads(ruta.read_text(encoding="utf-8"))
+    assert hoja["externo-01"]["modulos"] == [] and hoja["externo-01"]["fuera_catalogo"] is None
+    assert "cambio de aceite" in hoja["externo-01"]["descripcion"] and "modulos_esperados" not in ruta.read_text(encoding="utf-8")
+    # la persona etiqueta y, después, llegan casos nuevos o cambia una descripción: lo llenado se conserva
+    hoja["externo-01"]["modulos"], hoja["externo-01"]["fuera_catalogo"] = ["M04"], True
+    hoja["estetica-01"]["modulos"], hoja["estetica-01"]["descripcion"] = ["M04", "M05"], "texto viejo"
+    del hoja["externo-02"]
+    ruta.write_text(_json.dumps(hoja, ensure_ascii=False), encoding="utf-8")
+    otra = _json.loads(etiquetado.plantilla("persona", carpeta=tmp_path).read_text(encoding="utf-8"))
+    assert otra["externo-01"]["modulos"] == ["M04"] and otra["externo-01"]["fuera_catalogo"] is True
+    assert otra["estetica-01"]["modulos"] == ["M04", "M05"] and otra["estetica-01"]["descripcion"] != "texto viejo"
+    assert "externo-02" in otra and otra["externo-02"]["modulos"] == []  # el caso que faltaba se agregó en blanco
+
+
+def test_nuevo_caso_desde_una_fuente_toma_su_texto_su_origen_y_sus_datos_extra(tmp_path):
+    import json as _json
+    from eval import nuevo_caso
+    args = nuevo_caso.parsear(["--desde", "externo-01", "--esperados", "M04", "--fuera-catalogo"])
+    caso = nuevo_caso.construir(args)
+    assert (caso.id, caso.autor, caso.autor_nombre, caso.split) == ("externo-01", "externo", "familiar de un integrante", "reservado")
+    assert caso.categoria == "giro_oculto" and caso.presupuesto == 5500 and caso.modulos_esperados == ["M04"]
+    assert "cambio de aceite" in caso.descripcion_inicial  # la petición extra quedó en el mensaje inicial
+    assert [h.tema for h in caso.perfil_oculto][:2] == ["presupuesto", "carros_por_dia"] and "urgencia" in [h.tema for h in caso.perfil_oculto]
+    assert caso.fuera_catalogo_esperado and "registrar_solicitud_especial" in caso.herramientas_requeridas
+    ruta = nuevo_caso.crear(args, carpeta=tmp_path)
+    assert Caso.model_validate(_json.loads(ruta.read_text(encoding="utf-8"))).id == "externo-01"
+
+
+def test_desde_exige_los_modulos_acordados_o_decir_que_no_corresponde_ninguno():
+    from eval import nuevo_caso
+    with pytest.raises(SystemExit):  # sin --esperados ni --sin-modulos no se crea un caso con la respuesta vacía por descuido
+        nuevo_caso.parsear(["--desde", "externo-05"])
+    with pytest.raises(SystemExit):
+        nuevo_caso.parsear(["--desde", "externo-99", "--sin-modulos"])
+    caso = nuevo_caso.construir(nuevo_caso.parsear(["--desde", "externo-05", "--sin-modulos", "--excede"]))
+    assert caso.modulos_esperados == [] and caso.excede_esperado and caso.presupuesto == 2500  # ni la base cabe en $2,500
+
+
 # ------------------------------------------------------------------ etiquetado doble
 def test_la_hoja_de_etiquetado_no_trae_la_respuesta_y_el_acuerdo_se_calcula(tmp_path):
     from eval import etiquetado
     ruta = etiquetado.plantilla("prueba", carpeta=tmp_path)
     texto = ruta.read_text(encoding="utf-8")
     hoja = __import__("json").loads(texto)
-    assert len(hoja) == 30 and all(v["modulos"] == [] for v in hoja.values())
+    assert len(hoja) == 30 + 10 and all(v["modulos"] == [] for v in hoja.values())  # 30 casos y 10 fuentes externas
     assert "modulos_esperados" not in texto  # no sesga al etiquetador
 
     a = {"c1": {"M04", "M05"}, "c2": {"M07"}, "c3": set()}

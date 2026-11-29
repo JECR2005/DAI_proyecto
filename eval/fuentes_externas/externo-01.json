@@ -1,0 +1,23 @@
+{
+  "id": "externo-01",
+  "origen": "familiar de un integrante",
+  "giro": "taller mecánico",
+  "categoria": "giro_oculto",
+  "presupuesto": 5500,
+  "mensaje_inicial": "Mi papá tiene un taller mecánico chico. Ahorita anota las fallas de los carros en hojas sueltas y avisa por llamada cuando ya quedaron listos. Quiere una página donde la gente agende cita para revisión y vea qué servicios hace, porque luego le marcan nada más para preguntar si arregla frenos. Tiene pensado gastar unos $5,500.",
+  "peticion_extra": "Quiere que la página le mande un mensaje automático al cliente a los 6 meses para recordarle su cambio de aceite.",
+  "hechos": [
+    {
+      "tema": "carros_por_dia",
+      "valor": "Atiende unos 6 u 8 carros al día."
+    },
+    {
+      "tema": "refacciones",
+      "valor": "No vende refacciones sueltas, solo mano de obra."
+    },
+    {
+      "tema": "urgencia",
+      "valor": "Lo que más le urge es dejar de perder tiempo contestando llamadas de cotizaciones básicas."
+    }
+  ]
+}

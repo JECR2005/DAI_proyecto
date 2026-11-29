@@ -46,15 +46,32 @@ palabras, y eso es lo que de verdad hará un dueño. Estos casos van al conjunto
    python -m eval.etiquetado acuerdo gustavo jesus # casos idénticos, Jaccard y kappa; lista los desacuerdos
    ```
 
-   La hoja en blanco no incluye lo esperado para no sesgar. Si se agregan casos nuevos, se vuelve a generar la hoja.
+   La hoja en blanco no incluye lo esperado para no sesgar. Si se agregan casos nuevos, se vuelve a generar la hoja:
+   **no pisa lo que ya llenaste**, solo agrega los casos que faltan.
+
+   Los casos externos pendientes aparecen en la hoja con un campo extra, `fuera_catalogo`: ponlo en `true` si lo que la
+   persona pide (por ejemplo, un buscador por año y modelo o facturas del SAT) **no existe** en el catálogo, y en `false`
+   si sí existe. Si queda en `null`, nadie lo decidió.
 2. **Conciliar** los desacuerdos entre los dos etiquetadores y dejar anotado cuál fue el criterio.
-3. **Crear el caso** con los módulos acordados (valida que existan, que no se listen los base y que quepan en el presupuesto):
+3. **Crear el caso** con los módulos acordados. El texto original de cada persona vive en `eval/fuentes_externas/` y
+   **nunca se borra** (es la evidencia de quién lo redactó y con qué palabras). `--desde` toma de ahí el id, el origen, el
+   giro, el mensaje, el presupuesto y los datos extra; tú pones lo que acordó el etiquetado (valida que los módulos
+   existan, que no se listen los base y que quepan en el presupuesto):
 
    ```bash
-   python -m eval.nuevo_caso --id externo-01 --autor "compañera de Gustavo" --giro "ferretería o tienda" \
+   python -m eval.nuevo_caso --desde externo-01 --esperados M04 --fuera-catalogo
+   python -m eval.nuevo_caso --desde externo-05 --sin-modulos --excede     # el etiquetado acordó que no corresponde ningún módulo
+   ```
+
+   Sin fuente, se puede crear a mano:
+
+   ```bash
+   python -m eval.nuevo_caso --id externo-11 --autor "compañera de un integrante" --giro "ferretería o tienda" \
        --descripcion "Tengo una tienda de abarrotes y quiero mostrar mis productos. Tengo $5,000." \
        --presupuesto 5000 --esperados M08 --hecho "productos|Unos 300 productos"
    ```
+
+   Hasta que se crea con `nuevo_caso`, el caso **no entra a ninguna evaluación**: las fuentes no se cargan como casos.
 
    Opciones útiles: `--prohibidos`, `--dependencias`, `--fuera-presupuesto`, `--fuera-catalogo`, `--excede`,
    `--vago` (la descripción es vaga y el agente debe preguntar antes de proponer), `--no-revelable "tema|valor"`,

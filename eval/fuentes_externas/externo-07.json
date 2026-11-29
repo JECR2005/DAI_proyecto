@@ -1,0 +1,23 @@
+{
+  "id": "externo-07",
+  "origen": "familiar de un integrante",
+  "giro": "casa de materiales para construcción",
+  "categoria": "fuera_catalogo",
+  "presupuesto": 10000,
+  "mensaje_inicial": "Una casa de materiales de mi colonia. Todo lo cotizan en papel carbón en el mostrador y los albañiles llaman para preguntar cuánto cuesta el bulto de cemento o el viaje de arena. Quieren una página donde suban sus precios y la gente arme su pedido para mandárselo a domicilio. Presupuesto de $10,000.",
+  "peticion_extra": "Necesitan que el sistema timbre facturas electrónicas (CFDI) automáticamente en cuanto el cliente pague.",
+  "hechos": [
+    {
+      "tema": "fletes_por_dia",
+      "valor": "Hacen unos 15 fletes al día."
+    },
+    {
+      "tema": "tipos_de_venta",
+      "valor": "Manejan venta por pieza (bultos, varillas) y por volumen (metros de grava)."
+    },
+    {
+      "tema": "urgencia",
+      "valor": "Les urge calcular el costo del flete según la colonia."
+    }
+  ]
+}

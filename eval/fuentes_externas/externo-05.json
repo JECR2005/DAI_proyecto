@@ -1,0 +1,19 @@
+{
+  "id": "externo-05",
+  "origen": "familiar de un integrante",
+  "giro": "estética canina",
+  "categoria": "presupuesto",
+  "presupuesto": 2500,
+  "mensaje_inicial": "Tengo una estética para perros en mi cochera. Ahorita me hablan por teléfono o me caen directo sin avisar. Nomás quiero una página sencilla con mis precios de baño y corte, fotos de perritos y un botón para que me manden WhatsApp y apartar lugar. Tengo $2,500.",
+  "peticion_extra": null,
+  "hechos": [
+    {
+      "tema": "perros_por_dia",
+      "valor": "Baña unos 4 o 5 perros al día."
+    },
+    {
+      "tema": "productos",
+      "valor": "También vende collares y premios en el local, pero eso no le urge ponerlo en internet."
+    }
+  ]
+}

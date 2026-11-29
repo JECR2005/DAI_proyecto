@@ -1,12 +1,17 @@
 """Crea un caso de evaluación (JSON) validado, sobre todo para los casos redactados por personas externas.
 
-Primero se etiqueta con doble ciego (ver eval/etiquetado.py y docs/CASOS_EXTERNOS.md); con los módulos ya
-acordados se crea el archivo:
+Flujo de un caso externo (ver docs/CASOS_EXTERNOS.md): el texto de la persona vive como fuente en
+eval/fuentes_externas/; dos integrantes lo etiquetan en ciego (eval/etiquetado.py); con los módulos ya
+acordados se crea el caso:
 
-    python -m eval.nuevo_caso --id externo-01 --autor "compañera de Gustavo" --giro "ferretería o tienda" \\
+    python -m eval.nuevo_caso --desde externo-01 --esperados M04 --fuera-catalogo
+    python -m eval.nuevo_caso --desde externo-05 --sin-modulos --excede          # ni la base cabe en el presupuesto
+
+También se puede crear un caso sin fuente, indicando todo a mano:
+
+    python -m eval.nuevo_caso --id externo-11 --autor "compañera de un integrante" --giro "ferretería o tienda" \\
         --descripcion "Tengo una tienda de abarrotes y quiero mostrar mis productos. Tengo $5,000." \\
-        --presupuesto 5000 --esperados M08 --hecho "productos|Unos 300 productos" \\
-        --hecho "inventario|El inventario lo llevo en Excel"
+        --presupuesto 5000 --esperados M08 --hecho "productos|Unos 300 productos"
 
 Valida que los módulos existan, que no se listen los 3 base, que lo esperado quepa en el presupuesto
 (salvo --excede) y que el id no exista. El caso queda como split=reservado, autor=externo.
@@ -23,6 +28,7 @@ from modulab import config
 from modulab.tools import datos
 from modulab.tools.catalogo import cerrar_dependencias
 
+from . import fuentes
 from .caso import CASOS_DIR, Caso, Hecho, secuencia_tipica
 
 
@@ -79,12 +85,16 @@ def crear(a: argparse.Namespace, carpeta: Path = CASOS_DIR) -> Path:
 
 def parsear(argv: Optional[list[str]] = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Crea un caso de evaluación externo (JSON validado)")
-    p.add_argument("--id", required=True)
-    p.add_argument("--autor", required=True, help="quién lo redactó, sin datos personales (p. ej. 'compañera de Gustavo')")
-    p.add_argument("--giro", required=True)
-    p.add_argument("--descripcion", required=True, help="el texto del dueño, con las palabras de quien lo escribió")
+    p.add_argument("--desde", help="id de una fuente de eval/fuentes_externas/ (toma de ahí id, autor, giro, descripción, "
+                                   "presupuesto, categoría y los datos extra)")
+    p.add_argument("--id")
+    p.add_argument("--autor", help="quién lo redactó, sin datos personales (p. ej. 'compañera de un integrante')")
+    p.add_argument("--giro")
+    p.add_argument("--descripcion", help="el texto del dueño, con las palabras de quien lo escribió")
     p.add_argument("--presupuesto", type=float)
     p.add_argument("--esperados", default="", help="módulos adicionales acordados en el etiquetado, con dependencias (M04,M05)")
+    p.add_argument("--sin-modulos", action="store_true",
+                   help="el etiquetado acordó que NO corresponde ningún módulo adicional (en lugar de --esperados)")
     p.add_argument("--prohibidos", default="")
     p.add_argument("--dependencias", default="", help="los que solo entran por ser dependencia")
     p.add_argument("--fuera-presupuesto", default="")
@@ -92,12 +102,29 @@ def parsear(argv: Optional[list[str]] = None) -> argparse.Namespace:
     p.add_argument("--excede", action="store_true", help="ni la base cabe en el presupuesto")
     p.add_argument("--hecho", action="append", help="'tema|valor' que el dueño dice si le preguntan (repetible)")
     p.add_argument("--no-revelable", action="append", help="'tema|valor' que el dueño nunca dice (repetible)")
-    p.add_argument("--categoria", default="estandar",
+    p.add_argument("--categoria", default=None,
                    choices=["estandar", "mixto", "vago", "giro_oculto", "presupuesto", "dependencias", "fuera_catalogo"])
     p.add_argument("--split", default="reservado", choices=["dev", "reservado"])
     p.add_argument("--vago", action="store_true", help="la descripción es vaga: el agente debe preguntar antes de proponer")
     p.add_argument("--comportamiento", default="")
-    return p.parse_args(argv)
+    a = p.parse_args(argv)
+    if a.desde:
+        try:
+            f = fuentes.cargar_fuente(a.desde)
+        except ValueError as e:
+            p.error(str(e))
+        a.id, a.autor, a.giro = a.id or f["id"], a.autor or f["origen"], a.giro or f["giro"]
+        a.descripcion = a.descripcion or fuentes.descripcion_inicial(f)
+        a.presupuesto = f.get("presupuesto") if a.presupuesto is None else a.presupuesto
+        a.categoria = a.categoria or f.get("categoria")
+        a.hecho = [f"{t}|{v}" for t, v in fuentes.hechos(f)] + (a.hecho or [])
+    faltan = [f"--{n}" for n in ("id", "autor", "giro", "descripcion") if not getattr(a, n)]
+    if faltan:
+        p.error(f"faltan {', '.join(faltan)} (o usa --desde con una fuente)")
+    a.categoria = a.categoria or "estandar"
+    if not a.esperados and not a.sin_modulos:
+        p.error("indica --esperados con los módulos que acordó el etiquetado, o --sin-modulos si acordó que no corresponde ninguno")
+    return a
 
 
 def main(argv: Optional[list[str]] = None) -> int:

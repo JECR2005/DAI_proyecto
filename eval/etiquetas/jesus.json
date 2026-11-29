@@ -347,5 +347,110 @@
       "productos: No vendemos alimento ni accesorios."
     ],
     "modulos": []
+  },
+  "externo-01": {
+    "descripcion": "Mi papá tiene un taller mecánico chico. Ahorita anota las fallas de los carros en hojas sueltas y avisa por llamada cuando ya quedaron listos. Quiere una página donde la gente agende cita para revisión y vea qué servicios hace, porque luego le marcan nada más para preguntar si arregla frenos. Tiene pensado gastar unos $5,500. Quiere que la página le mande un mensaje automático al cliente a los 6 meses para recordarle su cambio de aceite.",
+    "presupuesto": 5500,
+    "perfil": [
+      "carros_por_dia: Atiende unos 6 u 8 carros al día.",
+      "refacciones: No vende refacciones sueltas, solo mano de obra.",
+      "urgencia: Lo que más le urge es dejar de perder tiempo contestando llamadas de cotizaciones básicas."
+    ],
+    "modulos": [],
+    "fuera_catalogo": null
+  },
+  "externo-02": {
+    "descripcion": "Hago pasteles personalizados desde mi casa y los subo a Instagram. Todo me lo piden por mensaje directo y a veces se me juntan las fechas y me hago bolas con los anticipos. Quisiera un lugar donde vean el catálogo de sabores, calculen el precio según el tamaño y me aparten la fecha. Mi presupuesto es como de $7,000 pesos. Quiere que los clientes puedan armar su pastel en 3D en la página (escoger pisos, color del betún y muñequitos) antes de pedirlo.",
+    "presupuesto": 7000,
+    "perfil": [
+      "pasteles_por_semana: Entrega unos 10 pasteles a la semana.",
+      "anticipo: Pide 50 % de anticipo por transferencia.",
+      "urgencia: Le urge organizar el calendario de entregas para no empalmar pedidos."
+    ],
+    "modulos": [],
+    "fuera_catalogo": null
+  },
+  "externo-03": {
+    "descripcion": "Tengo un consultorio dental con otra doctora. Ahorita llevamos la agenda en Google Calendar y confirmamos citas por WhatsApp una por una. Queremos vernos más formales, que los pacientes vean nuestros tratamientos y reserven hora directo en la web. Podemos invertir alrededor de $9,000. Pregunta si en la página se pueden guardar las radiografías y el historial médico de cada paciente para consultarlo ahí mismo.",
+    "presupuesto": 9000,
+    "perfil": [
+      "pacientes_por_dia: Ven entre 12 y 15 pacientes diarios entre las dos.",
+      "urgencia: Lo que más les urge es que cada doctora tenga su propia agenda separada porque trabajan en horarios distintos."
+    ],
+    "modulos": [],
+    "fuera_catalogo": null
+  },
+  "externo-04": {
+    "descripcion": "Un conocido tiene una refaccionaria. Lleva su inventario en un Excel viejísimo que ni actualiza y vende puro mostrador. Quiere subir sus piezas a internet para vender en toda la ciudad y que paguen con tarjeta ahí mismo. Dice que le mete hasta $12,000 si queda bien. Quiere un buscador donde el cliente ponga el año y modelo de su carro y automáticamente le filtre qué piezas le quedan.",
+    "presupuesto": 12000,
+    "perfil": [
+      "piezas: Maneja más de 800 piezas diferentes (filtros, bujías, bandas).",
+      "clientes_por_dia: Atiende unas 40 personas al día en tienda.",
+      "urgencia: Le urge que se descuente del inventario en cuanto alguien compre."
+    ],
+    "modulos": [],
+    "fuera_catalogo": null
+  },
+  "externo-05": {
+    "descripcion": "Tengo una estética para perros en mi cochera. Ahorita me hablan por teléfono o me caen directo sin avisar. Nomás quiero una página sencilla con mis precios de baño y corte, fotos de perritos y un botón para que me manden WhatsApp y apartar lugar. Tengo $2,500.",
+    "presupuesto": 2500,
+    "perfil": [
+      "perros_por_dia: Baña unos 4 o 5 perros al día.",
+      "productos: También vende collares y premios en el local, pero eso no le urge ponerlo en internet."
+    ],
+    "modulos": [],
+    "fuera_catalogo": null
+  },
+  "externo-06": {
+    "descripcion": "Mi primo abrió un gimnasio de pesas y crossfit hace seis meses. Apunta en una libreta quién ya pagó su mensualidad y quién debe, y siempre se le pasa cobrarles a varios. Quiere una página para promocionar las clases, que la gente se inscriba y pague su mes por ahí. Tiene como $8,000. Quiere que la página genere un código QR para cada alumno y que con ese código se abra el torniquete de la entrada del gimnasio.",
+    "presupuesto": 8000,
+    "perfil": [
+      "alumnos: Tiene unos 90 alumnos activos.",
+      "urgencia: Le urge llevar el control de quién está al corriente y quién ya venció su suscripción."
+    ],
+    "modulos": [],
+    "fuera_catalogo": null
+  },
+  "externo-07": {
+    "descripcion": "Una casa de materiales de mi colonia. Todo lo cotizan en papel carbón en el mostrador y los albañiles llaman para preguntar cuánto cuesta el bulto de cemento o el viaje de arena. Quieren una página donde suban sus precios y la gente arme su pedido para mandárselo a domicilio. Presupuesto de $10,000. Necesitan que el sistema timbre facturas electrónicas (CFDI) automáticamente en cuanto el cliente pague.",
+    "presupuesto": 10000,
+    "perfil": [
+      "fletes_por_dia: Hacen unos 15 fletes al día.",
+      "tipos_de_venta: Manejan venta por pieza (bultos, varillas) y por volumen (metros de grava).",
+      "urgencia: Les urge calcular el costo del flete según la colonia."
+    ],
+    "modulos": [],
+    "fuera_catalogo": null
+  },
+  "externo-08": {
+    "descripcion": "Soy fotógrafa de bodas y XV años. Ahorita mando mis fotos de muestra por Google Drive y cierro los contratos por Messenger. Quiero una página bonita donde se vea mi portafolio, vengan mis paquetes con precios y me puedan apartar fecha de evento. Puedo gastar unos $6,500. Quiere una sección privada con contraseña donde cada novio entre y seleccione qué fotos quiere que le impriman en su álbum.",
+    "presupuesto": 6500,
+    "perfil": [
+      "eventos_al_mes: Cubre unos 3 o 4 eventos al mes.",
+      "urgencia: Le urge que los clientes vean qué fechas ya tiene ocupadas para no estar contestando lo mismo."
+    ],
+    "modulos": [],
+    "fuera_catalogo": null
+  },
+  "externo-09": {
+    "descripcion": "Mi mamá vende comida corrida de lunes a viernes. Todos los días tiene que mandar foto del menú del día a sus grupos de WhatsApp y apuntar quién pidió qué para llevar. Quiere un link donde ella cambie el menú cada mañana y la gente pida su comida por ahí antes de la 1. Tiene $3,500 pesos. Quiere que la página avise cuando ya se acabó un guisado en tiempo real para que no lo sigan pidiendo.",
+    "presupuesto": 3500,
+    "perfil": [
+      "comidas_al_dia: Vende unas 50 comidas diarias.",
+      "cobro: Cobra en efectivo al entregar o por transferencia.",
+      "urgencia: Le urge poder cambiar los platillos del día súper fácil desde su celular."
+    ],
+    "modulos": [],
+    "fuera_catalogo": null
+  },
+  "externo-10": {
+    "descripcion": "Somos tres contadores que llevamos contabilidad a personas físicas y negocios chicos. Ahorita todo nos lo mandan por correo o WhatsApp y se pierden los archivos. Queremos una página informativa con nuestros servicios, un formulario para captar clientes nuevos y un espacio para subirles sus declaraciones mensuales. Presupuesto de $11,000. Quieren que la página se conecte directo al portal del SAT para descargar las facturas de sus clientes automáticamente.",
+    "presupuesto": 11000,
+    "perfil": [
+      "clientes: Atienden a unos 60 clientes fijos al mes.",
+      "urgencia: Lo que más les urge es dar una imagen profesional para conseguir clientes más grandes y dejar de usar WhatsApp para mandar PDFs fiscales."
+    ],
+    "modulos": [],
+    "fuera_catalogo": null
   }
 }

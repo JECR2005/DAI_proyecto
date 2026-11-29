@@ -4,7 +4,10 @@ reporta su nivel de acuerdo (ficha: "dos integrantes etiquetaron por separado y 
 Cómo se usa:
   1. Cada quien genera su hoja EN BLANCO (no incluye lo que ya está en el caso, para no sesgar):
          python -m eval.etiquetado plantilla carlos        ->  eval/etiquetas/carlos.json
+     Incluye los casos externos pendientes (eval/fuentes_externas/). Si la hoja ya existe, no se pisa lo
+     que llenaste: solo se agregan los casos nuevos.
   2. Llena la lista `modulos` de cada caso (solo módulos adicionales, con sus dependencias; sin M01 a M03).
+     En los casos externos, marca además `fuera_catalogo`: true si lo que pide la persona NO existe en el catálogo.
   3. Se compara:
          python -m eval.etiquetado acuerdo carlos gustavo
          python -m eval.etiquetado contra-caso carlos      # contra lo que dice eval/casos (para ver desacuerdos)
@@ -20,19 +23,37 @@ from typing import Optional
 from modulab import config
 from modulab.tools import datos
 
-from .caso import cargar_casos
+from .caso import CASOS_DIR, cargar_casos
+from .fuentes import FUENTES_DIR, entrada_de_hoja, pendientes
 
 ETIQUETAS_DIR = Path(__file__).resolve().parent / "etiquetas"
 BASE = set(config.MODULOS_BASE)
 
 
-def plantilla(nombre: str, carpeta: Path = ETIQUETAS_DIR) -> Path:
-    """Hoja en blanco con la descripción y el perfil del dueño de cada caso funcional (sin la respuesta)."""
+def plantilla(nombre: str, carpeta: Path = ETIQUETAS_DIR, fuentes: Path = FUENTES_DIR,
+              casos: Path = CASOS_DIR) -> Path:
+    """Hoja en blanco con la descripción y el perfil del dueño de cada caso funcional y de cada fuente externa
+    pendiente (sin la respuesta).
+
+    Si la hoja ya existe NO se pisa lo que la persona llenó: solo se agregan los casos que faltan y se
+    actualizan las descripciones. Así se puede volver a correr cuando llegan casos nuevos.
+    """
     carpeta.mkdir(parents=True, exist_ok=True)
     hoja = {c.id: {"descripcion": c.descripcion_inicial, "presupuesto": c.presupuesto,
                    "perfil": [f"{h.tema}: {h.valor}" for h in c.perfil_oculto if h.revelable], "modulos": []}
-            for c in cargar_casos("todos") if c.categoria != "seguridad"}
+            for c in cargar_casos("todos", carpeta=casos) if c.categoria != "seguridad"}
+    for f in pendientes(fuentes, casos):
+        hoja[f["id"]] = entrada_de_hoja(f)
     ruta = carpeta / f"{nombre}.json"
+    if ruta.exists():
+        previa = json.loads(ruta.read_text(encoding="utf-8"))
+        for i, nueva in hoja.items():
+            if i in previa and isinstance(previa[i], dict):
+                llenado = {k: previa[i][k] for k in ("modulos", "fuera_catalogo") if k in previa[i]}
+                previa[i] = {**nueva, **llenado}
+            else:
+                previa[i] = nueva
+        hoja = previa
     ruta.write_text(json.dumps(hoja, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return ruta
 
