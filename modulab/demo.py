@@ -47,7 +47,8 @@ def main(argv: list[str] | None = None) -> int:
     orq = Orquestador(cliente, ProveedorConfirmacion("ui"), trazas_en_consola=a.trazas)
     modelo = "simulado" if a.simulado else config.MODELO
     print(f"ModuLab · asistente para armar tu plataforma web (modelo: {modelo}, "
-          f"base: {'memoria' if a.memoria else 'SQL Server'}). Escribe 'salir' para terminar.\n")
+          f"base: {'memoria' if a.memoria else 'SQL Server'}). Escribe 'salir' para terminar.")
+    print("No escribas nombres, teléfonos ni datos de tus clientes.\n")
 
     respuestas = iter(DUENO) if a.guion else None
     while True:

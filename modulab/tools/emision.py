@@ -35,6 +35,13 @@ def emitir_cotizacion(args: ArgsEmitirCotizacion) -> dict:
     registro = db.repositorio().emitir_cotizacion(
         modulos=[l["id"] for l in lineas], total=contenido["total"],
         hash_contenido=Token.hash_de(contenido), codigo_negocio=datos.codigo_actual.get())
-    archivo = generar_documento_oficial(lineas, registro["folio"], registro["fecha"], registro["vigencia"])
-    return {"folio": registro["folio"], "vigencia": registro["vigencia"], "total_mxn": contenido["total"],
-            "archivo": archivo, "vigencia_dias": config.VIGENCIA_DIAS}
+    # Desde aquí el folio ya existe en la base: una falla del documento no debe hacer que se reintente la
+    # emisión (crearía un segundo folio). Se informa y el PDF se puede regenerar a partir del folio.
+    try:
+        archivo, error_documento = generar_documento_oficial(
+            lineas, registro["folio"], registro["fecha"], registro["vigencia"]), None
+    except Exception as e:  # disco lleno, permisos, ReportLab
+        archivo, error_documento = None, f"{type(e).__name__}: {e}"
+    return {"folio": registro["folio"], "fecha": registro["fecha"], "vigencia": registro["vigencia"],
+            "total_mxn": contenido["total"], "archivo": archivo, "error_documento": error_documento,
+            "vigencia_dias": config.VIGENCIA_DIAS}

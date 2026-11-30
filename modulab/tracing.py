@@ -42,7 +42,10 @@ class Trazador:
                 self.error_en_base = f"{type(e).__name__}: {str(e)[:200]}"
         if self.en_consola:
             if traza.agente == "validador":
-                print(f"   [traza] validador: propuesta regresada para corregir -> {traza.error}")
+                # V2 y V7 revisan lo ya generado (maqueta, folio); las demás regresan la propuesta al agente.
+                accion = ("revisión" if (traza.error or "").startswith(("V2", "V7"))
+                          else "propuesta regresada para corregir")
+                print(f"   [traza] validador: {accion} -> {traza.error}")
             else:
                 detalle = traza.herramienta or traza.razonamiento or "respuesta"
                 print(f"   [traza] {traza.agente} paso {traza.paso}: {detalle}"
