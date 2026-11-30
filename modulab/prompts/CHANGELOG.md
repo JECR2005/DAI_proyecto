@@ -63,3 +63,15 @@ Las versiones descartadas y su motivo van en docs/decisiones.md.
   (otros 8) con la instrucción de entregar o preguntar. Cada vuelta respeta el tope.
 - Corrida 14:42 en la rama: 6/6 (`outputs/casos_dev/20261127_1442_gemini.json`). El Configurador entregó en los 6.
   Quedan congelados también `cotizador_v2.md` (md5 818e5d0e…) y `configurador_v1.md` (md5 1fad5217…).
+
+## 2026-11-29 · resultado de `buscar_catalogo` con RAG (Gustavo)
+- No cambia ningún prompt ni la descripción de la herramienta. Cambia lo que devuelve: los resultados salen del
+  RAG (similitud con embeddings de Gemini sobre las 12 fichas y los 30 documentos del corpus) en lugar de la
+  búsqueda por palabras, con el mismo formato (`doc_id`, `modulo`, `fragmento`, `relevancia`).
+- Campos nuevos: `metodo` (`rag` o `lexico`) y, si respondió el respaldo por palabras, `respaldo` con el motivo.
+  Así la traza muestra qué búsqueda usó cada paso.
+- `relevancia` ahora es la similitud coseno (0 a 1) y no el número de palabras en común.
+- `por_giro: true` en las fichas que entran porque la consulta nombra su giro (filtro por metadatos), aunque su
+  similitud quede bajo el umbral (calibración del 29-nov en docs/decisiones.md).
+- Lo que vigila que no se rompa: `tests/test_rag.py` (ficha primero si la consulta trae su id, umbral, máximo de
+  documentos de apoyo, respaldo léxico) y las pruebas de búsqueda que ya existían, que siguen corriendo en modo léxico.

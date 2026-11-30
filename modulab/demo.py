@@ -39,6 +39,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.simulado or config.MODELO == "simulado":
         cliente = ClienteLLM([ProveedorSimulado(MODELO_SIMULADO)], usar_cache=False)
         a.guion, a.memoria = True, True
+        config.RAG_MODO = "lexico"  # sin red: buscar_catalogo no pide embeddings aunque haya llave en .env
     else:
         cliente = ClienteLLM.desde_config()
     if a.memoria:

@@ -34,6 +34,17 @@ python -m modulab.demo --memoria             # sin SQL Server (base en memoria)
 python -m pytest -q                          # pruebas sin modelo (las de SQL Server se saltan si no hay base)
 ```
 
+### RAG del catálogo
+
+```bash
+python -m modulab.rag.indexar --revisar      # ¿el índice data/indice_rag.json está al día? (no gasta cuota)
+python -m modulab.rag.indexar                # reindexa lo que cambió en catalogo.json o data/corpus/
+python -m modulab.rag.calibrar               # consultas de prueba y umbral sugerido (RAG_UMBRAL en .env)
+python -m modulab.rag.revisar_traza          # qué devolvió buscar_catalogo en la última traza (--todas: rag vs léxico)
+```
+
+`buscar_catalogo` usa el RAG si hay `GEMINI_API_KEY` y el índice está vigente; si no, la búsqueda por palabras. La traza dice cuál respondió (`metodo`). Si cambias una ficha o un documento del corpus, reindexa y sube el índice en el mismo commit.
+
 Salidas en `outputs/<sesión>/` (config.json, maqueta.html, cotización borrador) y trazas en `outputs/trazas/*.jsonl` (y en la tabla `dbo.trazas` si `TRAZAS_EN_BASE=1`).
 
 ## Evaluación

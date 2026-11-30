@@ -52,6 +52,17 @@ OUTPUTS_DIR = RAIZ / "outputs"
 TRAZAS_DIR = OUTPUTS_DIR / "trazas"
 CACHE_DIR = RAIZ / ".cache_llm"
 
+# --- RAG (Gustavo) -------------------------------------------------------------
+# RAG_MODO: "auto" (RAG si hay llave e índice vigente; si no, búsqueda por palabras), "rag" o "lexico".
+RAG_MODO = _env("RAG_MODO", "auto")
+RAG_MODELO_EMBEDDINGS = _env("RAG_MODELO_EMBEDDINGS", "gemini-embedding-001")
+RAG_DIMENSION = int(_env("RAG_DIMENSION", "768"))
+# Similitud mínima para que un documento cuente como resultado. Se calibra con python -m modulab.rag.calibrar.
+RAG_UMBRAL = float(_env("RAG_UMBRAL", "0.655"))
+# Máximo de documentos de apoyo (casos, FAQ, condiciones) por búsqueda, para no desplazar a las fichas.
+RAG_MAX_APOYO = int(_env("RAG_MAX_APOYO", "2"))
+RAG_INDICE_PATH = DATA_DIR / "indice_rag.json"
+
 # --- Base de datos -----------------------------------------------------------
 # MODULAB_DB: "sqlserver" (real) o "memoria" (pruebas y demo simulada).
 BASE_DATOS = _env("MODULAB_DB", "sqlserver")
