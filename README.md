@@ -81,11 +81,12 @@ El desarrollo del área de agentes terminó el viernes 27 de noviembre con la ve
 | Guardrails (inyección, precios, memoria, propósito) | Jesús | Listo |
 | Casos de desarrollo (`python -m modulab.casos_dev`) | Jesús | 6/6 |
 | `app.py` (Streamlit) | Gustavo | Versión funcional de Jesús; Gustavo puede rediseñarla conservando `responder`/`confirmar` |
-| `buscar_catalogo`, catálogo, precios, maqueta, PDF | Gustavo | Provisionales funcionales: reemplazar sin cambiar firmas |
+| `buscar_catalogo` con RAG (`modulab/rag/`), modo corpus completo | Gustavo | Listo: umbral calibrado con Gemini (ver `docs/decisiones.md`) |
+| Catálogo y precios | Gustavo | Revisados: precios sintéticos que el cliente revisó como cercanos a los suyos (ver *Datos*) |
+| Maqueta y PDF | Gustavo | Provisionales funcionales: reemplazar sin cambiar firmas |
 | `validator.py` V1–V9 (18 pruebas) | Carlos | Listo en el [PR #3](https://github.com/JECR2005/DAI_proyecto/pull/3) |
 | `eval/`: 40 casos, usuario simulado, métricas y líneas base | Carlos | Listo en el PR #3; primera corrida de desarrollo hecha; falta la evaluación final |
 | Trazas también en SQL Server; corpus de 15 preguntas frecuentes y 5 condiciones comerciales | Carlos | Listo en el PR #3 (`COND-01`, `02`, `03` y `05` son condiciones inventadas) |
-| RAG en `buscar_catalogo`, datos reales del cliente | Gustavo | Pendiente |
 
 ### Para `app.py` (Gustavo)
 
@@ -137,11 +138,11 @@ El validador y los 40 casos están en el PR #3. Lo más urgente ahora es el etiq
 
 El cambio principal es sustituir la búsqueda provisional por el RAG sin tocar a los agentes.
 
-- [ ] Reemplazar la búsqueda léxica de `buscar_catalogo` (`modulab/tools/catalogo.py`) por el RAG, con los mismos argumentos y el mismo formato de salida (fichas con `doc_id`). Debe seguir devolviendo primero la ficha cuando la consulta trae el id de un módulo (`test_buscar_por_id_de_modulo_devuelve_su_ficha`).
-- [ ] Comprobar en una traza que, para la estética, `buscar_catalogo` devuelve las fichas de Citas, Recordatorios, Expediente e Inventario.
-- [ ] Agregar el modo "corpus completo en el prompt" para la comparación de la ficha (RAG contra todo el corpus).
+- [x] Reemplazar la búsqueda léxica de `buscar_catalogo` (`modulab/tools/catalogo.py`) por el RAG, con los mismos argumentos y el mismo formato de salida (fichas con `doc_id`). Debe seguir devolviendo primero la ficha cuando la consulta trae el id de un módulo (`test_buscar_por_id_de_modulo_devuelve_su_ficha`).
+- [x] Comprobar en una traza que, para la estética, `buscar_catalogo` devuelve las fichas de Citas, Recordatorios, Expediente e Inventario.
+- [x] Agregar el modo "corpus completo en el prompt" para la comparación de la ficha (RAG contra todo el corpus).
 - [ ] Revisar el corpus `data/corpus/` (30 archivos que, con las 12 fichas de `catalogo.json`, suman 42 documentos): 10 casos de uso, 15 `FAQ-*` y 5 `COND-*`. La primera línea de cada documento lista los módulos que respalda (el validador V9 la usa). Sustituir `COND-01`, `02`, `03` y `05`, que son condiciones inventadas, con las del cliente.
-- [ ] Revisar `data/catalogo.json` y `data/precios.csv`: nombres, dependencias, giros y precios. Cargar los precios reales del cliente y declarar qué es real y qué sintético.
+- [x] Revisar `data/catalogo.json` y `data/precios.csv`: nombres, dependencias, giros y precios. Cargar los precios reales del cliente y declarar qué es real y qué sintético (sección *Datos*).
 - [ ] Etiquetado ciego: llenar `eval/etiquetas/gustavo.json` **sin mirar `eval/casos/`**, y pedir 2 o 3 casos a personas ajenas ([`docs/CASOS_EXTERNOS.md`](docs/CASOS_EXTERNOS.md)).
 - [ ] Sesiones con los dueños que aceptaron probar el prototipo (la estética y la fonda), con el cuestionario de 5 preguntas; solo se anota su giro y su forma de trabajar.
 - [ ] Si reemplaza la maqueta o `generar_configuracion` (`modulab/tools/salidas.py`), conservar:
@@ -160,6 +161,19 @@ El cambio principal es sustituir la búsqueda provisional por el RAG sin tocar a
 - [ ] Probar `python -m modulab.demo --guion --trazas` y `streamlit run app.py` con el caso de la estética.
 - [ ] Revisar la descripción de la estética en `modulab/guion_estetica.py`: sin datos de los niños ni de los papás.
 - [ ] Pasarle a Jesús su usuario de GitHub para asignarlos como revisores.
+
+## Datos
+
+No se usan datos personales reales. Qué es sintético y qué viene del cliente:
+
+| Dato | Origen |
+| --- | --- |
+| Catálogo (`data/catalogo.json`): 12 módulos, dependencias y giros | Redactado por el equipo |
+| Precios (`data/precios.csv`) | Sintéticos, redactados por el equipo; el cliente (el desarrollador web) los revisó y dijo que se parecen a lo que cobra. Se conservan los sintéticos |
+| Corpus: 10 casos de uso, 15 preguntas frecuentes | Sintéticos, redactados por el equipo |
+| Condiciones comerciales `COND-01`, `02`, `03` y `05` | Inventadas por el equipo (tiempos, mantenimiento, hospedaje, cambios); `COND-04` describe el prototipo |
+| Caso de la estética infantil | Descripción del giro y la forma de trabajar de su dueña, con su permiso; sin datos de los niños ni de sus papás |
+| 10 casos externos (`eval/fuentes_externas/`) | Redactados por personas ajenas al equipo, sin nombres |
 
 ## Uso de asistentes de IA
 
