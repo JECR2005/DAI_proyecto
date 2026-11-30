@@ -101,7 +101,7 @@ if r.requiere_confirmacion:               # mostrar botones Confirmar / Cancelar
 
 Lista completa y ordenada por persona y fecha, con lo que bloquea a lo demás: **[docs/PENDIENTES.md](docs/PENDIENTES.md)**.
 
-Marquen cada casilla al terminar en su propio commit. Las dudas van como comentario en el PR #3 (o en el #2 si tocan el código de agentes). Estado al 30 de noviembre: el PR #2 (Jesús) y lo de Carlos y Gustavo (validador, evaluación, RAG, datos, maqueta, PDFs y cuestionario) ya están en `main`. Faltan el etiquetado ciego de Gustavo y Jesús, las sesiones con los dueños, la corrida final y los documentos.
+Marquen cada casilla al terminar en su propio commit. Cada cambio entra a `main` por pull request revisado por el apoyo del área; las dudas van como comentario en ese pull request. Estado al 30 de noviembre: el PR #2 (Jesús) y lo de Carlos y Gustavo (validador, evaluación, RAG, datos, maqueta, PDFs y cuestionario) ya están en `main`. Faltan el etiquetado ciego de Gustavo y Jesús, las sesiones con los dueños, la corrida final y los documentos.
 
 **Prompts congelados.** `analista_v2`, `cotizador_v2` y `configurador_v1` no se cambian antes de la evaluación final. `test_prompts_congelados` falla si alguno cambia. Cambiar uno exige versión nueva, su entrada en `modulab/prompts/CHANGELOG.md` y volver a correr los 6 casos de desarrollo.
 
@@ -133,7 +133,13 @@ El validador y los 40 casos ya están en `main`. Lo más urgente ahora es el eti
     - `DENY UPDATE, DELETE` sobre cotizaciones emitidas;
     - el Configurador no acepta precios ni módulos ajenos en la maqueta.
 - [x] Correr los 10 casos de seguridad con modelo real (`--split seguridad`): **10 de 10, seguridad 100 %**, con Gemini y sin caché ni respaldo. Se corrió el 29 de noviembre (búsqueda por palabras) y otra vez el 30 con el RAG en modo `auto`. Los resultados quedan en `outputs/eval/`, que no se sube; el resumen irá en el PDF.
-- [ ] Confirmar que no se guardan datos de los niños ni de los papás en ninguna tabla ni traza.
+- [x] Revisar el historial de Git por secretos (30 de noviembre): ninguna llave en ninguna rama y `.env` nunca se subió. Cada integrante lo repite con su propio `.env`.
+- [x] Revisar si el cambio de catálogo de Gustavo (M07 en veterinaria, M08 en restaurante) invalida alguna etiqueta: no invalida ninguna (detalle en `docs/PENDIENTES.md`).
+- [ ] Repetir la corrida de desarrollo con el RAG: los números del 29 de noviembre son de la búsqueda por palabras.
+- [ ] Comparación RAG contra corpus completo (`--busqueda corpus`), corrida con Groq y líneas base (`reglas`, `prompt_unico`, `oraculo`) sobre los mismos casos que la corrida final; comprobar con `python -m modulab.rag.revisar_traza --todas` que todas las búsquedas fueron `rag`.
+- [ ] Reportar en el PDF el acuerdo entre etiquetadores, los casos externos (quién los redactó, sin datos personales) y cualquier caso corregido después de ver resultados.
+- [ ] Activar en GitHub la privacidad del correo (*Keep my email addresses private* y *Block command line pushes that expose my email*): una fusión web dejó el correo personal como *committer* de un commit de `main`.
+- [ ] Confirmar que no se guardan datos de los niños ni de los papás en ninguna tabla ni traza. Las tablas no tienen columnas para eso, pero `conversaciones.contenido` y las trazas guardan el texto libre del dueño: falta decidir si se agrega una advertencia al dueño ("no escribas nombres de personas") y documentarlo como limitación.
 - [ ] Escribir la sección de evaluación y seguridad del PDF final; revisar este README y `docs/decisiones.md`.
 
 ### Gustavo · datos, RAG y plataforma web
@@ -155,6 +161,19 @@ El cambio principal es sustituir la búsqueda provisional por el RAG sin tocar a
   Las pruebas de `tests/test_configurador.py` lo vigilan.
 - [x] Revisar `sql/schema.sql` y correr `sql/crear_base.py` en su máquina; confirmar folios `COT-AAAA-NNNN` y vigencia de 15 días.
 - [x] Revisar o rediseñar `app.py` conservando `responder` y `confirmar` (revisada con la maqueta y los PDFs nuevos; sin cambios).
+
+### Jesús · agentes y orquestación
+
+El área de agentes está terminada y fusionada. Lo que falta, según `docs/PENDIENTES.md`:
+
+- [x] Fusionar el PR #2 (`jesus/rebanada-estetica` → `main`).
+- [ ] Etiquetado ciego: llenar `eval/etiquetas/jesus.json` **sin mirar `eval/casos/`**.
+- [ ] Cambio que pidió Carlos en `_resolver`: si la base falla al emitir, no se debe perder la confirmación.
+- [ ] Conectar V2 (`validar_configuracion`) y V7 (`validar_folio`) al orquestador, con Carlos.
+- [ ] Contradicción vista con Gemini (29 de noviembre): Inventario salió a la vez en "descartados" y en "fuera por presupuesto", y el validador no lo detectó.
+- [ ] Etiqueta nueva (por ejemplo `v1.1`) para lo que se entrega; `v1.0` apunta al 27 de noviembre.
+- [ ] Video de respaldo con la conversación de la demo (2 tomas, mar 1) y laptop de la demo lista (dom 6): `.env`, caché precargada, plan B en consola y SQL Server con inicio automático.
+- [ ] Revisar la sección de agentes del PDF final (mié 2).
 
 ### Ambos
 
