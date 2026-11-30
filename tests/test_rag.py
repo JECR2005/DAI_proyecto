@@ -177,6 +177,17 @@ def test_reconoce_los_giros_del_catalogo_en_la_consulta():
     assert buscador.giros_en("programa de puntos para clientes frecuentes") == []
 
 
+def test_reconoce_el_giro_en_masculino_plural_y_por_su_nombre_comun():
+    """Casos de desarrollo del 29-nov: el analista buscó "veterinario" y no recibió ninguna ficha."""
+    assert buscador.giros_en("veterinario") == ["veterinaria o consultorio"]
+    assert buscador.giros_en("consultorios médicos") == ["veterinaria o consultorio"]
+    assert buscador.giros_en("estética") == ["estética infantil"]
+    assert buscador.giros_en("una fonda de comida corrida") == ["restaurante o venta de comida"]
+    assert buscador.giros_en("academias de inglés") == ["escuela o academia"]
+    assert buscador.giros_en("tiendita de abarrotes") == ["ferretería o tienda"]
+    assert buscador.giros_en("citas y recordatorios") == []
+
+
 def test_consulta_de_giro_trae_sus_fichas_aunque_queden_bajo_el_umbral(rag, monkeypatch):
     monkeypatch.setattr(config, "RAG_UMBRAL", 0.99)
     r = cat.buscar_catalogo(cat.ArgsBuscarCatalogo(consulta="estética infantil"))

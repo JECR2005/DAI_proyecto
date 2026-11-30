@@ -42,7 +42,7 @@ def test_caso_estetica_de_punta_a_punta(tmp_path):
     assert db.repositorio().solicitudes[0]["descripcion"].startswith("Programa de puntos")
     assert db.repositorio().cotizaciones() == []  # nada emitido sin confirmar
     for ruta in r3.archivos.values():
-        assert (tmp_path / "outputs").exists() and ruta and open(ruta, encoding="utf-8").read()
+        assert (tmp_path / "outputs").exists() and ruta and open(ruta, "rb").read()  # el borrador es PDF
     assert orq.sesiones["s1"].trazador.herramientas_usadas == SECUENCIA_ESPERADA
 
 

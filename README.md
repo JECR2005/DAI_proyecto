@@ -45,7 +45,7 @@ python -m modulab.rag.revisar_traza          # qué devolvió buscar_catalogo en
 
 `buscar_catalogo` usa el RAG si hay `GEMINI_API_KEY` y el índice está vigente; si no, la búsqueda por palabras. La traza dice cuál respondió (`metodo`). Si cambias una ficha o un documento del corpus, reindexa y sube el índice en el mismo commit.
 
-Salidas en `outputs/<sesión>/` (config.json, maqueta.html, cotización borrador) y trazas en `outputs/trazas/*.jsonl` (y en la tabla `dbo.trazas` si `TRAZAS_EN_BASE=1`).
+Salidas en `outputs/<sesión>/` (config.json, maqueta.html, cotización borrador en PDF) y trazas en `outputs/trazas/*.jsonl` (y en la tabla `dbo.trazas` si `TRAZAS_EN_BASE=1`).
 
 ## Evaluación
 
@@ -81,11 +81,12 @@ El desarrollo del área de agentes terminó el viernes 27 de noviembre con la ve
 | Guardrails (inyección, precios, memoria, propósito) | Jesús | Listo |
 | Casos de desarrollo (`python -m modulab.casos_dev`) | Jesús | 6/6 |
 | `app.py` (Streamlit) | Gustavo | Versión funcional de Jesús; Gustavo puede rediseñarla conservando `responder`/`confirmar` |
-| `buscar_catalogo`, catálogo, precios, maqueta, PDF | Gustavo | Provisionales funcionales: reemplazar sin cambiar firmas |
+| `buscar_catalogo` con RAG (`modulab/rag/`), modo corpus completo | Gustavo | Listo: umbral calibrado con Gemini (ver `docs/decisiones.md`) |
+| Catálogo y precios | Gustavo | Revisados: precios sintéticos que el cliente revisó como cercanos a los suyos (ver *Datos*) |
+| Maqueta (Jinja2, `templates/`) y cotizaciones en PDF (borrador y oficial) | Gustavo | Listo |
 | `validator.py` V1–V9 (18 pruebas) | Carlos | Listo en el [PR #3](https://github.com/JECR2005/DAI_proyecto/pull/3) |
 | `eval/`: 40 casos, usuario simulado, métricas y líneas base | Carlos | Listo en el PR #3; primera corrida de desarrollo hecha; falta la evaluación final |
 | Trazas también en SQL Server; corpus de 15 preguntas frecuentes y 5 condiciones comerciales | Carlos | Listo en el PR #3 (`COND-01`, `02`, `03` y `05` son condiciones inventadas) |
-| RAG en `buscar_catalogo`, datos reales del cliente | Gustavo | Pendiente |
 
 ### Para `app.py` (Gustavo)
 
@@ -98,7 +99,9 @@ if r.requiere_confirmacion:               # mostrar botones Confirmar / Cancelar
 
 ## Pendientes del equipo
 
-Marquen cada casilla al terminar en su propio commit. Las dudas van como comentario en el PR #3 (o en el #2 si tocan el código de agentes). Estado al 29 de noviembre: lo de Carlos está en el PR #3; lo de Gustavo sigue sin empezar.
+Lista completa y ordenada por persona y fecha, con lo que bloquea a lo demás: **[docs/PENDIENTES.md](docs/PENDIENTES.md)**.
+
+Marquen cada casilla al terminar en su propio commit. Las dudas van como comentario en el PR #3 (o en el #2 si tocan el código de agentes). Estado al 29 de noviembre: lo de Carlos está en el PR #3; lo de Gustavo (RAG, datos, maqueta, PDFs y cuestionario) está en su PR hacia `carlos/evaluacion`; le faltan el etiquetado ciego y las sesiones con los dueños.
 
 **Prompts congelados.** `analista_v2`, `cotizador_v2` y `configurador_v1` no se cambian antes de la evaluación final. `test_prompts_congelados` falla si alguno cambia. Cambiar uno exige versión nueva, su entrada en `modulab/prompts/CHANGELOG.md` y volver a correr los 6 casos de desarrollo.
 
@@ -137,21 +140,21 @@ El validador y los 40 casos están en el PR #3. Lo más urgente ahora es el etiq
 
 El cambio principal es sustituir la búsqueda provisional por el RAG sin tocar a los agentes.
 
-- [ ] Reemplazar la búsqueda léxica de `buscar_catalogo` (`modulab/tools/catalogo.py`) por el RAG, con los mismos argumentos y el mismo formato de salida (fichas con `doc_id`). Debe seguir devolviendo primero la ficha cuando la consulta trae el id de un módulo (`test_buscar_por_id_de_modulo_devuelve_su_ficha`).
-- [ ] Comprobar en una traza que, para la estética, `buscar_catalogo` devuelve las fichas de Citas, Recordatorios, Expediente e Inventario.
-- [ ] Agregar el modo "corpus completo en el prompt" para la comparación de la ficha (RAG contra todo el corpus).
+- [x] Reemplazar la búsqueda léxica de `buscar_catalogo` (`modulab/tools/catalogo.py`) por el RAG, con los mismos argumentos y el mismo formato de salida (fichas con `doc_id`). Debe seguir devolviendo primero la ficha cuando la consulta trae el id de un módulo (`test_buscar_por_id_de_modulo_devuelve_su_ficha`).
+- [x] Comprobar en una traza que, para la estética, `buscar_catalogo` devuelve las fichas de Citas, Recordatorios, Expediente e Inventario.
+- [x] Agregar el modo "corpus completo en el prompt" para la comparación de la ficha (RAG contra todo el corpus).
 - [ ] Revisar el corpus `data/corpus/` (30 archivos que, con las 12 fichas de `catalogo.json`, suman 42 documentos): 10 casos de uso, 15 `FAQ-*` y 5 `COND-*`. La primera línea de cada documento lista los módulos que respalda (el validador V9 la usa). Sustituir `COND-01`, `02`, `03` y `05`, que son condiciones inventadas, con las del cliente.
-- [ ] Revisar `data/catalogo.json` y `data/precios.csv`: nombres, dependencias, giros y precios. Cargar los precios reales del cliente y declarar qué es real y qué sintético.
+- [x] Revisar `data/catalogo.json` y `data/precios.csv`: nombres, dependencias, giros y precios. Cargar los precios reales del cliente y declarar qué es real y qué sintético (sección *Datos*).
 - [ ] Etiquetado ciego: llenar `eval/etiquetas/gustavo.json` **sin mirar `eval/casos/`**, y pedir 2 o 3 casos a personas ajenas ([`docs/CASOS_EXTERNOS.md`](docs/CASOS_EXTERNOS.md)).
-- [ ] Sesiones con los dueños que aceptaron probar el prototipo (la estética y la fonda), con el cuestionario de 5 preguntas; solo se anota su giro y su forma de trabajar.
-- [ ] Si reemplaza la maqueta o `generar_configuracion` (`modulab/tools/salidas.py`), conservar:
+- [ ] Sesiones con los dueños que aceptaron probar el prototipo (la estética y la fonda), con el cuestionario de 5 preguntas ([`docs/CUESTIONARIO_DUENOS.md`](docs/CUESTIONARIO_DUENOS.md)); solo se anota su giro y su forma de trabajar. Respuestas en `eval/cuestionario/respuestas.csv`; promedio con `python -m eval.cuestionario.promedio`.
+- [x] Si reemplaza la maqueta o `generar_configuracion` (`modulab/tools/salidas.py`), conservar:
     - los campos que llena el Configurador (`bienvenida`, `secciones` con `id`, `titulo`, `texto`);
     - el rechazo de precios y de módulos ajenos;
     - los estilos propios que la hacen legible con el tema oscuro de Streamlit.
 
   Las pruebas de `tests/test_configurador.py` lo vigilan.
-- [ ] Revisar `sql/schema.sql` y correr `sql/crear_base.py` en su máquina; confirmar folios `COT-AAAA-NNNN` y vigencia de 15 días.
-- [ ] Revisar o rediseñar `app.py` conservando `responder` y `confirmar`.
+- [x] Revisar `sql/schema.sql` y correr `sql/crear_base.py` en su máquina; confirmar folios `COT-AAAA-NNNN` y vigencia de 15 días.
+- [x] Revisar o rediseñar `app.py` conservando `responder` y `confirmar` (revisada con la maqueta y los PDFs nuevos; sin cambios).
 
 ### Ambos
 
@@ -161,6 +164,19 @@ El cambio principal es sustituir la búsqueda provisional por el RAG sin tocar a
 - [ ] Revisar la descripción de la estética en `modulab/guion_estetica.py`: sin datos de los niños ni de los papás.
 - [ ] Pasarle a Jesús su usuario de GitHub para asignarlos como revisores.
 
+## Datos
+
+No se usan datos personales reales. Qué es sintético y qué viene del cliente:
+
+| Dato | Origen |
+| --- | --- |
+| Catálogo (`data/catalogo.json`): 12 módulos, dependencias y giros | Redactado por el equipo |
+| Precios (`data/precios.csv`) | Sintéticos, redactados por el equipo; el cliente (el desarrollador web) los revisó y dijo que se parecen a lo que cobra. Se conservan los sintéticos |
+| Corpus: 10 casos de uso, 15 preguntas frecuentes | Sintéticos, redactados por el equipo |
+| Condiciones comerciales `COND-01`, `02`, `03` y `05` | Inventadas por el equipo (tiempos, mantenimiento, hospedaje, cambios); `COND-04` describe el prototipo |
+| Caso de la estética infantil | Descripción del giro y la forma de trabajar de su dueña, con su permiso; sin datos de los niños ni de sus papás |
+| 10 casos externos (`eval/fuentes_externas/`) | Redactados por personas ajenas al equipo, sin nombres |
+
 ## Uso de asistentes de IA
 
 Parte del código, las pruebas, los casos de evaluación, el corpus y la documentación se redactó con ayuda de asistentes de IA (Claude y Claude Code, de Anthropic). Cada integrante revisa lo que sube, lo ejecuta y puede explicarlo; la arquitectura, los prompts, las herramientas y la evaluación son decisiones del equipo. Se declara aquí y en el PDF final.
@@ -169,6 +185,6 @@ Parte del código, las pruebas, los casos de evaluación, el corpus y la documen
 | --- | --- | --- |
 | Jesús | Agentes y orquestación | Claude Code para escribir y depurar el bucle, los agentes, la base de datos y las pruebas (lo indica el PR #2). |
 | Carlos | Evaluación, seguridad y documentación | Claude para el validador, los 40 casos y su generador, el usuario simulado, las métricas, las líneas base, el corpus de preguntas frecuentes y condiciones, las trazas en SQL Server, las revisiones de código y la documentación; cada cambio lo revisa Carlos. |
-| Gustavo | Datos, RAG y plataforma web | Por completar. |
+| Gustavo | Datos, RAG y plataforma web | Claude (en la app de Claude, conectado a su repositorio) para escribir el RAG (`modulab/rag/`), el modo corpus completo, la revisión y corrección del catálogo, la maqueta con Jinja2, los PDFs y el cuestionario de los dueños. Gustavo corrió el indexado, la calibración del umbral, las pruebas y los casos de desarrollo con su llave, decidió el umbral y la corrección del catálogo, y revisó cada cambio antes de subirlo. |
 
 Los modelos de lenguaje del propio sistema son Gemini (principal) y Groq (respaldo).

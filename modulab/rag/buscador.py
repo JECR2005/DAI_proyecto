@@ -92,19 +92,36 @@ def _sin_acentos(texto: str) -> str:
     return unicodedata.normalize("NFKD", texto.lower()).encode("ascii", "ignore").decode()
 
 
-def giros_en(consulta: str) -> list[str]:
-    """Giros del catálogo que nombra la consulta ("estética infantil", "veterinaria", "venta de comida"...).
+# Raíces con las que se reconoce cada giro: cubren masculino y femenino, singular y plural ("veterinario",
+# "veterinarias") y los nombres comunes del giro. Casos de desarrollo del 29-nov: el analista buscó
+# "veterinario" y, como el giro dice "veterinaria", no recibió ninguna ficha. Un giro nuevo del catálogo
+# sin raíces aquí se reconoce por sus palabras exactas.
+RAICES_GIRO = {
+    "estética infantil": ["estetic", "peluqueri"],
+    "veterinaria o consultorio": ["veterinari", "consultori"],
+    "escuela o academia": ["escuel", "academi", "colegio"],
+    "ferretería o tienda": ["ferreter", "tienda", "abarrote"],
+    "restaurante o venta de comida": ["restaurant", "comida", "fonda", "cocina economica", "cafeteri", "taqueri"],
+}
 
-    Cada giro se reconoce por cualquiera de sus partes ("veterinaria o consultorio" → "veterinaria",
-    "consultorio"); una parte cuenta si todas sus palabras aparecen en la consulta.
+
+def giros_en(consulta: str) -> list[str]:
+    """Giros del catálogo que nombra la consulta ("estética infantil", "veterinario", "una fonda"...).
+
+    Una raíz cuenta si alguna palabra de la consulta empieza con ella (o, si tiene dos palabras, si esas
+    dos palabras aparecen seguidas). Sin raíces, un giro se reconoce si todas las palabras de alguna de sus
+    partes aparecen en la consulta ("veterinaria o consultorio" → "veterinaria" o "consultorio").
     """
-    palabras = set(re.findall(r"[a-z0-9]+", _sin_acentos(consulta)))
+    palabras = re.findall(r"[a-z0-9]+", _sin_acentos(consulta))
+    texto = " ".join(palabras)
     encontrados = []
     for giro in datos.catalogo()["giros"]:
-        for parte in _sin_acentos(giro).split(" o "):
-            if set(parte.split()) <= palabras:
+        raices = RAICES_GIRO.get(giro)
+        if raices:
+            if any((" " in r and f" {r}" in f" {texto}") or any(p.startswith(r) for p in palabras) for r in raices):
                 encontrados.append(giro)
-                break
+        elif any(set(parte.split()) <= set(palabras) for parte in _sin_acentos(giro).split(" o ")):
+            encontrados.append(giro)
     return encontrados
 
 

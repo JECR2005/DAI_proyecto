@@ -1,5 +1,5 @@
 {
-  "_nota": "PROVISIONAL para la rebanada vertical. Gustavo lo sustituye por el catálogo oficial; respetar los campos id, nombre, tipo, requiere, giros, descripcion, ejemplos y doc_id.",
+  "_nota": "Catálogo del prototipo (Gustavo). Módulos y textos redactados por el equipo; precios en precios.csv. Si cambias una ficha, corre python -m modulab.rag.indexar. Respetar los campos id, nombre, tipo, requiere, giros, descripcion, ejemplos y doc_id.",
   "giros": [
     "estética infantil",
     "veterinaria o consultorio",
@@ -36,12 +36,12 @@
      "ejemplos": ["La estilista ve qué corte se hizo el niño la última vez y qué le gusta.", "Un consultorio consulta el historial del paciente."],
      "doc_id": "FICHA-M06"},
     {"id": "M07", "nombre": "Inventario", "tipo": "adicional", "requiere": ["M01"],
-     "giros": ["ferretería o tienda", "restaurante o venta de comida", "estética infantil"],
+     "giros": ["ferretería o tienda", "restaurante o venta de comida", "estética infantil", "veterinaria o consultorio"],
      "descripcion": "Existencias de productos con entradas, salidas y aviso de producto por agotarse. Se descuenta solo con cada venta.",
      "ejemplos": ["Una estética que vende moños y shampoo sabe cuánto le queda.", "Una ferretería controla sus existencias."],
      "doc_id": "FICHA-M07"},
     {"id": "M08", "nombre": "Catálogo de productos en línea", "tipo": "adicional", "requiere": [],
-     "giros": ["ferretería o tienda", "estética infantil"],
+     "giros": ["ferretería o tienda", "estética infantil", "restaurante o venta de comida"],
      "descripcion": "Página con los productos del negocio, fotos y precios para consulta de los clientes.",
      "ejemplos": ["Mostrar los accesorios para el cabello que vende la estética."],
      "doc_id": "FICHA-M08"},

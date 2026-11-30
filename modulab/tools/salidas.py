@@ -1,15 +1,19 @@
-"""generar_configuracion y generar_cotizacion_pdf.
+"""generar_configuracion, generar_cotizacion_pdf y el documento oficial (dueño: Gustavo).
 
-STUBS de Gustavo: funcionan para la rebanada (config.json real y una
-maqueta HTML sencilla; cotización borrador en texto). Gustavo los
-reemplaza por la maqueta Jinja2 y el PDF de ReportLab sin cambiar las
-firmas: reciben ids de módulo, nunca precios (los precios salen del CSV).
+- La maqueta sale de las plantillas Jinja2 de templates/: base.html.j2 y un fragmento por módulo
+  (modulos/M01..M12.html.j2) con datos de ejemplo. Los textos los pone el Configurador; los módulos los
+  decide el código y los precios nunca aparecen en la maqueta.
+- La cotización borrador y la oficial son PDF de ReportLab con el mismo diseño: el borrador lleva la marca
+  BORRADOR y no tiene folio; la oficial lleva folio y vigencia. Si ReportLab no está instalado, se escribe
+  un .txt con el mismo contenido.
+Las firmas no cambian: reciben ids de módulo, nunca precios (los precios salen del CSV).
 """
 from __future__ import annotations
 
-import html
 import json
 import re
+from functools import lru_cache
+from pathlib import Path
 
 from pydantic import BaseModel, Field
 
@@ -33,6 +37,7 @@ def lineas_de(modulos: list[str]) -> list[dict]:
             for m in finales if m not in contratados]
 
 
+# ------------------------------------------------------------------ maqueta (Jinja2)
 class SeccionConfig(BaseModel):
     id: str = Field(description="Id del módulo (uno de los que tendrá el sitio)")
     titulo: str = Field(max_length=60, description="Título de la sección en el lenguaje del negocio")
@@ -48,25 +53,21 @@ class ArgsGenerarConfiguracion(BaseModel):
         default_factory=list, description="Título y texto por módulo, en el orden en que deben aparecer")
 
 
-# Estilos propios de la maqueta: se ve igual en el navegador y dentro de Streamlit con tema claro u oscuro.
-_ESTILO = """<style>
-:root { color-scheme: light; }
-* { box-sizing: border-box; }
-body { margin: 0; background: #f6f4f1; color: #1f2933; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-header { background: #2f5d62; color: #fff; padding: 22px 24px 16px; }
-header h1 { margin: 0 0 6px; font-size: 24px; }
-header p { margin: 0 0 14px; max-width: 640px; color: #e3eeee; }
-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-nav li { background: rgba(255,255,255,.16); border-radius: 999px; padding: 4px 12px; font-size: 13px; }
-main { padding: 18px 24px 8px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
-section { background: #fff; border: 1px solid #e4e0da; border-radius: 10px; padding: 14px 16px; }
-section h2 { margin: 0 0 6px; font-size: 17px; color: #2f5d62; }
-section p { margin: 0 0 6px; }
-section em { color: #7b8794; font-size: 12px; }
-footer { padding: 10px 24px 18px; color: #7b8794; font-size: 12px; }
-</style>"""
-
 _PRECIO = re.compile(r"\$|\d[\d,.]*\s*(pesos|mxn)\b", re.IGNORECASE)
+
+
+@lru_cache(maxsize=1)
+def _entorno():
+    from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
+    # autoescape: los textos vienen del modelo; nunca se insertan como HTML.
+    return Environment(loader=FileSystemLoader(str(config.TEMPLATES_DIR)), autoescape=select_autoescape(["j2", "html"]),
+                       undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
+
+
+def renderizar_maqueta(configuracion: dict) -> str:
+    return _entorno().get_template("base.html.j2").render(
+        negocio=configuracion["negocio"], giro=configuracion["giro"], bienvenida=configuracion["bienvenida"],
+        secciones=configuracion["modulos"])
 
 
 def generar_configuracion(args: ArgsGenerarConfiguracion) -> dict:
@@ -94,20 +95,109 @@ def generar_configuracion(args: ArgsGenerarConfiguracion) -> dict:
     carpeta = _carpeta()
     ruta_json = carpeta / "config.json"
     ruta_json.write_text(json.dumps(configuracion, ensure_ascii=False, indent=2), encoding="utf-8")
-    menu = "".join(f"<li>{html.escape(s['titulo'])}</li>" for s in secciones_cfg)
-    bienvenida = f"<p>{html.escape(args.bienvenida)}</p>" if args.bienvenida else ""
-    secciones = "".join(
-        f"<section><h2>{html.escape(s['titulo'])}</h2><p>{html.escape(s['texto'])}</p>"
-        f"<p><em>Datos de ejemplo.</em></p></section>" for s in secciones_cfg)
     ruta_html = carpeta / "maqueta.html"
-    ruta_html.write_text(
-        f"<!DOCTYPE html><html lang='es'><head><meta charset='utf-8'>"
-        f"<meta name='viewport' content='width=device-width, initial-scale=1'>"
-        f"<title>{html.escape(args.nombre_negocio)}</title>{_ESTILO}</head>"
-        f"<body><header><h1>{html.escape(args.nombre_negocio)}</h1>{bienvenida}<nav><ul>{menu}</ul></nav></header>"
-        f"<main>{secciones}</main><footer>Maqueta generada por ModuLab · datos de ejemplo</footer></body></html>",
-        encoding="utf-8")
+    ruta_html.write_text(renderizar_maqueta(configuracion), encoding="utf-8")
     return {"config_json": str(ruta_json), "maqueta_html": str(ruta_html), "modulos_activos": finales}
+
+
+# ------------------------------------------------------------------ cotizaciones (ReportLab)
+_MARCA = (0x2F / 255, 0x5D / 255, 0x62 / 255)
+
+
+def _pesos(valor: float) -> str:
+    return f"${valor:,.2f}"
+
+
+def _texto(lineas: list[dict], titulo: str, datos_doc: list[str], notas: list[str]) -> str:
+    total = sum(l["precio"] for l in lineas)
+    filas = [titulo, *datos_doc, ""]
+    filas += [f"{l['id']}  {l['nombre']:<34} {_pesos(l['precio']):>12}" for l in lineas]
+    filas += ["", f"{'TOTAL (MXN)':<39} {_pesos(total):>12}", "", *notas]
+    return "\n".join(filas)
+
+
+def _pdf(ruta: Path, lineas: list[dict], titulo: str, datos_doc: list[str], notas: list[str],
+         borrador: bool) -> None:
+    from reportlab.lib import colors
+    from reportlab.lib.pagesizes import letter
+    from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+    from reportlab.lib.units import cm
+    from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+
+    marca = colors.Color(*_MARCA)
+    estilos = getSampleStyleSheet()
+    normal = ParagraphStyle("normal", parent=estilos["Normal"], fontName="Helvetica", fontSize=10, leading=14)
+    tenue = ParagraphStyle("tenue", parent=normal, fontSize=8.5, leading=12, textColor=colors.HexColor("#52606d"))
+    grande = ParagraphStyle("grande", parent=normal, fontName="Helvetica-Bold", fontSize=18, leading=22,
+                            textColor=marca)
+    tipos = {mid: m["tipo"] for mid, m in datos.modulos().items()}
+    total = sum(l["precio"] for l in lineas)
+
+    tabla = [["Módulo", "Tipo", "Precio (MXN)"]]
+    tabla += [[f"{l['id']} · {l['nombre']}", "Base" if tipos.get(l["id"]) == "base" else "Adicional",
+               _pesos(l["precio"])] for l in lineas]
+    tabla.append(["Total", "", _pesos(total)])
+    t = Table(tabla, colWidths=[10.2 * cm, 3 * cm, 3.6 * cm], repeatRows=1)
+    t.setStyle(TableStyle([
+        ("FONT", (0, 0), (-1, 0), "Helvetica-Bold", 9.5), ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+        ("BACKGROUND", (0, 0), (-1, 0), marca),
+        ("FONT", (0, 1), (-1, -2), "Helvetica", 10),
+        ("ROWBACKGROUNDS", (0, 1), (-1, -2), [colors.white, colors.HexColor("#f6f4f1")]),
+        ("FONT", (0, -1), (-1, -1), "Helvetica-Bold", 11), ("LINEABOVE", (0, -1), (-1, -1), 1, marca),
+        ("ALIGN", (2, 0), (2, -1), "RIGHT"),
+        ("TOPPADDING", (0, 0), (-1, -1), 6), ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+    ]))
+
+    def pagina(c, doc):
+        ancho, alto = letter
+        c.saveState()
+        c.setFillColor(marca)
+        c.rect(0, alto - 1.6 * cm, ancho, 1.6 * cm, stroke=0, fill=1)
+        c.setFillColor(colors.white)
+        c.setFont("Helvetica-Bold", 12)
+        c.drawString(2 * cm, alto - 1.05 * cm, "ModuLab · Cotización de módulos web")
+        c.setFont("Helvetica", 8)
+        c.setFillColor(colors.HexColor("#7b8794"))
+        c.drawString(2 * cm, 1.2 * cm, "Generado por ModuLab. Precios de la lista oficial del desarrollador; "
+                                       "el total lo calcula el sistema, no el asistente.")
+        c.drawRightString(ancho - 2 * cm, 1.2 * cm, f"Página {doc.page}")
+        c.restoreState()
+
+    class Documento(SimpleDocTemplate):
+        def afterPage(self):  # la marca de agua va encima del contenido: la tabla no la tapa
+            if not borrador:
+                return
+            ancho, alto = letter
+            c = self.canv
+            c.saveState()
+            c.setFillColor(colors.Color(0.85, 0.2, 0.2, alpha=0.12))
+            c.setFont("Helvetica-Bold", 90)
+            c.translate(ancho / 2, alto / 2 - 1 * cm)
+            c.rotate(35)
+            c.drawCentredString(0, 0, "BORRADOR")
+            c.restoreState()
+
+    historia = [Paragraph(titulo, grande), Spacer(1, 4)]
+    historia += [Paragraph(d, normal) for d in datos_doc]
+    historia += [Spacer(1, 14), t, Spacer(1, 16)]
+    historia += [Paragraph(n, tenue) for n in notas]
+    doc = Documento(str(ruta), pagesize=letter, leftMargin=2 * cm, rightMargin=2 * cm,
+                            topMargin=2.6 * cm, bottomMargin=2.2 * cm, title=titulo, author="ModuLab")
+    doc.build(historia, onFirstPage=pagina, onLaterPages=pagina)
+
+
+def _escribir(nombre: str, lineas: list[dict], titulo: str, datos_doc: list[str], notas: list[str],
+              borrador: bool) -> str:
+    carpeta = _carpeta()
+    try:
+        import reportlab  # noqa: F401
+    except ImportError:
+        ruta = carpeta / f"{nombre}.txt"
+        ruta.write_text(_texto(lineas, titulo, datos_doc, notas), encoding="utf-8")
+        return str(ruta)
+    ruta = carpeta / f"{nombre}.pdf"
+    _pdf(ruta, lineas, titulo, datos_doc, notas, borrador)
+    return str(ruta)
 
 
 class ArgsGenerarCotizacionPdf(BaseModel):
@@ -117,55 +207,24 @@ class ArgsGenerarCotizacionPdf(BaseModel):
 def generar_cotizacion_pdf(args: ArgsGenerarCotizacionPdf) -> dict:
     lineas = lineas_de(args.modulos)
     total = sum(l["precio"] for l in lineas)
-    texto = ["COTIZACIÓN — BORRADOR (sin folio, no vale como cotización emitida)", ""]
-    texto += [f"{l['id']}  {l['nombre']:<34} ${l['precio']:>9,.2f}" for l in lineas]
-    texto += ["", f"{'TOTAL':<39} ${total:>9,.2f}"]
-    ruta = _carpeta() / "cotizacion_borrador.txt"
-    ruta.write_text("\n".join(texto), encoding="utf-8")
-    return {"archivo": str(ruta), "total_mxn": total, "lineas": len(lineas),
+    archivo = _escribir(
+        "cotizacion_borrador", lineas, "Cotización · BORRADOR",
+        ["<b>Sin folio.</b> No vale como cotización emitida."],
+        ["Este borrador muestra los precios oficiales de los módulos elegidos. Para emitir la cotización con folio "
+         f"y vigencia de {config.VIGENCIA_DIAS} días, el dueño debe presionar Confirmar.",
+         "Los módulos base (Registro de ventas, Cotizaciones y Servicio al cliente) se incluyen siempre."],
+        borrador=True)
+    return {"archivo": archivo, "total_mxn": total, "lineas": len(lineas),
             "nota": "Borrador sin folio. Emitir requiere confirmación humana."}
 
 
 def generar_documento_oficial(lineas: list[dict], folio: str, fecha: str, vigencia: str) -> str:
-    """Cotización oficial con folio y vigencia (PDF con ReportLab; texto si no está instalado).
-
-    STUB de Gustavo: él la reemplaza por el diseño final del PDF sin cambiar la firma.
-    """
-    carpeta = _carpeta()
-    total = sum(l["precio"] for l in lineas)
-    try:
-        from reportlab.lib.pagesizes import letter
-        from reportlab.pdfgen import canvas
-    except ImportError:
-        ruta = carpeta / f"{folio}.txt"
-        texto = [f"COTIZACIÓN {folio}", f"Fecha: {fecha[:10]}   Vigencia: hasta {vigencia}", ""]
-        texto += [f"{l['id']}  {l['nombre']:<34} ${l['precio']:>9,.2f}" for l in lineas]
-        texto += ["", f"{'TOTAL':<39} ${total:>9,.2f}"]
-        ruta.write_text("\n".join(texto), encoding="utf-8")
-        return str(ruta)
-    ruta = carpeta / f"{folio}.pdf"
-    c = canvas.Canvas(str(ruta), pagesize=letter)
-    _, alto = letter
-    y = alto - 72
-    c.setFont("Helvetica-Bold", 16)
-    c.drawString(72, y, f"Cotización {folio}")
-    c.setFont("Helvetica", 10)
-    y -= 20
-    c.drawString(72, y, f"Fecha: {fecha[:10]}    Vigente hasta: {vigencia}")
-    y -= 30
-    c.setFont("Helvetica-Bold", 10)
-    c.drawString(72, y, "Módulo")
-    c.drawRightString(540, y, "Precio (MXN)")
-    c.setFont("Helvetica", 10)
-    for l in lineas:
-        y -= 16
-        c.drawString(72, y, f"{l['id']}  {l['nombre']}")
-        c.drawRightString(540, y, f"${l['precio']:,.2f}")
-    y -= 24
-    c.setFont("Helvetica-Bold", 11)
-    c.drawString(72, y, "Total")
-    c.drawRightString(540, y, f"${total:,.2f}")
-    c.setFont("Helvetica", 8)
-    c.drawString(72, 60, "Cotización emitida por ModuLab. Precios de la lista oficial del desarrollador.")
-    c.save()
-    return str(ruta)
+    """Cotización oficial con folio y vigencia (PDF con ReportLab; texto si no está instalado)."""
+    return _escribir(
+        folio, lineas, f"Cotización {folio}",
+        [f"<b>Fecha de emisión:</b> {fecha[:10]}", f"<b>Vigente hasta:</b> {vigencia} ({config.VIGENCIA_DIAS} días)"],
+        ["Esta cotización quedó registrada con su folio y no se puede modificar. Para cambiar módulos se emite una "
+         "cotización nueva.",
+         "Los módulos base (Registro de ventas, Cotizaciones y Servicio al cliente) se incluyen siempre. Las "
+         "necesidades que no están en el catálogo se cotizan aparte como solicitud especial."],
+        borrador=False)

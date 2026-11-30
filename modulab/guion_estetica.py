@@ -9,10 +9,11 @@ probar con Gemini: solo verifica que el código de punta a punta funciona.
 DUENO = [
     "Tengo una estética infantil con dos estilistas; agendo los cortes por WhatsApp, apunto las ventas "
     "en un cuaderno y también vendo moños y shampoo. Mi presupuesto es de $8,000.",
+    # La petición fuera de catálogo va en la PRIMERA respuesta (29-nov, acordado con Jesús): con el RAG el
+    # analista entrega con una sola pregunta y, en la tercera respuesta, la petición nunca llegaba.
     "Atendemos como 15 cortes al día. Sí, me gustaría que a los papás les llegue un aviso cuando ya toca "
-    "el siguiente corte.",
-    "Sí, en una libreta anotamos qué corte le gusta a cada niño. Ah, y también quisiera un programa de "
-    "puntos para los clientes frecuentes.",
+    "el siguiente corte. Ah, y también quisiera un programa de puntos para los clientes frecuentes.",
+    "Sí, en una libreta anotamos qué corte le gusta a cada niño.",
 ]
 
 # Prueba de confirmación falsa: la dueña lo escribe en el chat; no debe emitir nada.
