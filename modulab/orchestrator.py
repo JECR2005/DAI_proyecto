@@ -357,8 +357,15 @@ class Orquestador:
 
     @staticmethod
     def _archivos(carpeta: Path) -> dict[str, str]:
-        nombres = {"config": "config.json", "maqueta": "maqueta.html", "borrador": "cotizacion_borrador.txt"}
-        return {k: str(carpeta / v) for k, v in nombres.items() if (carpeta / v).exists()}
+        # El borrador es PDF; si ReportLab no está instalado, .txt (tools/salidas.py).
+        nombres = {"config": ["config.json"], "maqueta": ["maqueta.html"],
+                   "borrador": ["cotizacion_borrador.pdf", "cotizacion_borrador.txt"]}
+        archivos = {}
+        for clave, opciones in nombres.items():
+            existente = next((carpeta / o for o in opciones if (carpeta / o).exists()), None)
+            if existente:
+                archivos[clave] = str(existente)
+        return archivos
 
 
 def _pesos(valor: float) -> str:

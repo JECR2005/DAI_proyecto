@@ -45,7 +45,7 @@ python -m modulab.rag.revisar_traza          # qué devolvió buscar_catalogo en
 
 `buscar_catalogo` usa el RAG si hay `GEMINI_API_KEY` y el índice está vigente; si no, la búsqueda por palabras. La traza dice cuál respondió (`metodo`). Si cambias una ficha o un documento del corpus, reindexa y sube el índice en el mismo commit.
 
-Salidas en `outputs/<sesión>/` (config.json, maqueta.html, cotización borrador) y trazas en `outputs/trazas/*.jsonl` (y en la tabla `dbo.trazas` si `TRAZAS_EN_BASE=1`).
+Salidas en `outputs/<sesión>/` (config.json, maqueta.html, cotización borrador en PDF) y trazas en `outputs/trazas/*.jsonl` (y en la tabla `dbo.trazas` si `TRAZAS_EN_BASE=1`).
 
 ## Evaluación
 
@@ -83,7 +83,7 @@ El desarrollo del área de agentes terminó el viernes 27 de noviembre con la ve
 | `app.py` (Streamlit) | Gustavo | Versión funcional de Jesús; Gustavo puede rediseñarla conservando `responder`/`confirmar` |
 | `buscar_catalogo` con RAG (`modulab/rag/`), modo corpus completo | Gustavo | Listo: umbral calibrado con Gemini (ver `docs/decisiones.md`) |
 | Catálogo y precios | Gustavo | Revisados: precios sintéticos que el cliente revisó como cercanos a los suyos (ver *Datos*) |
-| Maqueta y PDF | Gustavo | Provisionales funcionales: reemplazar sin cambiar firmas |
+| Maqueta (Jinja2, `templates/`) y cotizaciones en PDF (borrador y oficial) | Gustavo | Listo |
 | `validator.py` V1–V9 (18 pruebas) | Carlos | Listo en el [PR #3](https://github.com/JECR2005/DAI_proyecto/pull/3) |
 | `eval/`: 40 casos, usuario simulado, métricas y líneas base | Carlos | Listo en el PR #3; primera corrida de desarrollo hecha; falta la evaluación final |
 | Trazas también en SQL Server; corpus de 15 preguntas frecuentes y 5 condiciones comerciales | Carlos | Listo en el PR #3 (`COND-01`, `02`, `03` y `05` son condiciones inventadas) |
@@ -145,7 +145,7 @@ El cambio principal es sustituir la búsqueda provisional por el RAG sin tocar a
 - [x] Revisar `data/catalogo.json` y `data/precios.csv`: nombres, dependencias, giros y precios. Cargar los precios reales del cliente y declarar qué es real y qué sintético (sección *Datos*).
 - [ ] Etiquetado ciego: llenar `eval/etiquetas/gustavo.json` **sin mirar `eval/casos/`**, y pedir 2 o 3 casos a personas ajenas ([`docs/CASOS_EXTERNOS.md`](docs/CASOS_EXTERNOS.md)).
 - [ ] Sesiones con los dueños que aceptaron probar el prototipo (la estética y la fonda), con el cuestionario de 5 preguntas; solo se anota su giro y su forma de trabajar.
-- [ ] Si reemplaza la maqueta o `generar_configuracion` (`modulab/tools/salidas.py`), conservar:
+- [x] Si reemplaza la maqueta o `generar_configuracion` (`modulab/tools/salidas.py`), conservar:
     - los campos que llena el Configurador (`bienvenida`, `secciones` con `id`, `titulo`, `texto`);
     - el rechazo de precios y de módulos ajenos;
     - los estilos propios que la hacen legible con el tema oscuro de Streamlit.

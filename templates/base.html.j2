@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ negocio }}</title>
+<style>
+/* Estilos propios: la maqueta se ve igual en el navegador y dentro de Streamlit con tema claro u oscuro. */
+:root { color-scheme: light; --tinta: #1f2933; --suave: #52606d; --tenue: #7b8794; --fondo: #f6f4f1;
+        --tarjeta: #ffffff; --borde: #e4e0da; --marca: #2f5d62; --marca-clara: #e3eeee; --aviso: #b45309; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--tinta);
+       font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+header { background: var(--marca); color: #fff; padding: 22px 24px 16px; }
+header h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: -.01em; }
+header p { margin: 0 0 14px; max-width: 640px; color: var(--marca-clara); }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+nav a { display: inline-block; background: rgba(255,255,255,.16); color: #fff; text-decoration: none;
+        border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+main { padding: 18px 24px 8px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+section { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 10px; padding: 14px 16px;
+          display: flex; flex-direction: column; gap: 8px; }
+section h2 { margin: 0; font-size: 17px; color: var(--marca); }
+section > p { margin: 0; color: var(--suave); }
+.demo { border-top: 1px dashed var(--borde); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.fila { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px solid #f0ece6; }
+.fila:last-child { border-bottom: 0; }
+.cifras { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.cifra { background: var(--fondo); border-radius: 8px; padding: 8px 10px; }
+.cifra b { display: block; font-size: 20px; color: var(--tinta); }
+.cifra span, .tenue { color: var(--tenue); font-size: 12px; }
+.etiqueta { border-radius: 999px; padding: 1px 9px; font-size: 12px; background: var(--marca-clara); color: var(--marca); white-space: nowrap; }
+.etiqueta.alerta { background: #fdecd8; color: var(--aviso); }
+.etiqueta.gris { background: #eceae6; color: var(--suave); }
+.campo { border: 1px solid var(--borde); border-radius: 6px; padding: 6px 9px; color: var(--tenue); background: #fbfaf8; }
+.boton { align-self: flex-start; background: var(--marca); color: #fff; border-radius: 6px; padding: 6px 12px; font-size: 13px; }
+.productos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.producto { text-align: center; font-size: 12px; color: var(--suave); }
+.producto .foto { aspect-ratio: 1; border-radius: 6px; background: repeating-linear-gradient(45deg, #ece8e2, #ece8e2 6px, #f4f1ec 6px, #f4f1ec 12px); margin-bottom: 4px; }
+.horarios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.horario { text-align: center; border: 1px solid var(--borde); border-radius: 6px; padding: 5px 0; font-size: 13px; }
+.horario.libre { border-color: var(--marca); color: var(--marca); }
+.horario.ocupado { background: #eceae6; color: var(--tenue); text-decoration: line-through; }
+footer { padding: 10px 24px 18px; color: var(--tenue); font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>{{ negocio }}</h1>
+  {% if bienvenida %}<p>{{ bienvenida }}</p>{% endif %}
+  <nav><ul>{% for s in secciones %}<li><a href="#{{ s.id }}">{{ s.titulo }}</a></li>{% endfor %}</ul></nav>
+</header>
+<main>
+{% for s in secciones %}
+  <section id="{{ s.id }}">
+    <h2>{{ s.titulo }}</h2>
+    <p>{{ s.texto }}</p>
+    <div class="demo">{% include ["modulos/" ~ s.id ~ ".html.j2", "modulos/generico.html.j2"] %}</div>
+  </section>
+{% endfor %}
+</main>
+<footer>Maqueta generada por ModuLab · {{ giro }} · todo lo que se ve son datos de ejemplo</footer>
+</body>
+</html>

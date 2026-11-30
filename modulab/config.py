@@ -48,6 +48,7 @@ CATALOGO_PATH = DATA_DIR / "catalogo.json"
 PRECIOS_PATH = DATA_DIR / "precios.csv"
 CORPUS_DIR = DATA_DIR / "corpus"
 PROMPTS_DIR = RAIZ / "modulab" / "prompts"
+TEMPLATES_DIR = RAIZ / "templates"          # maqueta Jinja2: base.html.j2 y modulos/Mxx.html.j2
 OUTPUTS_DIR = RAIZ / "outputs"
 TRAZAS_DIR = OUTPUTS_DIR / "trazas"
 CACHE_DIR = RAIZ / ".cache_llm"
