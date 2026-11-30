@@ -8,3 +8,4 @@ pyodbc>=5.1
 streamlit>=1.35
 pytest>=8.0
 # RAG: almacén vectorial propio con embeddings de Gemini (google-genai); sin ChromaDB, ver docs/decisiones.md
+gspread>=6.0  # registro de conversaciones en Google Sheets (modulab/exportar_registro.py)

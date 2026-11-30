@@ -34,6 +34,17 @@ python -m modulab.demo --memoria             # sin SQL Server (base en memoria)
 python -m pytest -q                          # pruebas sin modelo (las de SQL Server se saltan si no hay base)
 ```
 
+### Registro de conversaciones (Google Sheets)
+
+Un renglón por conversación de un cliente (web o consola): fecha, duración, código NEG, giro, presupuesto, preguntas, módulos, solicitudes especiales, estado, folio y total. Junta lo que queda en la computadora donde corre la app (trazas y SQL Server) y lo deja en un Sheets que todo el equipo puede ver. Se corre a mano: no toca la app ni la evaluación.
+
+```bash
+python -m modulab.exportar_registro --csv registro.csv   # archivo para revisar o importar a mano
+python -m modulab.exportar_registro --sheets             # sube el registro al Sheets del equipo
+```
+
+Conectar el Sheets se hace una sola vez: [docs/INSTALACION.md](docs/INSTALACION.md#10-registro-en-google-sheets-opcional).
+
 ### RAG del catálogo
 
 ```bash
@@ -200,6 +211,8 @@ No se usan datos personales reales. Qué es sintético y qué viene del cliente:
 | Condiciones comerciales `COND-01`, `02`, `03` y `05` | Inventadas por el equipo (tiempos, mantenimiento, hospedaje, cambios); `COND-04` describe el prototipo |
 | Caso de la estética infantil | Descripción del giro y la forma de trabajar de su dueña, con su permiso; sin datos de los niños ni de sus papás |
 | 10 casos externos (`eval/fuentes_externas/`) | Redactados por personas ajenas al equipo, sin nombres |
+
+Registro en Google Sheets (`modulab/exportar_registro.py`): sale de la computadora del equipo hacia Google solo un resumen por conversación (giro, presupuesto, módulos, folio, total, código NEG y el resumen corto que escribe el agente para cada solicitud especial). **No se exporta el texto que escribió el dueño.** La hoja se comparte solo con el equipo y con la cuenta de servicio.
 
 ## Uso de asistentes de IA
 

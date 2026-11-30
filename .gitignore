@@ -8,3 +8,6 @@ outputs/
 .pytest_cache/
 chroma/
 .pytest_tmp/
+# credenciales de Google (cuenta de servicio): nunca al repositorio
+*service-account*.json
+credenciales*.json

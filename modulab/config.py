@@ -65,6 +65,11 @@ RAG_UMBRAL = float(_env("RAG_UMBRAL", "0.655"))
 RAG_MAX_APOYO = int(_env("RAG_MAX_APOYO", "2"))
 RAG_INDICE_PATH = DATA_DIR / "indice_rag.json"
 
+# --- Registro en Google Sheets (python -m modulab.exportar_registro --sheets) ----
+# Id de la hoja (de su URL) y ruta al JSON de la cuenta de servicio, guardado FUERA del repositorio.
+SHEETS_ID = _env("MODULAB_SHEETS_ID")
+SHEETS_CREDENCIALES = _env("MODULAB_SHEETS_CREDENCIALES")
+
 # --- Base de datos -----------------------------------------------------------
 # MODULAB_DB: "sqlserver" (real) o "memoria" (pruebas y demo simulada).
 BASE_DATOS = _env("MODULAB_DB", "sqlserver")
