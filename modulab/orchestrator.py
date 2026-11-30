@@ -21,6 +21,7 @@ import json
 import re
 from contextlib import contextmanager
 from dataclasses import dataclass, field
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Optional
 
@@ -315,6 +316,7 @@ class Orquestador:
             trazador = Trazador(en_consola=self.trazas_en_consola)
             carpeta = config.OUTPUTS_DIR / f"{sesion}_{trazador.ejecucion_id}"
             self.sesiones[sesion] = EstadoSesion(sesion, carpeta, trazador)
+            _anotar_sesion(sesion, trazador)
         return self.sesiones[sesion]
 
     @contextmanager
@@ -366,6 +368,20 @@ class Orquestador:
             if existente:
                 archivos[clave] = str(existente)
         return archivos
+
+
+def _anotar_sesion(sesion: str, trazador: Trazador) -> None:
+    """Índice sesión -> ejecución (outputs/trazas/sesiones.jsonl) para el registro de conversaciones
+    (modulab/exportar_registro.py): así también aparecen las conversaciones que no generaron archivos.
+    No cambia la traza ni el comportamiento del agente; si falla, la conversación sigue."""
+    try:
+        ruta = trazador.archivo.parent / "sesiones.jsonl"
+        ruta.parent.mkdir(parents=True, exist_ok=True)
+        with ruta.open("a", encoding="utf-8") as f:
+            f.write(json.dumps({"sesion": sesion, "ejecucion": trazador.ejecucion_id,
+                                "momento": datetime.now().isoformat(timespec="seconds")}, ensure_ascii=False) + "\n")
+    except OSError:
+        pass
 
 
 def _pesos(valor: float) -> str:
