@@ -125,3 +125,9 @@ Los ajustes salen de **un solo caso de desarrollo** (`estetica-01`) y se hiciero
 - **V4 detecta un módulo descartado y fuera de presupuesto a la vez** (visto con Gemini el 29-nov con Inventario): son decisiones excluyentes.
 - **La consola advierte** que no se escriban nombres, teléfonos ni datos de clientes, igual que la web.
 - Pruebas: `tests/test_arreglos_30nov.py` (9). No cambia ningún prompt.
+
+## 30-nov · Por qué el analista pregunta poco cuando recomienda todo (análisis de fallas)
+- **Observación de la corrida de desarrollo con RAG (Carlos):** en 4 de los 5 casos con falla el agente preguntó poco o nada sobre los módulos opcionales; en `fuera-catalogo-01` (traza `62902b498573`) recomendó las cuatro fichas del giro sin preguntar, y en `comida-01` (traza `4f9105490ebc`) no hizo ninguna pregunta.
+- **Causa en el código:** `revisar_coherencia` (`modulab/agents/analista.py`) solo obliga a preguntar cuando el analista **quita o recorta** un módulo del giro: si lo descarta sin haber preguntado, o si lo deja fuera por presupuesto con cero preguntas. Si recomienda **todos** los módulos del giro y caben en el presupuesto, ninguna regla lo obliga a preguntar, y el prompt solo se lo pide ("si lo que dijo el dueño no alcanza para decidir"). Con el RAG, la primera búsqueda ya trae todas las fichas del giro, así que este camino es más frecuente.
+- **Decisión:** no se cambia antes de la corrida final del 1-dic, porque cambiaría el sistema evaluado después de congelarlo. Se declara como causa en el análisis de fallas y como limitación en el PDF.
+- **Corrección posible (descartada por ahora):** una regla que, con cero preguntas y dos o más módulos opcionales del giro recomendados, pida una sola pregunta para confirmar cuáles le sirven. Subiría la precisión a cambio de un turno más de conversación; habría que medirla con los casos de desarrollo antes de adoptarla.

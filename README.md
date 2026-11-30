@@ -210,4 +210,4 @@ Parte del código, las pruebas, los casos de evaluación, el corpus y la documen
 | Carlos | Evaluación, seguridad y documentación | Claude para el validador, los 40 casos y su generador, el usuario simulado, las métricas, las líneas base, el corpus de preguntas frecuentes y condiciones, las trazas en SQL Server, las revisiones de código y la documentación; cada cambio lo revisa Carlos. |
 | Gustavo | Datos, RAG y plataforma web | Claude (en la app de Claude, conectado a su repositorio) para escribir el RAG (`modulab/rag/`), el modo corpus completo, la revisión y corrección del catálogo, la maqueta con Jinja2, los PDFs y el cuestionario de los dueños. Gustavo corrió el indexado, la calibración del umbral, las pruebas y los casos de desarrollo con su llave, decidió el umbral y la corrección del catálogo, y revisó cada cambio antes de subirlo. |
 
-Los modelos de lenguaje del propio sistema son Gemini (principal) y Groq (respaldo).
+Los modelos de lenguaje del propio sistema son Gemini `gemini-3.5-flash-lite` (principal) y Groq `openai/gpt-oss-120b` (respaldo; reemplazó a `llama-3.3-70b-versatile`, que Groq dio de baja en agosto de 2026).
