@@ -99,6 +99,8 @@ if r.requiere_confirmacion:               # mostrar botones Confirmar / Cancelar
 
 ## Pendientes del equipo
 
+Lista completa y ordenada por persona y fecha, con lo que bloquea a lo demás: **[docs/PENDIENTES.md](docs/PENDIENTES.md)**.
+
 Marquen cada casilla al terminar en su propio commit. Las dudas van como comentario en el PR #3 (o en el #2 si tocan el código de agentes). Estado al 29 de noviembre: lo de Carlos está en el PR #3; lo de Gustavo (RAG, datos, maqueta, PDFs y cuestionario) está en su PR hacia `carlos/evaluacion`; le faltan el etiquetado ciego y las sesiones con los dueños.
 
 **Prompts congelados.** `analista_v2`, `cotizador_v2` y `configurador_v1` no se cambian antes de la evaluación final. `test_prompts_congelados` falla si alguno cambia. Cambiar uno exige versión nueva, su entrada en `modulab/prompts/CHANGELOG.md` y volver a correr los 6 casos de desarrollo.
