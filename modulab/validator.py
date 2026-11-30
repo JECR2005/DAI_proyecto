@@ -19,7 +19,8 @@ V7            el folio tiene el formato correcto, no se repite y la vigencia es 
 V8            ningún precio difiere del CSV
 V9            cada doc_id citado respalda el módulo (su primera línea lista ese módulo)
 
-V2 y V7 todavía no las llama el orquestador (ver docs/decisiones.md): se usan en las pruebas y en la evaluación.
+El orquestador llama V2 después del Configurador (si falla, usa la maqueta genérica) y V7 después de
+emitir (la cotización ya no se deshace; el problema queda en la traza). Conectadas el 30-nov.
 """
 from __future__ import annotations
 
@@ -93,6 +94,12 @@ def validar_propuesta(propuesta: Propuesta) -> list[str]:
         for req in sorted(r for r in rechazados if r in catalogo and r != mid and _requiere_en_cadena(catalogo, mid, r)):
             errores.append(f"V4: recomiendas {mid} pero {req} (que {mid} requiere) está descartado o fuera de "
                            f"presupuesto. Si recomiendas {mid}, {req} va incluido.")
+
+    # V4: un módulo descartado (el dueño no lo quiere) no puede estar también fuera de presupuesto (sí lo quiere,
+    # pero no alcanza). Visto con Gemini el 29-nov con Inventario.
+    for mid in sorted(set(por_lista["descartados"]) & set(por_lista["fuera_presupuesto"])):
+        errores.append(f"V4: {mid} aparece a la vez como descartado y como fuera de presupuesto. Elige una: "
+                       "descartado si el dueño no lo necesita, fuera de presupuesto si lo quiere pero no alcanza.")
 
     # V9: cada cita respalda su módulo.
     for m in propuesta.modulos:

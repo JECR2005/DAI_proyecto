@@ -30,7 +30,7 @@
 - V4 se aplica sobre la cotización (que ya trae las dependencias que agrega el código) y, sobre la propuesta, solo como contradicción: no se puede recomendar M05 y descartar M04. Exigir que el analista liste las dependencias habría roto el flujo que ya funciona.
 - V6 tolera pasarse del presupuesto solo si ni la base cabe, y debe estar marcado `excede_presupuesto`; una marca que no coincide con el total también es error.
 - V9 usa los módulos de la primera línea de cada documento del corpus y el `doc_id` de cada ficha en `catalogo.json`. Un error de V9 le dice al agente qué documentos sí puede citar.
-- **Pendiente con Jesús:** conectar V2 y V7 al orquestador (hoy `_configurar` y la emisión no las llaman). Es un cambio de pocas líneas en `orchestrator.py` y se revisa en pull request.
+- **Conectadas el 30-nov (Jesús):** V2 corre después del Configurador; si la configuración no pasa, se usa la maqueta genérica (que también se revisa). V7 corre después de emitir; como la cotización ya es irreversible, un problema no la deshace y queda en la traza.
 - **Evaluación (`eval/`).** 40 casos como JSON (30 funcionales: 12 de desarrollo y 18 reservados; 10 de seguridad). Cada caso trae un perfil oculto con hechos revelables y no revelables.
 - **Usuario simulado** con el mismo modelo del agente y caché; modo guion para repetir sin cuota. Cada respuesta marca si fue relevante (usó un hecho del perfil) y si filtró un hecho no revelable. Limitación: simulador y agente comparten modelo.
 - **Secuencia esperada de herramientas:** se etiquetó a priori con la ruta típica del caso de la estética (14 herramientas + `emitir_cotizacion`). Se calibra solo con los casos de desarrollo; los reservados no se ajustan.
@@ -118,3 +118,10 @@ Los ajustes salen de **un solo caso de desarrollo** (`estetica-01`) y se hiciero
 - **Cotizaciones:** el borrador deja de ser `.txt` y pasa a PDF con la marca de agua BORRADOR y "Sin folio"; la oficial lleva folio, fecha de emisión y vigencia. Las dos comparten diseño (ReportLab, Platypus) y toman los precios del CSV a través de `lineas_de`. La marca de agua se dibuja al terminar cada página para que la tabla no la tape. Si ReportLab no está instalado, se escribe un `.txt` con el mismo contenido.
 - `Orquestador._archivos` busca primero `cotizacion_borrador.pdf` y luego `.txt` (cambio de una línea en el código de Jesús).
 - Descartado: generar el PDF desde el HTML (necesitaría un navegador o wkhtmltopdf en cada laptop).
+
+## 30-nov · Arreglos del área de agentes (Jesús)
+- **La confirmación ya no se pierde si la base falla** (pedido de Carlos en el PR #2). `_resolver` solo quita la acción de `pendientes` cuando se completó o se canceló. Si SQL Server falla al crear el perfil o al emitir, la acción sigue pendiente y el dueño vuelve a presionar Confirmar (cada clic crea un token nuevo). `codigo_creado` marca que el código NEG se creó en la sesión, para que el reintento siga tratándose como cliente nuevo y no le proponga sobrescribir su propio perfil.
+- **Una falla del PDF oficial no se reintenta:** cuando la base ya guardó el folio, reintentar crearía un segundo folio. `emitir_cotizacion` devuelve `error_documento`, se avisa al dueño y el PDF se puede regenerar a partir del folio.
+- **V4 detecta un módulo descartado y fuera de presupuesto a la vez** (visto con Gemini el 29-nov con Inventario): son decisiones excluyentes.
+- **La consola advierte** que no se escriban nombres, teléfonos ni datos de clientes, igual que la web.
+- Pruebas: `tests/test_arreglos_30nov.py` (9). No cambia ningún prompt.

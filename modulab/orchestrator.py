@@ -66,6 +66,7 @@ class EstadoSesion:
     cancelada: bool = False
     recorte_consultado: bool = False  # ya se le preguntó al dueño qué dejar fuera
     montos_dueno: set = field(default_factory=set)  # cantidades que escribió el dueño
+    codigo_creado: bool = False  # el código NEG se creó en esta sesión (cliente nuevo), aunque falle la emisión
 
 
 class Orquestador:
@@ -201,12 +202,30 @@ class Orquestador:
         """Configurador: adapta la maqueta al giro. Si no entrega, se genera la genérica por código."""
         r = configurador.ejecutar(propuesta, estado.modulos, self.cliente, estado.trazador)
         if r.terminal == "entregar_configuracion" and (estado.carpeta / "maqueta.html").exists():
-            return
-        motivo = r.error or ("tope de pasos" if r.agotado else "no entregó la configuración")
+            errores = self._revisar_configuracion(estado)  # V2
+            if not errores:
+                return
+            motivo = "no pasó V2"
+        else:
+            motivo = r.error or ("tope de pasos" if r.agotado else "no entregó la configuración")
         res = generar_configuracion(ArgsGenerarConfiguracion(modulos=estado.modulos, giro=propuesta.giro))
         estado.trazador.registrar(agente="configurador", paso=0, herramienta="generar_configuracion",
                                   args={"modulos": estado.modulos}, resultado=res,
                                   error=f"se usó la maqueta genérica: {motivo}")
+        self._revisar_configuracion(estado)  # la genérica también se revisa; si falla, queda en la traza
+
+    def _revisar_configuracion(self, estado: EstadoSesion) -> list[str]:
+        """V2 sobre el config.json que quedó en la carpeta de la sesión."""
+        ruta = estado.carpeta / "config.json"
+        try:
+            configuracion = json.loads(ruta.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            errores = [f"V2: no se pudo leer el config.json: {e}"]
+        else:
+            errores = validator.validar_configuracion(configuracion, estado.modulos)
+        if errores:
+            estado.trazador.registrar(agente="validador", paso=0, error="; ".join(errores))
+        return errores
 
     # ------------------------------------------------------------------ confirmación y acciones
     def _pedir_confirmacion(self, estado: EstadoSesion, base: Respuesta) -> Respuesta:
@@ -222,39 +241,78 @@ class Orquestador:
         return r
 
     def _resolver(self, estado: EstadoSesion, token: Optional[str]) -> Respuesta:
-        accion = estado.pendientes.pop(0)
-        if accion.nombre == "emitir_cotizacion":
-            if token is None:
+        """Ejecuta la acción pendiente. Solo la quita de `pendientes` cuando se completó o se canceló:
+        si la base falla, la acción sigue pendiente y el dueño puede volver a presionar Confirmar
+        (cada clic crea un token nuevo). Pedido de Carlos en la revisión del PR #2."""
+        accion = estado.pendientes[0]
+        if token is None:
+            estado.pendientes.pop(0)
+            if accion.nombre == "emitir_cotizacion":
                 estado.cancelada = True
                 return Respuesta(tipo="propuesta", texto="No emití la cotización; queda como borrador.")
-            nuevo = estado.codigo is None
-            if nuevo:  # cliente nuevo: su perfil y código se crean antes, para ligar la cotización
-                estado.codigo = guardar_perfil(ArgsGuardarPerfil(perfil=self._perfil(estado)))["codigo_negocio"]
-                datos.codigo_actual.set(estado.codigo)
-            try:
-                res = emitir_cotizacion(ArgsEmitirCotizacion(modulos=accion.datos, token=token))
-            except TokenInvalido as e:
-                return Respuesta(tipo="error", texto=f"No se emitió la cotización: {e}")
-            estado.folio, estado.vigencia = res["folio"], res["vigencia"]
-            estado.archivos["cotizacion_oficial"] = res["archivo"]
-            estado.trazador.registrar(agente="orquestador", paso=0, herramienta="emitir_cotizacion",
-                                      args={"modulos": accion.datos}, resultado=res)
-            texto = f"Listo: emití la cotización {res['folio']}, vigente hasta el {res['vigencia']}."
-            if nuevo:
-                return Respuesta(tipo="emitida", texto=f"{texto} Tu código de negocio es {estado.codigo}: guárdalo "
-                                 "para retomar tu propuesta en otra sesión (no guardamos tu nombre ni tus datos).")
-            return self._proponer_sobrescritura(estado, texto)
+            return Respuesta(tipo="emitida", texto="Dejé tu perfil como estaba.")
+        if accion.nombre == "emitir_cotizacion":
+            return self._emitir(estado, accion, token)
 
         # sobrescribir_perfil
-        if token is None:
-            return Respuesta(tipo="emitida", texto="Dejé tu perfil como estaba.")
         try:
             sobrescribir_perfil_confirmado(accion.datos, token)
         except TokenInvalido as e:
+            estado.pendientes.pop(0)
             return Respuesta(tipo="error", texto=f"No se actualizó el perfil: {e}")
+        except Exception as e:  # base caída o sin permiso: la acción sigue pendiente
+            return self._falla_de_base(estado, accion, e, "No se pudo actualizar tu perfil")
+        estado.pendientes.pop(0)
         estado.trazador.registrar(agente="orquestador", paso=0, herramienta="sobrescribir_perfil",
                                   args={"codigo_negocio": estado.codigo})
         return Respuesta(tipo="emitida", texto="Actualicé tu perfil (la versión anterior quedó en el historial).")
+
+    def _emitir(self, estado: EstadoSesion, accion: Accion, token: str) -> Respuesta:
+        try:
+            if estado.codigo is None:  # cliente nuevo: su perfil y código se crean antes, para ligar la cotización
+                estado.codigo = guardar_perfil(ArgsGuardarPerfil(perfil=self._perfil(estado)))["codigo_negocio"]
+                estado.codigo_creado = True
+                datos.codigo_actual.set(estado.codigo)
+            res = emitir_cotizacion(ArgsEmitirCotizacion(modulos=accion.datos, token=token))
+        except TokenInvalido as e:
+            estado.pendientes.pop(0)
+            return Respuesta(tipo="error", texto=f"No se emitió la cotización: {e}")
+        except Exception as e:  # la base no guardó nada: se puede reintentar sin duplicar el folio
+            return self._falla_de_base(estado, accion, e, "No se pudo emitir la cotización")
+
+        estado.pendientes.pop(0)
+        estado.folio, estado.vigencia = res["folio"], res["vigencia"]
+        if res.get("archivo"):
+            estado.archivos["cotizacion_oficial"] = res["archivo"]
+        estado.trazador.registrar(agente="orquestador", paso=0, herramienta="emitir_cotizacion",
+                                  args={"modulos": accion.datos}, resultado=res,
+                                  error=(f"no se generó el documento oficial: {res['error_documento']}"
+                                         if res.get("error_documento") else None))
+        self._revisar_folio(estado, res)
+        texto = f"Listo: emití la cotización {res['folio']}, vigente hasta el {res['vigencia']}."
+        if res.get("error_documento"):
+            texto += (" La cotización quedó registrada, pero no se pudo generar el documento PDF; avísale al "
+                      "desarrollador para que lo genere a partir del folio.")
+        if estado.codigo_creado:
+            return Respuesta(tipo="emitida", texto=f"{texto} Tu código de negocio es {estado.codigo}: guárdalo "
+                             "para retomar tu propuesta en otra sesión (no guardamos tu nombre ni tus datos).")
+        return self._proponer_sobrescritura(estado, texto)
+
+    def _falla_de_base(self, estado: EstadoSesion, accion: Accion, e: Exception, que: str) -> Respuesta:
+        estado.trazador.registrar(agente="orquestador", paso=0, herramienta=accion.nombre,
+                                  error=f"falla de la base, la acción sigue pendiente: {type(e).__name__}: {e}")
+        return Respuesta(tipo="confirmacion", requiere_confirmacion=True, accion_pendiente=accion.nombre,
+                         texto=f"{que} por un problema con la base de datos; no se registró nada. "
+                               "Tu propuesta sigue aquí: vuelve a presionar Confirmar en un momento.")
+
+    def _revisar_folio(self, estado: EstadoSesion, res: dict) -> None:
+        """V7 después de emitir. La cotización ya es irreversible: un problema no la deshace, queda en la traza."""
+        folios = [c["folio"] for c in db.repositorio().cotizaciones()]
+        if res["folio"] in folios:
+            folios.remove(res["folio"])  # la recién emitida no cuenta como repetida consigo misma
+        errores = validator.validar_folio(res["folio"], folios, res.get("fecha"), res["vigencia"])
+        if errores:
+            estado.trazador.registrar(agente="validador", paso=0, error="; ".join(errores))
 
     @staticmethod
     def _perfil(estado: EstadoSesion) -> Perfil:
