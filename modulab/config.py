@@ -53,7 +53,8 @@ TRAZAS_DIR = OUTPUTS_DIR / "trazas"
 CACHE_DIR = RAIZ / ".cache_llm"
 
 # --- RAG (Gustavo) -------------------------------------------------------------
-# RAG_MODO: "auto" (RAG si hay llave e índice vigente; si no, búsqueda por palabras), "rag" o "lexico".
+# RAG_MODO: "auto" (RAG si hay llave e índice vigente; si no, búsqueda por palabras), "rag", "lexico" o
+# "corpus" (cada búsqueda devuelve los 42 documentos completos: comparación de la ficha contra el RAG).
 RAG_MODO = _env("RAG_MODO", "auto")
 RAG_MODELO_EMBEDDINGS = _env("RAG_MODELO_EMBEDDINGS", "gemini-embedding-001")
 RAG_DIMENSION = int(_env("RAG_DIMENSION", "768"))

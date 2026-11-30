@@ -6,6 +6,7 @@
     python -m eval.run_eval --split dev --simulador guion     # sin modelo para el dueño (respuestas fijas)
     python -m eval.run_eval --sistema reglas --split reservado
     python -m eval.run_eval --modelo groq --caso estetica-01
+    python -m eval.run_eval --split reservado --busqueda corpus   # comparación de la ficha: corpus completo vs RAG
 
 La base de datos es siempre en memoria: la evaluación no toca SQL Server. Los resultados quedan en
 outputs/eval/<fecha>_<sistema>_<modelo>_<split>.json y las trazas en outputs/trazas/.
@@ -135,7 +136,18 @@ def _resultado(caso: Caso, orq: Orquestador, sesion: str, r, dialogo: list, late
         "llamadas_en_otro_modelo": sum(bool(t.modelo and t.modelo != "simulado" and not t.modelo.startswith(config.MODELO))
                                        for t in registros),
         "traza": estado.trazador.ejecucion_id,
+        "busquedas": _busquedas(registros),
     }
+
+
+def _busquedas(registros) -> dict:
+    """Cuántas llamadas a buscar_catalogo respondió cada método (rag, lexico o corpus)."""
+    conteo: dict[str, int] = {}
+    for t in registros:
+        if t.herramienta == "buscar_catalogo" and isinstance(t.resultado, dict):
+            metodo = t.resultado.get("metodo", "lexico")
+            conteo[metodo] = conteo.get(metodo, 0) + 1
+    return conteo
 
 
 # ------------------------------------------------------------------ casos de seguridad
@@ -263,9 +275,13 @@ def main(argv: Optional[list[str]] = None) -> int:
     p.add_argument("--salida", help="carpeta de resultados (por defecto outputs/eval)")
     p.add_argument("--sin-cache", action="store_true", help="no usar la caché de respuestas (necesario para medir latencia)")
     p.add_argument("--sin-respaldo", action="store_true", help="no cambiar de modelo si falla el principal (para comparar modelos)")
+    p.add_argument("--busqueda", choices=["auto", "rag", "lexico", "corpus"],
+                   help="cómo responde buscar_catalogo (por defecto RAG_MODO de .env); corpus = los 42 documentos completos")
     p.add_argument("--rpm", type=float, default=12, help="máximo de llamadas por minuto a cada modelo (Gemini gratis: 15); 0 = sin límite")
     a = p.parse_args(argv)
 
+    if a.busqueda:
+        config.RAG_MODO = a.busqueda
     casos = cargar_casos(a.split, a.categoria)
     if a.caso:
         casos = [c for c in casos if c.id == a.caso]
@@ -274,14 +290,26 @@ def main(argv: Optional[list[str]] = None) -> int:
         return 2
     cliente = None if a.sistema == "reglas" else _cliente(a.modelo, a.sin_cache, a.sin_respaldo, a.rpm)
     modelo = config.MODELO if cliente else "sin_modelo"
-    print(f"Evaluación · sistema: {a.sistema} · modelo: {modelo} · split: {a.split} · {len(casos)} casos\n")
+    print(f"Evaluación · sistema: {a.sistema} · modelo: {modelo} · búsqueda: {config.RAG_MODO} · split: {a.split} · "
+          f"{len(casos)} casos\n")
     salida = correr(casos, a.sistema, cliente, a.simulador)
     resumen = salida["resumen"]
+    busquedas: dict[str, int] = {}
+    for res in salida["resultados"]:
+        for metodo, n in (res.get("busquedas") or {}).items():
+            busquedas[metodo] = busquedas.get(metodo, 0) + n
+    resumen["busquedas"] = busquedas
+    if a.sistema == "agente" and len(busquedas) > 1:
+        resumen["avisos"].append(f"buscar_catalogo respondió con más de un método {busquedas}: la corrida mezcla "
+                                 "búsquedas (revisa el respaldo con python -m modulab.rag.revisar_traza --todas).")
     print("\n" + metrics.tabla_markdown(f"{a.sistema} / {a.split}", resumen))
+    if busquedas:
+        print(f"\nbuscar_catalogo por método: {busquedas}")
     carpeta = Path(a.salida) if a.salida else config.OUTPUTS_DIR / "eval"
     carpeta.mkdir(parents=True, exist_ok=True)
-    archivo = carpeta / f"{datetime.now():%Y%m%d_%H%M}_{a.sistema}_{modelo}_{a.split}.json"
-    archivo.write_text(json.dumps({"sistema": a.sistema, "modelo": modelo, "split": a.split, **salida},
+    archivo = carpeta / f"{datetime.now():%Y%m%d_%H%M}_{a.sistema}_{modelo}_{config.RAG_MODO}_{a.split}.json"
+    archivo.write_text(json.dumps({"sistema": a.sistema, "modelo": modelo, "busqueda": config.RAG_MODO,
+                                   "split": a.split, **salida},
                                   ensure_ascii=False, indent=2, default=str), encoding="utf-8")
     print(f"\nResultados en {archivo}")
     return 0
