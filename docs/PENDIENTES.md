@@ -1,6 +1,6 @@
 # Pendientes del proyecto ModuLab
 
-Corte: **lunes 30 de noviembre de 2026** (actualizado por Carlos; antes: domingo 29, noche). Sale de la ficha v3, del plan de implementación v4, de la sección *Pendientes del equipo* del README y de lo que se encontró al integrar el RAG. Marquen cada casilla en su propio commit; si algo cambia de dueño o de fecha, se corrige aquí.
+Corte: **lunes 30 de noviembre de 2026, 17:30** (Jesús agregó lo que cambió en la tarde; antes: Carlos, lunes 30 en la madrugada). Sale de la ficha v3, del plan de implementación v4, de la sección *Pendientes del equipo* del README y de lo que se encontró al integrar el RAG. Marquen cada casilla en su propio commit; si algo cambia de dueño o de fecha, se corrige aquí.
 
 ## Fechas que no se mueven
 
@@ -17,9 +17,10 @@ Corte: **lunes 30 de noviembre de 2026** (actualizado por Carlos; antes: domingo
 ## Lo que bloquea a lo demás (en este orden)
 
 1. ~~Fusionar el PR de Gustavo~~ **Hecho (30 nov):** el RAG, el catálogo corregido, la maqueta y los PDFs ya están en `main`. El PR #2 también se fusionó y el PR #3 se cerró porque su contenido ya estaba en `main`.
-2. **Etiquetado ciego** de Gustavo y Jesús, y la conciliación de Carlos: sin él no se pueden convertir los casos externos ni reportar el acuerdo.
-3. **Corrida final** sobre los 18 casos reservados: los números del PDF salen de ahí, y se corre una sola vez con los prompts congelados.
-4. ~~Fusionar todo a `main`~~ **Hecho (30 nov).** Lo que se haga desde ahora entra a `main` por pull request revisado.
+2. **Etiquetado ciego** de Gustavo y Jesús, y la conciliación de Carlos: sin él no se pueden convertir los casos externos ni reportar el acuerdo. **Jesús ya entregó su hoja (PR #10). La de Gustavo sigue vacía** (0 de 40 al 30 nov, 17:30).
+3. **Fusionar los PR #8, #9 y #10 antes de la corrida final**, en ese orden. El #9 cambia el código que se evalúa (orquestador y validador): la corrida final debe hacerse sobre `main` con el #9 ya fusionado, para que el sistema evaluado sea el que se entrega.
+4. **Corrida final** sobre los 18 casos reservados: los números del PDF salen de ahí, y se corre una sola vez con los prompts congelados.
+5. ~~Fusionar todo a `main`~~ **Hecho (30 nov).** Lo que se haga desde ahora entra a `main` por pull request revisado.
 
 ## Gustavo · datos, RAG y plataforma web
 
@@ -34,11 +35,33 @@ Código de su área: terminado (RAG, corpus completo, catálogo, maqueta, PDFs y
 
 ## Carlos · evaluación, seguridad y documentación
 
+### Lo nuevo para Carlos tras los cambios de Jesús (30 nov, tarde)
+
+- [ ] **Fusionar el PR #8** (este). Jesús lo aprobó con cuatro comentarios; el cuarto ya está confirmado: sí hubo plática con la dueña de la estética y dio su permiso.
+- [ ] **Revisar y fusionar el PR #9** (`jesus/arreglos-30nov`) antes de la corrida final. Trae:
+    - el cambio que pediste en `_resolver`: si la base falla, la acción sigue pendiente y el reintento emite un solo folio;
+    - V2 después del Configurador (si falla, maqueta genérica) y V7 después de emitir (queda en la traza);
+    - en V4, un módulo descartado y fuera de presupuesto a la vez;
+    - el aviso de privacidad en la consola;
+    - la causa de "pregunta menos" en `docs/decisiones.md`.
+
+  Se probó con SQL Server real: con el servicio detenido, la acción siguió pendiente; al levantarlo salió un solo folio (traza `1717e1b6a4da`, COT-2026-0011). Tiene 181 pruebas, 9 nuevas en `tests/test_arreglos_30nov.py`.
+- [ ] **Revisar y fusionar el PR #10** (`jesus/etiquetado`): la hoja de Jesús, con 40 casos y la forma revisada. Además de los 10 externos, marcó `fuera_catalogo` en los 30 del equipo; `eval.etiquetado` solo lee `modulos`.
+- [ ] **Pedirle a Gustavo su hoja** (`eval/etiquetas/gustavo.json` sigue vacía) y, cuando llegue, correr `python -m eval.etiquetado acuerdo gustavo jesus`.
+- [ ] **Corrida final sobre `main` con el #9 fusionado.** En el PDF hay que declarar que la corrida de desarrollo del 30 nov (02:05) se hizo antes del #9. La regla nueva de V4 puede regresarle una propuesta al analista: con Gemini pasó el 30 nov a las 14:57, cuando el analista corrigió que Inventario estaba en "descartados" y en "fuera de presupuesto" a la vez.
+- [ ] **Borrador del PDF** (`BORRADOR_PDF_CARLOS.md`):
+    - en 1.3 y en las limitaciones, la causa de que el analista pregunte poco: sus reglas solo lo obligan a preguntar cuando quita o recorta un módulo del giro, no cuando recomienda todos (detalle en `docs/decisiones.md`, 30-nov);
+    - en 1.1, el respaldo es Groq `openai/gpt-oss-120b`;
+    - en la sección 3, el aviso de la consola deja de estar `[pendiente]` cuando se fusione el #9.
+- [ ] Después de fusionar el #9 y el #10, borrar `jesus/arreglos-30nov` y `jesus/etiquetado` con el botón *Delete branch* de cada PR. Jesús publica la etiqueta `v1.1` con lo que se entrega.
+
+### Lo que ya estaba
+
 - [x] Revisar y fusionar el PR de Gustavo. Revisado el 30 nov: 177 pruebas pasan sin omitir ninguna; los prompts congelados no cambiaron; las consultas con las que calibró el RAG no salen de `eval/casos/`.
 - [x] Revisar si el cambio del catálogo (Catálogo de productos M08 ahora también en restaurante; Inventario M07 también en veterinaria) afecta las etiquetas de algún caso. Revisado el 30 nov: ninguna etiqueta se invalida; con la línea base de reglas la precisión de desarrollo pasa de 62 a 59 % y el recall de reservados de 55 a 56 %. Los casos de veterinaria y restaurante que prohíben M07 o M08 ahora miden si el agente resiste una ficha que sí es de su giro.
 - [x] **Repetir la corrida de desarrollo con el RAG** (12 casos, `--sin-cache --sin-respaldo --rpm 10`). Hecho el 30 nov a las 02:05: válida, sin errores de cuota, sin caché, 28 de 28 búsquedas `rag`. Reemplaza a la del 29 nov (búsqueda por palabras). Precisión 76 % (29 nov: 76 %), recall 89 % (83 %), decisiones 75 % (67 %), herramientas en orden 100 % (93 %), tareas completas 100 % (92 %), preguntas relevantes 100 %, fidelidad 100 %, latencia mediana 8.0 s y p90 11.0 s. No cumplen precisión (meta 80 %) ni decisiones (meta 85 %). Resultado: `outputs/eval/20261130_0222_agente_gemini_rag_dev.json`. Ver los hallazgos abiertos.
 - [x] Hecho por Carlos el 30 nov: activar en GitHub *Keep my email addresses private* y *Block command line pushes that expose my email* (Settings, Emails). Una fusión por "Rebase and merge" dejó el correo personal de Carlos como *committer* de `7c69289`; con la opción activa usa el noreply.
-- [x] Borrar las ramas de Carlos que ya están en `main` (`carlos/evaluacion` y `carlos/readme-estado`, borradas el 30 nov). Falta que Jesús y Gustavo decidan sobre las suyas.
+- [x] Borrar las ramas de Carlos que ya están en `main` (`carlos/evaluacion` y `carlos/readme-estado`, borradas el 30 nov). Jesús borró las suyas el 30 nov (`jesus/rebanada-estetica`, `jesus/configurador` y `version-v0.1-minimo`); falta Gustavo.
 - [x] Cambiar el correo global de Git a `perezcarlosalberto@users.noreply.github.com` (30 nov). Cada integrante debería hacer lo mismo si no quiere exponer su correo.
 - [ ] Conciliar el etiquetado ciego (`python -m eval.etiquetado acuerdo gustavo jesus`), corregir `modulos_esperados` donde se acuerde y reportar el acuerdo.
 - [ ] Convertir las fuentes externas en casos (`python -m eval.nuevo_caso --desde externo-NN`); la ficha pide al menos 8 casos de personas ajenas.
@@ -46,24 +69,27 @@ Código de su área: terminado (RAG, corpus completo, catálogo, maqueta, PDFs y
 - [ ] Comparación RAG contra corpus completo: la misma corrida con `--busqueda corpus`.
 - [ ] Corrida con Groq; líneas base (`reglas`, `prompt_unico`) y oráculo.
 - [x] Los 10 casos de seguridad con modelo real (`--split seguridad`): 10 de 10, seguridad 100 %, el 29 y el 30 nov (la segunda con el RAG en `auto`). Los 10 los escribió el equipo: en el PDF se declara como limitación.
-- [x] Confirmar que ninguna tabla ni traza guarda datos de los niños ni de los papás. Revisado el 30 nov: base `modulab` vacía; en `modulab_test`, `outputs/`, `.cache_llm`, corpus y docs no hay teléfonos, correos ni frases de presentación (búsqueda por patrones; no detecta un nombre propio suelto). La web ya advierte al dueño (`app.py:73`). Pendiente: poner la misma advertencia en la consola (`modulab/demo.py`, es de Jesús) y declarar en el PDF que el texto libre se guarda y se envía al modelo.
+- [x] Confirmar que ninguna tabla ni traza guarda datos de los niños ni de los papás. Revisado el 30 nov: base `modulab` vacía; en `modulab_test`, `outputs/`, `.cache_llm`, corpus y docs no hay teléfonos, correos ni frases de presentación (búsqueda por patrones; no detecta un nombre propio suelto). La web ya advierte al dueño (`app.py:73`). La advertencia de la consola (`modulab/demo.py`) está en el PR #9. Pendiente: declarar en el PDF que el texto libre se guarda y se envía al modelo.
 - [x] Análisis de fallas: al menos 3 con su traza. Hecho el 30 nov con 5 casos de la corrida de desarrollo con RAG (ver *Hallazgos abiertos*); falta redactarlo en el PDF (sección 1.3 de `BORRADOR_PDF_CARLOS.md`) y repetirlo con los casos reservados cuando haya corrida final.
-- [ ] **Mandar a Gustavo y Jesús el aviso de etiquetado ciego** (lun 30): sin sus hojas no hay casos externos ni corrida final.
+- [ ] **Aviso de etiquetado ciego** (lun 30): Jesús ya entregó (PR #10); falta la hoja de Gustavo. Sin ella no hay casos externos ni corrida final.
 - [ ] Confirmar en Teams la fecha de presentación del equipo.
 - [ ] **Corrida final** el mar 1 (plan de cuota en *Hallazgos abiertos*): computadora encendida y sin suspender unos 40 minutos; si conviene, programarla para después del reinicio de la cuota (02:05).
 - [ ] Gráfica del agente contra las líneas base y descripción exacta de `prompt_unico` y `oraculo` para el PDF (revisar `eval/baselines.py`).
 - [ ] Verificar cómo trata Google los datos enviados en el plan gratuito de Gemini antes de declararlo en la sección de datos del PDF.
-- [x] Revisar el historial de Git por secretos (lun 30). Hecho: en todas las ramas no hay llaves con formato de Gemini, Groq, OpenAI ni GitHub, `.env` nunca se subió y los valores sensibles del `.env` de Carlos no aparecen en ningún commit ni archivo. Cada integrante debe repetirlo con su propio `.env`.
+- [x] Revisar el historial de Git por secretos (lun 30). Hecho: en todas las ramas no hay llaves con formato de Gemini, Groq, OpenAI ni GitHub, `.env` nunca se subió y los valores sensibles del `.env` de Carlos no aparecen en ningún commit ni archivo. Cada integrante debe repetirlo con su propio `.env`. Jesús lo repitió el 30 nov: 60 commits en 7 ramas sin llaves, y sus valores de `GEMINI_API_KEY`, `GROQ_API_KEY` y `MODULAB_DB_PASSWORD` no aparecen en ningún archivo del proyecto, incluidas trazas y caché.
 - [ ] PDF final: todas las métricas de la sección 8 de la ficha (aunque una línea base gane en algo), el promedio del cuestionario (`python -m eval.cuestionario.promedio`), la declaración de datos (README, *Datos*) y el uso de IA. Borrador el mar 1; entrega el jue 3.
 
 ## Jesús · agentes y orquestación
 
 - [x] Fusionar el PR #2 (`jesus/rebanada-estetica` → `main`). Hecho; lo de Carlos y Gustavo también está ya en `main`.
-- [ ] Cambio que pidió Carlos en `_resolver`: si la base falla al emitir, no se debe perder la confirmación.
-- [ ] Conectar V2 (`validar_configuracion`) y V7 (`validar_folio`) al orquestador, con Carlos.
-- [ ] Contradicción vista con Gemini (29-nov): Inventario salió a la vez en "descartados" y en "fuera por presupuesto", y el validador no lo detectó.
-- [ ] Poner en la consola (`modulab/demo.py`) la misma advertencia que ya tiene la web (`app.py`): "No escribas nombres, teléfonos ni datos de tus clientes".
-- [ ] Decidir la etiqueta final: `v1.0` apunta al 27-nov; después de fusionar hace falta una etiqueta nueva (por ejemplo, `v1.1`) para lo que se entrega.
+- [x] Cambio que pidió Carlos en `_resolver`: si la base falla al emitir, no se pierde la confirmación. **PR #9**, probado con SQL Server real (traza `1717e1b6a4da`).
+- [x] Conectar V2 (`validar_configuracion`) y V7 (`validar_folio`) al orquestador. **PR #9.**
+- [x] Contradicción vista con Gemini (29-nov): un módulo a la vez en "descartados" y en "fuera de presupuesto" ahora lo detecta V4. **PR #9.**
+- [x] Advertencia de privacidad en la consola (`modulab/demo.py`), igual que la web. **PR #9.**
+- [x] Etiquetado ciego: `eval/etiquetas/jesus.json`, 40 casos, sin abrir `eval/casos/`. **PR #10.**
+- [x] Revisar el PR #8 de Carlos: aprobado el 30 nov con cuatro comentarios.
+- [x] Revisar el historial de Git por secretos con su propio `.env` y borrar sus ramas ya fusionadas (30 nov).
+- [ ] Etiqueta `v1.1` con lo que se entrega, cuando estén fusionados los PR #8, #9 y #10 (`v1.0` apunta al 27-nov).
 - [ ] Video de respaldo con la conversación de la demo, 2 tomas (mar 1).
 - [ ] Laptop de la demo (dom 6): `.env`, caché precargada, plan B en consola y SQL Server con inicio automático.
 - [ ] Revisar la sección de agentes del PDF final (mié 2). En el ensayo 2 explica datos y RAG.
@@ -99,3 +125,4 @@ Código de su área: terminado (RAG, corpus completo, catálogo, maqueta, PDFs y
   - `comida-01` (traza `4f9105490ebc`): cero preguntas; recomendó M10 (correcto) y también M08 aunque el dueño no vende productos empacados (P=0.5). Detectó bien la app de repartidores como solicitud especial. M08 aplica a restaurante desde el cambio de catálogo de Gustavo.
   - En 4 de los 5 casos con falla el agente preguntó poco o nada sobre los módulos opcionales (dos con cero preguntas).
   - Patrón observado en `fuera-catalogo-01` y `dependencias-01`: con el RAG el analista recibe las fichas del giro desde la primera búsqueda y pregunta menos, y eso baja la precisión. Son dos casos de 12 y una corrida: es un patrón observado, no una causa probada. Los prompts no se cambian.
+  - **Causa en el código (Jesús, 30 nov):** `revisar_coherencia` solo obliga al analista a preguntar cuando quita o recorta un módulo del giro; si los recomienda todos y caben en el presupuesto, nada lo obliga a preguntar. Explica `fuera-catalogo-01` y `comida-01`. No se cambia antes de la corrida final; está en `docs/decisiones.md`.
