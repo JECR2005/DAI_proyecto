@@ -1,0 +1,23 @@
+{
+  "id": "externo-04",
+  "origen": "familiar de un integrante",
+  "giro": "refaccionaria (autopartes)",
+  "categoria": "fuera_catalogo",
+  "presupuesto": 12000,
+  "mensaje_inicial": "Un conocido tiene una refaccionaria. Lleva su inventario en un Excel viejísimo que ni actualiza y vende puro mostrador. Quiere subir sus piezas a internet para vender en toda la ciudad y que paguen con tarjeta ahí mismo. Dice que le mete hasta $12,000 si queda bien.",
+  "peticion_extra": "Quiere un buscador donde el cliente ponga el año y modelo de su carro y automáticamente le filtre qué piezas le quedan.",
+  "hechos": [
+    {
+      "tema": "piezas",
+      "valor": "Maneja más de 800 piezas diferentes (filtros, bujías, bandas)."
+    },
+    {
+      "tema": "clientes_por_dia",
+      "valor": "Atiende unas 40 personas al día en tienda."
+    },
+    {
+      "tema": "urgencia",
+      "valor": "Le urge que se descuente del inventario en cuanto alguien compre."
+    }
+  ]
+}

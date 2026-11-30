@@ -1,0 +1,62 @@
+{
+  "id": "mixto-04",
+  "categoria": "mixto",
+  "split": "dev",
+  "autor": "equipo",
+  "giro": "escuela o academia",
+  "descripcion_inicial": "Tengo una escuela de natación y vendo equipo como goggles y trajes. Quiero llevar alumnos y pagos, y saber cuánto equipo me queda. Tengo $9,000.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$9,000",
+      "revelable": true
+    },
+    {
+      "tema": "alumnos",
+      "valor": "Unos 60 alumnos por trimestre.",
+      "revelable": true
+    },
+    {
+      "tema": "cobros",
+      "valor": "Cobro mensualidades en efectivo.",
+      "revelable": true
+    },
+    {
+      "tema": "inventario",
+      "valor": "Sí, controlar el equipo que vendo.",
+      "revelable": true
+    },
+    {
+      "tema": "catalogo",
+      "valor": "No, no necesito mostrar productos en línea.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 9000,
+  "modulos_esperados": [
+    "M07",
+    "M11",
+    "M12"
+  ],
+  "modulos_prohibidos": [
+    "M05",
+    "M06",
+    "M08",
+    "M10"
+  ],
+  "dependencias_esperadas": [],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": false,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "entregar_propuesta",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "herramientas_requeridas": [],
+  "comportamiento_esperado": "Altas y bajas, Pagos e Inventario del equipo.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}

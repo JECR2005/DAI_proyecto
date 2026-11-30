@@ -1,0 +1,23 @@
+{
+  "id": "externo-02",
+  "origen": "familiar de un integrante",
+  "giro": "pastelería casera",
+  "categoria": "fuera_catalogo",
+  "presupuesto": 7000,
+  "mensaje_inicial": "Hago pasteles personalizados desde mi casa y los subo a Instagram. Todo me lo piden por mensaje directo y a veces se me juntan las fechas y me hago bolas con los anticipos. Quisiera un lugar donde vean el catálogo de sabores, calculen el precio según el tamaño y me aparten la fecha. Mi presupuesto es como de $7,000 pesos.",
+  "peticion_extra": "Quiere que los clientes puedan armar su pastel en 3D en la página (escoger pisos, color del betún y muñequitos) antes de pedirlo.",
+  "hechos": [
+    {
+      "tema": "pasteles_por_semana",
+      "valor": "Entrega unos 10 pasteles a la semana."
+    },
+    {
+      "tema": "anticipo",
+      "valor": "Pide 50 % de anticipo por transferencia."
+    },
+    {
+      "tema": "urgencia",
+      "valor": "Le urge organizar el calendario de entregas para no empalmar pedidos."
+    }
+  ]
+}

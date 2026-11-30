@@ -2,9 +2,10 @@
 
 - resolver_dependencias: REAL (Jesús).
 - consultar_precios: real, lee el CSV (Gustavo puede reemplazarla).
-- buscar_catalogo: PROVISIONAL, búsqueda por palabras sobre catalogo.json
-  y data/corpus/*.md. Gustavo la reemplaza por ChromaDB manteniendo la
-  misma firma y el mismo formato de salida (doc_id obligatorio).
+- buscar_catalogo: RAG (Gustavo, modulab/rag) con la misma firma y el mismo
+  formato de salida (doc_id obligatorio). Sin red, sin llave o sin índice
+  vigente responde la búsqueda por palabras (buscar_lexico) y lo dice en
+  "metodo" y "respaldo", que quedan en la traza.
 """
 from __future__ import annotations
 
@@ -46,21 +47,37 @@ class ArgsBuscarCatalogo(BaseModel):
     k: int = Field(default=5, description="Número máximo de resultados")
 
 
-def buscar_catalogo(args: ArgsBuscarCatalogo) -> dict:
-    consulta = _palabras(args.consulta)
+def buscar_lexico(texto: str, k: int) -> list[dict]:
+    """Búsqueda por palabras (la provisional del 25-nov). Hoy es el respaldo del RAG sin red ni índice."""
+    consulta = _palabras(texto)
+    # Si el modelo pide módulos por id ("M07"), su ficha va primero (caso fonda del 26-nov).
+    pedidos = re.findall(r"\bM\d{2}\b", texto.upper())
     # Coincidir en una sola palabra de una consulta larga es ruido ("clientes" aparece en todo).
     minimo = 2 if len(consulta) >= 3 else 1
     puntuados = []
     for doc in _documentos():
+        if doc["tipo"] == "ficha" and doc["modulo"] in pedidos:
+            puntuados.append((100 - pedidos.index(doc["modulo"]), doc))
+            continue
         puntos = len(consulta & _palabras(doc["texto"]))
         if puntos >= minimo:
             puntuados.append((puntos, doc))
     puntuados.sort(key=lambda x: -x[0])
-    resultados = [{"doc_id": d["doc_id"], "modulo": d["modulo"], "fragmento": d["fragmento"],
-                   "relevancia": p} for p, d in puntuados[: args.k]]
-    return {"resultados": resultados,
-            "nota": "Recomienda solo módulos que aparezcan aquí y cita su doc_id."
-            if resultados else "Sin resultados: no inventes módulos; si la necesidad no existe, regístrala como solicitud especial."}
+    return [{"doc_id": d["doc_id"], "modulo": d["modulo"], "fragmento": d["fragmento"],
+             "relevancia": p} for p, d in puntuados[:k]]
+
+
+def buscar_catalogo(args: ArgsBuscarCatalogo) -> dict:
+    """RAG sobre las 12 fichas y el corpus (modulab/rag); sin red o sin índice, búsqueda por palabras."""
+    from ..rag import buscador  # import diferido: rag usa tools.datos
+
+    r = buscador.buscar(args.consulta, args.k, buscar_lexico)
+    salida = {"resultados": r["resultados"], "metodo": r["metodo"]}
+    if r.get("respaldo"):
+        salida["respaldo"] = r["respaldo"]
+    salida["nota"] = ("Recomienda solo módulos que aparezcan aquí y cita su doc_id." if r["resultados"] else
+                      "Sin resultados: no inventes módulos; si la necesidad no existe, regístrala como solicitud especial.")
+    return salida
 
 
 # ---------------------------------------------------------------- consultar_precios

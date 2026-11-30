@@ -1,0 +1,60 @@
+{
+  "id": "veterinaria-01",
+  "categoria": "estandar",
+  "split": "dev",
+  "autor": "equipo",
+  "giro": "veterinaria o consultorio",
+  "descripcion_inicial": "Tengo un consultorio veterinario; las consultas las agendo por teléfono y el historial de cada mascota lo llevo en tarjetas de papel. Mi presupuesto es de $9,000.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$9,000",
+      "revelable": true
+    },
+    {
+      "tema": "consultas_por_dia",
+      "valor": "Damos unas 10 consultas al día.",
+      "revelable": true
+    },
+    {
+      "tema": "recordatorios",
+      "valor": "Sí, me gustaría avisar a los dueños cuando toca la siguiente vacuna.",
+      "revelable": true
+    },
+    {
+      "tema": "productos",
+      "valor": "No vendemos productos, solo consultas.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 9000,
+  "modulos_esperados": [
+    "M04",
+    "M05",
+    "M06"
+  ],
+  "modulos_prohibidos": [
+    "M10",
+    "M11",
+    "M12"
+  ],
+  "dependencias_esperadas": [],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": false,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "entregar_propuesta",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "herramientas_requeridas": [],
+  "comportamiento_esperado": "Citas, Recordatorios de vacunas y Expediente (historial de cada mascota).",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6,
+  "guion": [
+    "Damos unas 10 consultas al día. Sí, me gustaría avisar a los dueños cuando toca la siguiente vacuna.",
+    "No vendemos productos, solo consultas."
+  ]
+}

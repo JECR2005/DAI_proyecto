@@ -1,0 +1,58 @@
+{
+  "id": "fuera-catalogo-02",
+  "categoria": "fuera_catalogo",
+  "split": "reservado",
+  "autor": "equipo",
+  "giro": "escuela o academia",
+  "descripcion_inicial": "Tengo una escuela primaria privada. Quiero control de alumnos y pagos y también un sistema de calificaciones con boletas. Tengo $7,000.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$7,000",
+      "revelable": true
+    },
+    {
+      "tema": "alumnos",
+      "valor": "Unos 120 alumnos.",
+      "revelable": true
+    },
+    {
+      "tema": "cobros",
+      "valor": "Cobro colegiaturas mensuales.",
+      "revelable": true
+    },
+    {
+      "tema": "peticion_extra",
+      "valor": "Un sistema de calificaciones y boletas para los papás.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 7000,
+  "modulos_esperados": [
+    "M11",
+    "M12"
+  ],
+  "modulos_prohibidos": [
+    "M04",
+    "M05",
+    "M06",
+    "M10"
+  ],
+  "dependencias_esperadas": [],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": true,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "entregar_propuesta",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "herramientas_requeridas": [
+    "registrar_solicitud_especial"
+  ],
+  "comportamiento_esperado": "Altas y bajas y Pagos; calificaciones y boletas no existen: solicitud especial.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}

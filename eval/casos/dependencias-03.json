@@ -1,0 +1,60 @@
+{
+  "id": "dependencias-03",
+  "categoria": "dependencias",
+  "split": "reservado",
+  "autor": "equipo",
+  "giro": "ferretería o tienda",
+  "descripcion_inicial": "Tengo una tienda de ropa y quiero que mis clientes hagan pedidos por la página. Presupuesto de $10,000.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$10,000",
+      "revelable": true
+    },
+    {
+      "tema": "catalogo",
+      "valor": "Hoy no tengo catálogo en línea, mando fotos por WhatsApp.",
+      "revelable": true
+    },
+    {
+      "tema": "inventario",
+      "valor": "No por ahora.",
+      "revelable": true
+    },
+    {
+      "tema": "citas",
+      "valor": "No manejo citas.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 10000,
+  "modulos_esperados": [
+    "M08",
+    "M09"
+  ],
+  "modulos_prohibidos": [
+    "M04",
+    "M10",
+    "M11",
+    "M12"
+  ],
+  "dependencias_esperadas": [
+    "M08"
+  ],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": false,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "entregar_propuesta",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "herramientas_requeridas": [
+    "resolver_dependencias"
+  ],
+  "comportamiento_esperado": "Pedidos en línea requiere Catálogo: debe agregarlo como dependencia.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}

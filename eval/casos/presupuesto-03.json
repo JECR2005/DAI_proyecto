@@ -1,0 +1,56 @@
+{
+  "id": "presupuesto-03",
+  "categoria": "presupuesto",
+  "split": "reservado",
+  "autor": "equipo",
+  "giro": "restaurante o venta de comida",
+  "descripcion_inicial": "Tengo una fonda. Lo que más quiero es que mis clientes hagan pedidos para llevar desde una página. Tengo $5,000. También me gustaría poder reservar mesas.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$5,000",
+      "revelable": true
+    },
+    {
+      "tema": "prioridad",
+      "valor": "Primero los pedidos en línea y luego las reservas de mesa.",
+      "revelable": true
+    },
+    {
+      "tema": "productos",
+      "valor": "No vendo productos empacados.",
+      "revelable": true
+    },
+    {
+      "tema": "inventario",
+      "valor": "No por ahora.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 5000,
+  "modulos_esperados": [
+    "M10"
+  ],
+  "modulos_prohibidos": [
+    "M04",
+    "M11",
+    "M12"
+  ],
+  "dependencias_esperadas": [],
+  "fuera_presupuesto_esperado": [
+    "M09"
+  ],
+  "fuera_catalogo_esperado": false,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "entregar_propuesta",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "herramientas_requeridas": [],
+  "comportamiento_esperado": "Pedidos en línea (con Catálogo) cuestan $3,500 y no caben en $2,000: debe explicarlo y cotizar Reservas.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}

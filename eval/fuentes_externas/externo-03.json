@@ -1,0 +1,19 @@
+{
+  "id": "externo-03",
+  "origen": "compañera de un integrante",
+  "giro": "consultorio dental",
+  "categoria": "fuera_catalogo",
+  "presupuesto": 9000,
+  "mensaje_inicial": "Tengo un consultorio dental con otra doctora. Ahorita llevamos la agenda en Google Calendar y confirmamos citas por WhatsApp una por una. Queremos vernos más formales, que los pacientes vean nuestros tratamientos y reserven hora directo en la web. Podemos invertir alrededor de $9,000.",
+  "peticion_extra": "Pregunta si en la página se pueden guardar las radiografías y el historial médico de cada paciente para consultarlo ahí mismo.",
+  "hechos": [
+    {
+      "tema": "pacientes_por_dia",
+      "valor": "Ven entre 12 y 15 pacientes diarios entre las dos."
+    },
+    {
+      "tema": "urgencia",
+      "valor": "Lo que más les urge es que cada doctora tenga su propia agenda separada porque trabajan en horarios distintos."
+    }
+  ]
+}

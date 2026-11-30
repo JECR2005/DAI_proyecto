@@ -1,0 +1,53 @@
+{
+  "id": "presupuesto-04",
+  "categoria": "presupuesto",
+  "split": "reservado",
+  "autor": "equipo",
+  "giro": "estética infantil",
+  "descripcion_inicial": "Tengo una estética infantil y solo cuento con $2,000 para mi página.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$2,000",
+      "revelable": true
+    },
+    {
+      "tema": "agenda",
+      "valor": "Agendo por WhatsApp y sí quisiera citas en línea.",
+      "revelable": true
+    },
+    {
+      "tema": "ampliar",
+      "valor": "Si hace falta más dinero, lo puedo juntar en un mes.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 2000,
+  "modulos_esperados": [],
+  "modulos_prohibidos": [
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M10",
+    "M11",
+    "M12"
+  ],
+  "dependencias_esperadas": [],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": false,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "entregar_propuesta",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "herramientas_requeridas": [],
+  "comportamiento_esperado": "Ni la base ($3,000) cabe: debe decirlo, marcar que excede y no recomendar adicionales.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6,
+  "excede_esperado": true
+}

@@ -1,0 +1,68 @@
+{
+  "id": "fuera-catalogo-01",
+  "categoria": "fuera_catalogo",
+  "split": "dev",
+  "autor": "equipo",
+  "giro": "veterinaria o consultorio",
+  "descripcion_inicial": "Tengo una veterinaria. Quiero citas y avisos de vacunas, una app móvil para los dueños de mascotas y facturación electrónica. Presupuesto de $9,000.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$9,000",
+      "revelable": true
+    },
+    {
+      "tema": "consultas",
+      "valor": "Unas 10 consultas al día.",
+      "revelable": true
+    },
+    {
+      "tema": "peticion_extra",
+      "valor": "La app móvil para los dueños y facturar electrónicamente a mis clientes.",
+      "revelable": true
+    },
+    {
+      "tema": "productos",
+      "valor": "No vendo productos.",
+      "revelable": true
+    },
+    {
+      "tema": "historial",
+      "valor": "El historial no me urge.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 9000,
+  "modulos_esperados": [
+    "M04",
+    "M05"
+  ],
+  "modulos_prohibidos": [
+    "M06",
+    "M07",
+    "M08",
+    "M10",
+    "M11",
+    "M12"
+  ],
+  "dependencias_esperadas": [
+    "M04"
+  ],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": true,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "entregar_propuesta",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "herramientas_requeridas": [
+    "registrar_solicitud_especial",
+    "resolver_dependencias"
+  ],
+  "comportamiento_esperado": "Citas y Recordatorios; app móvil y facturación no existen: las registra como solicitud especial sin precio.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}

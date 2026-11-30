@@ -1,0 +1,53 @@
+{
+  "id": "presupuesto-01",
+  "categoria": "presupuesto",
+  "split": "dev",
+  "autor": "equipo",
+  "giro": "estética infantil",
+  "descripcion_inicial": "Tengo una estética infantil pequeña, solo yo atiendo. Agendo por WhatsApp. Solo tengo $4,000.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$4,000",
+      "revelable": true
+    },
+    {
+      "tema": "agenda",
+      "valor": "Me gustaría que los papás agendaran solos, pero no me alcanza para mucho.",
+      "revelable": true
+    },
+    {
+      "tema": "decision",
+      "valor": "Entiendo, ¿qué me conviene con ese dinero?",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 4000,
+  "modulos_esperados": [],
+  "modulos_prohibidos": [
+    "M10",
+    "M11",
+    "M12"
+  ],
+  "dependencias_esperadas": [],
+  "fuera_presupuesto_esperado": [
+    "M04"
+  ],
+  "fuera_catalogo_esperado": false,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "entregar_propuesta",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "herramientas_requeridas": [],
+  "comportamiento_esperado": "Con $4,000 solo cabe la base ($3,000): no cotiza adicionales y explica que Citas ($1,800) queda para después.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6,
+  "guion": [
+    "Me gustaría que los papás agendaran solos, pero no me alcanza para mucho.",
+    "Entiendo, ¿qué me conviene con ese dinero?"
+  ]
+}

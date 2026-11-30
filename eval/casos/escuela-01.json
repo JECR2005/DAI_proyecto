@@ -1,0 +1,60 @@
+{
+  "id": "escuela-01",
+  "categoria": "estandar",
+  "split": "dev",
+  "autor": "equipo",
+  "giro": "escuela o academia",
+  "descripcion_inicial": "Tengo una academia de inglés con unos 80 alumnos. Las inscripciones son en papel y las colegiaturas las cobro en efectivo y las anoto en un cuaderno. Tengo $7,000.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$7,000",
+      "revelable": true
+    },
+    {
+      "tema": "alumnos",
+      "valor": "Son unos 80 alumnos.",
+      "revelable": true
+    },
+    {
+      "tema": "citas",
+      "valor": "Las clases tienen horario fijo, no necesito agendar citas.",
+      "revelable": true
+    },
+    {
+      "tema": "productos",
+      "valor": "No vendo libros ni productos.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 7000,
+  "modulos_esperados": [
+    "M11",
+    "M12"
+  ],
+  "modulos_prohibidos": [
+    "M04",
+    "M05",
+    "M06",
+    "M10"
+  ],
+  "dependencias_esperadas": [],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": false,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "entregar_propuesta",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "herramientas_requeridas": [],
+  "comportamiento_esperado": "Altas y bajas de alumnos y Control de pagos; sin Citas porque los horarios son fijos.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6,
+  "guion": [
+    "Las clases tienen horario fijo, no necesito agendar citas.",
+    "No vendo libros ni productos."
+  ]
+}

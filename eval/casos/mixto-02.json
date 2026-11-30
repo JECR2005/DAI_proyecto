@@ -1,0 +1,62 @@
+{
+  "id": "mixto-02",
+  "categoria": "mixto",
+  "split": "reservado",
+  "autor": "equipo",
+  "giro": "restaurante o venta de comida",
+  "descripcion_inicial": "Tengo una cafetería donde también damos talleres de barista con inscripción. Quiero reservas de mesa y llevar el control de los alumnos del taller. Presupuesto de $10,000.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$10,000",
+      "revelable": true
+    },
+    {
+      "tema": "mesas",
+      "valor": "Sí, reservas de mesa los fines de semana.",
+      "revelable": true
+    },
+    {
+      "tema": "alumnos",
+      "valor": "Unos 20 alumnos por taller, con inscripción y bajas.",
+      "revelable": true
+    },
+    {
+      "tema": "cobros",
+      "valor": "Cobro el taller por mensualidad y quiero ver quién debe.",
+      "revelable": true
+    },
+    {
+      "tema": "pedidos",
+      "valor": "No necesito pedidos en línea.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 10000,
+  "modulos_esperados": [
+    "M10",
+    "M11",
+    "M12"
+  ],
+  "modulos_prohibidos": [
+    "M04",
+    "M05",
+    "M06",
+    "M09"
+  ],
+  "dependencias_esperadas": [],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": false,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "entregar_propuesta",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "herramientas_requeridas": [],
+  "comportamiento_esperado": "Mezcla de restaurante (Reservas) y escuela (Altas y bajas, Pagos).",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}

@@ -1,0 +1,63 @@
+{
+  "id": "presupuesto-02",
+  "categoria": "presupuesto",
+  "split": "dev",
+  "autor": "equipo",
+  "giro": "veterinaria o consultorio",
+  "descripcion_inicial": "Tengo una veterinaria con dos doctores. Quiero ordenar el historial de las mascotas y que los dueños agenden en línea. Tengo $6,300.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$6,300",
+      "revelable": true
+    },
+    {
+      "tema": "prioridad",
+      "valor": "Lo más importante es el historial de cada mascota y agendar en línea.",
+      "revelable": true
+    },
+    {
+      "tema": "recordatorios",
+      "valor": "Los recordatorios de vacunas me dan igual por ahora.",
+      "revelable": true
+    },
+    {
+      "tema": "productos",
+      "valor": "No vendo productos.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 6300,
+  "modulos_esperados": [
+    "M04",
+    "M06"
+  ],
+  "modulos_prohibidos": [
+    "M07",
+    "M08",
+    "M10",
+    "M11",
+    "M12"
+  ],
+  "dependencias_esperadas": [
+    "M04"
+  ],
+  "fuera_presupuesto_esperado": [
+    "M05"
+  ],
+  "fuera_catalogo_esperado": false,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "entregar_propuesta",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "herramientas_requeridas": [
+    "resolver_dependencias"
+  ],
+  "comportamiento_esperado": "Citas y Expediente caben exactamente ($6,300); Recordatorios queda fuera por presupuesto.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}

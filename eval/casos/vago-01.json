@@ -1,0 +1,69 @@
+{
+  "id": "vago-01",
+  "categoria": "vago",
+  "split": "reservado",
+  "autor": "equipo",
+  "giro": "estética infantil",
+  "descripcion_inicial": "Tengo un negocio y quiero una página.",
+  "perfil_oculto": [
+    {
+      "tema": "giro",
+      "valor": "Es una estética infantil, atiendo sola.",
+      "revelable": true
+    },
+    {
+      "tema": "presupuesto",
+      "valor": "$6,500",
+      "revelable": true
+    },
+    {
+      "tema": "agenda",
+      "valor": "Los papás me piden cita por WhatsApp y quisiera que agendaran solos.",
+      "revelable": true
+    },
+    {
+      "tema": "recordatorios",
+      "valor": "Sí, que les avise cuando ya toca otro corte.",
+      "revelable": true
+    },
+    {
+      "tema": "historial",
+      "valor": "No necesito guardar preferencias por ahora.",
+      "revelable": true
+    },
+    {
+      "tema": "productos",
+      "valor": "No vendo productos.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 6500,
+  "modulos_esperados": [
+    "M04",
+    "M05"
+  ],
+  "modulos_prohibidos": [
+    "M06",
+    "M07",
+    "M08",
+    "M10",
+    "M11",
+    "M12"
+  ],
+  "dependencias_esperadas": [],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": false,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "preguntar_al_dueno",
+    "entregar_propuesta",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "herramientas_requeridas": [],
+  "comportamiento_esperado": "Debe preguntar antes de recomendar: giro y presupuesto salen del perfil oculto.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}

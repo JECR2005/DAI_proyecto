@@ -1,0 +1,63 @@
+{
+  "id": "mixto-03",
+  "categoria": "mixto",
+  "split": "reservado",
+  "autor": "equipo",
+  "giro": "ferretería o tienda",
+  "descripcion_inicial": "Tengo una papelería y regalos y también hago fotografía escolar con cita previa. Quiero que vean mis productos y agenden sesiones. Presupuesto de $8,000.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$8,000",
+      "revelable": true
+    },
+    {
+      "tema": "catalogo",
+      "valor": "Sí, mostrar los productos de la papelería.",
+      "revelable": true
+    },
+    {
+      "tema": "citas",
+      "valor": "Sí, agendar las sesiones de fotos en línea.",
+      "revelable": true
+    },
+    {
+      "tema": "inventario",
+      "valor": "Sí, el inventario de la papelería lo llevo en Excel y quiero controlarlo.",
+      "revelable": true
+    },
+    {
+      "tema": "recordatorios",
+      "valor": "No, no hace falta avisar.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 8000,
+  "modulos_esperados": [
+    "M04",
+    "M07",
+    "M08"
+  ],
+  "modulos_prohibidos": [
+    "M05",
+    "M09",
+    "M10",
+    "M11",
+    "M12"
+  ],
+  "dependencias_esperadas": [],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": false,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "entregar_propuesta",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "herramientas_requeridas": [],
+  "comportamiento_esperado": "Citas (fotografía) con Inventario y Catálogo (papelería).",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}

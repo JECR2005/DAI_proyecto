@@ -1,0 +1,60 @@
+{
+  "id": "dependencias-02",
+  "categoria": "dependencias",
+  "split": "reservado",
+  "autor": "equipo",
+  "giro": "escuela o academia",
+  "descripcion_inicial": "Tengo una academia de computación y quiero cobrar y controlar las colegiaturas desde el sistema. Presupuesto de $9,000.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$9,000",
+      "revelable": true
+    },
+    {
+      "tema": "alumnos",
+      "valor": "Unos 50 alumnos.",
+      "revelable": true
+    },
+    {
+      "tema": "inscripciones",
+      "valor": "Hoy las inscripciones las apunto en papel.",
+      "revelable": true
+    },
+    {
+      "tema": "citas",
+      "valor": "No manejo citas.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 9000,
+  "modulos_esperados": [
+    "M11",
+    "M12"
+  ],
+  "modulos_prohibidos": [
+    "M04",
+    "M05",
+    "M06",
+    "M10"
+  ],
+  "dependencias_esperadas": [
+    "M11"
+  ],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": false,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "entregar_propuesta",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "herramientas_requeridas": [
+    "resolver_dependencias"
+  ],
+  "comportamiento_esperado": "Control de pagos requiere Altas y bajas de alumnos: debe agregarlo como dependencia.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}

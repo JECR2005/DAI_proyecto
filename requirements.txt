@@ -7,4 +7,4 @@ reportlab>=4.0
 pyodbc>=5.1
 streamlit>=1.35
 pytest>=8.0
-# chromadb  (Gustavo: se agrega cuando confirme que instala en Python 3.14)
+# RAG: almacén vectorial propio con embeddings de Gemini (google-genai); sin ChromaDB, ver docs/decisiones.md

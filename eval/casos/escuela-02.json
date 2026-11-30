@@ -1,0 +1,61 @@
+{
+  "id": "escuela-02",
+  "categoria": "estandar",
+  "split": "reservado",
+  "autor": "equipo",
+  "giro": "escuela o academia",
+  "descripcion_inicial": "Tengo una escuela de música con 40 alumnos. Los grupos tienen horario fijo, pero los papás piden clases de reposición. Cobro mensualidades y las anoto en un cuaderno. Presupuesto de $8,500.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$8,500",
+      "revelable": true
+    },
+    {
+      "tema": "alumnos",
+      "valor": "Son 40 alumnos en 6 grupos.",
+      "revelable": true
+    },
+    {
+      "tema": "reposiciones",
+      "valor": "Sí, quiero que los papás agenden las clases de reposición desde la página.",
+      "revelable": true
+    },
+    {
+      "tema": "cobros",
+      "valor": "Quiero llevar quién pagó y quién debe cada mensualidad.",
+      "revelable": true
+    },
+    {
+      "tema": "inscripciones",
+      "valor": "Las inscripciones y bajas las apunto en una hoja.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 8500,
+  "modulos_esperados": [
+    "M04",
+    "M11",
+    "M12"
+  ],
+  "modulos_prohibidos": [
+    "M05",
+    "M06",
+    "M10"
+  ],
+  "dependencias_esperadas": [],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": false,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "entregar_propuesta",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "herramientas_requeridas": [],
+  "comportamiento_esperado": "Altas y bajas, Control de pagos y Citas (para reposiciones).",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}

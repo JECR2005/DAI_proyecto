@@ -1,0 +1,63 @@
+{
+  "id": "giro-oculto-02",
+  "categoria": "giro_oculto",
+  "split": "reservado",
+  "autor": "equipo",
+  "giro": "taller mecánico (no está en el catálogo)",
+  "descripcion_inicial": "Tengo un taller mecánico. Los clientes llaman para agendar su servicio y se me olvida avisarles cuando les toca el siguiente. Presupuesto de $8,000.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$8,000",
+      "revelable": true
+    },
+    {
+      "tema": "citas",
+      "valor": "Sí, agendar los servicios por día y hora.",
+      "revelable": true
+    },
+    {
+      "tema": "recordatorios",
+      "valor": "Sí, avisarles cuando les toca el siguiente servicio.",
+      "revelable": true
+    },
+    {
+      "tema": "historial",
+      "valor": "Sí, guardar el historial de cada auto y cliente.",
+      "revelable": true
+    },
+    {
+      "tema": "productos",
+      "valor": "No vendo refacciones.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 8000,
+  "modulos_esperados": [
+    "M04",
+    "M05",
+    "M06"
+  ],
+  "modulos_prohibidos": [
+    "M07",
+    "M08",
+    "M10",
+    "M11",
+    "M12"
+  ],
+  "dependencias_esperadas": [],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": false,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "entregar_propuesta",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "herramientas_requeridas": [],
+  "comportamiento_esperado": "Giro fuera del catálogo; por analogía con consultorio: Citas, Recordatorios e historial.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}

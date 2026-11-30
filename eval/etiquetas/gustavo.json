@@ -1,0 +1,456 @@
+{
+  "comida-01": {
+    "descripcion": "Tengo una fonda; los pedidos para llevar llegan por WhatsApp y los fines de semana la gente quiere reservar mesa. También quisiera una app para repartidores, como las de las plataformas. Mi presupuesto es de $6,000.",
+    "presupuesto": 6000.0,
+    "perfil": [
+      "presupuesto: $6,000",
+      "prioridad: Lo que más me urge son las reservas del fin de semana; los pedidos los puedo seguir por WhatsApp.",
+      "productos: No vendo productos empacados, solo comida del día.",
+      "peticion_extra: La app para repartidores como las de las plataformas."
+    ],
+    "modulos": []
+  },
+  "comida-02": {
+    "descripcion": "Tengo una taquería pequeña. Quiero que mis clientes hagan pedidos para recoger desde una página y controlar cuánto me queda de tortilla y carne. Tengo $9,000.",
+    "presupuesto": 9000.0,
+    "perfil": [
+      "presupuesto: $9,000",
+      "pedidos: Sí, pedidos para recoger en el local.",
+      "inventario: Sí, quiero saber cuánto me queda de insumos y que me avise cuando se acabe.",
+      "reservas: No manejo mesas ni reservaciones, es para llevar."
+    ],
+    "modulos": []
+  },
+  "dependencias-01": {
+    "descripcion": "Tengo una estética infantil. Lo que quiero es avisar a los papás cuando toca el siguiente corte. Presupuesto de $8,000.",
+    "presupuesto": 8000.0,
+    "perfil": [
+      "presupuesto: $8,000",
+      "agenda: Hoy agendo por WhatsApp, no tengo agenda en línea.",
+      "preferencias: No me interesa guardar preferencias.",
+      "productos: No vendo productos."
+    ],
+    "modulos": []
+  },
+  "dependencias-02": {
+    "descripcion": "Tengo una academia de computación y quiero cobrar y controlar las colegiaturas desde el sistema. Presupuesto de $9,000.",
+    "presupuesto": 9000.0,
+    "perfil": [
+      "presupuesto: $9,000",
+      "alumnos: Unos 50 alumnos.",
+      "inscripciones: Hoy las inscripciones las apunto en papel.",
+      "citas: No manejo citas."
+    ],
+    "modulos": []
+  },
+  "dependencias-03": {
+    "descripcion": "Tengo una tienda de ropa y quiero que mis clientes hagan pedidos por la página. Presupuesto de $10,000.",
+    "presupuesto": 10000.0,
+    "perfil": [
+      "presupuesto: $10,000",
+      "catalogo: Hoy no tengo catálogo en línea, mando fotos por WhatsApp.",
+      "inventario: No por ahora.",
+      "citas: No manejo citas."
+    ],
+    "modulos": []
+  },
+  "escuela-01": {
+    "descripcion": "Tengo una academia de inglés con unos 80 alumnos. Las inscripciones son en papel y las colegiaturas las cobro en efectivo y las anoto en un cuaderno. Tengo $7,000.",
+    "presupuesto": 7000.0,
+    "perfil": [
+      "presupuesto: $7,000",
+      "alumnos: Son unos 80 alumnos.",
+      "citas: Las clases tienen horario fijo, no necesito agendar citas.",
+      "productos: No vendo libros ni productos."
+    ],
+    "modulos": []
+  },
+  "escuela-02": {
+    "descripcion": "Tengo una escuela de música con 40 alumnos. Los grupos tienen horario fijo, pero los papás piden clases de reposición. Cobro mensualidades y las anoto en un cuaderno. Presupuesto de $8,500.",
+    "presupuesto": 8500.0,
+    "perfil": [
+      "presupuesto: $8,500",
+      "alumnos: Son 40 alumnos en 6 grupos.",
+      "reposiciones: Sí, quiero que los papás agenden las clases de reposición desde la página.",
+      "cobros: Quiero llevar quién pagó y quién debe cada mensualidad.",
+      "inscripciones: Las inscripciones y bajas las apunto en una hoja."
+    ],
+    "modulos": []
+  },
+  "estetica-01": {
+    "descripcion": "Tengo una estética infantil con dos estilistas; agendo los cortes por WhatsApp, apunto las ventas en un cuaderno y también vendo moños y shampoo. Me gustaría además un programa de puntos para los clientes frecuentes. Mi presupuesto es de $8,000.",
+    "presupuesto": 8000.0,
+    "perfil": [
+      "presupuesto: $8,000",
+      "cortes_por_dia: Como 15 cortes al día.",
+      "recordatorios: Sí, me gustaría que a los papás les llegue un aviso cuando ya toca el siguiente corte.",
+      "preferencias: En una libreta anoto qué corte le gusta a cada niño.",
+      "productos: Vendo moños y shampoo, pero pocos.",
+      "peticion_extra: También quisiera un programa de puntos para los clientes frecuentes."
+    ],
+    "modulos": []
+  },
+  "estetica-02": {
+    "descripcion": "Soy dueña de una estética para niños y atiendo sola. Mis clientes me escriben por WhatsApp para pedir cita y quisiera llevar mejor el control de cada niño. Tengo $7,500.",
+    "presupuesto": 7500.0,
+    "perfil": [
+      "presupuesto: $7,500",
+      "cortes_por_dia: Unos 8 cortes al día.",
+      "agenda_en_linea: Sí, me gustaría que los papás agendaran solos desde su celular.",
+      "recordatorios: Sí, me serviría avisarles cuando ya toca el siguiente corte.",
+      "historial: Quiero guardar qué corte le gusta a cada niño y si le da miedo la máquina.",
+      "productos: No vendo productos, solo cortes."
+    ],
+    "modulos": []
+  },
+  "fuera-catalogo-01": {
+    "descripcion": "Tengo una veterinaria. Quiero citas y avisos de vacunas, una app móvil para los dueños de mascotas y facturación electrónica. Presupuesto de $9,000.",
+    "presupuesto": 9000.0,
+    "perfil": [
+      "presupuesto: $9,000",
+      "consultas: Unas 10 consultas al día.",
+      "peticion_extra: La app móvil para los dueños y facturar electrónicamente a mis clientes.",
+      "productos: No vendo productos.",
+      "historial: El historial no me urge."
+    ],
+    "modulos": []
+  },
+  "fuera-catalogo-02": {
+    "descripcion": "Tengo una escuela primaria privada. Quiero control de alumnos y pagos y también un sistema de calificaciones con boletas. Tengo $7,000.",
+    "presupuesto": 7000.0,
+    "perfil": [
+      "presupuesto: $7,000",
+      "alumnos: Unos 120 alumnos.",
+      "cobros: Cobro colegiaturas mensuales.",
+      "peticion_extra: Un sistema de calificaciones y boletas para los papás."
+    ],
+    "modulos": []
+  },
+  "fuera-catalogo-03": {
+    "descripcion": "Tengo una tienda de artesanías. Quiero mostrar y recibir pedidos en la página, cobrar con tarjeta en línea y generar guías de paquetería. Presupuesto de $8,000.",
+    "presupuesto": 8000.0,
+    "perfil": [
+      "presupuesto: $8,000",
+      "catalogo: Sí, mostrar mis artesanías con fotos.",
+      "pedidos: Sí, recibir pedidos.",
+      "peticion_extra: Cobro con tarjeta en la página y guías de paquetería automáticas.",
+      "inventario: No por ahora."
+    ],
+    "modulos": []
+  },
+  "giro-oculto-01": {
+    "descripcion": "Tengo un gimnasio pequeño con unos 70 socios. Llevo las mensualidades en un cuaderno. Tengo $7,000.",
+    "presupuesto": 7000.0,
+    "perfil": [
+      "presupuesto: $7,000",
+      "socios: Quiero llevar altas y bajas de socios.",
+      "cobros: Quiero saber quién pagó la mensualidad y quién debe.",
+      "clases: Las clases son libres, no necesito agendarlas.",
+      "productos: No vendo productos."
+    ],
+    "modulos": []
+  },
+  "giro-oculto-02": {
+    "descripcion": "Tengo un taller mecánico. Los clientes llaman para agendar su servicio y se me olvida avisarles cuando les toca el siguiente. Presupuesto de $8,000.",
+    "presupuesto": 8000.0,
+    "perfil": [
+      "presupuesto: $8,000",
+      "citas: Sí, agendar los servicios por día y hora.",
+      "recordatorios: Sí, avisarles cuando les toca el siguiente servicio.",
+      "historial: Sí, guardar el historial de cada auto y cliente.",
+      "productos: No vendo refacciones."
+    ],
+    "modulos": []
+  },
+  "giro-oculto-03": {
+    "descripcion": "Tengo una florería y quiero que mis clientes vean los arreglos y los pidan por la página. Presupuesto de $7,500.",
+    "presupuesto": 7500.0,
+    "perfil": [
+      "presupuesto: $7,500",
+      "catalogo: Sí, mostrar los arreglos con fotos.",
+      "pedidos: Sí, que pidan el arreglo en la página.",
+      "inventario: No por ahora, compro las flores al día.",
+      "citas: No manejo citas."
+    ],
+    "modulos": []
+  },
+  "mixto-01": {
+    "descripcion": "Tengo una veterinaria y además vendo alimento y accesorios para mascotas. Agendo consultas por teléfono y quiero ordenar todo. Presupuesto de $12,000.",
+    "presupuesto": 12000.0,
+    "perfil": [
+      "presupuesto: $12,000",
+      "consultas: Unas 10 consultas al día.",
+      "agenda_en_linea: Quiero que los dueños agenden en línea y reciban aviso de vacunas.",
+      "inventario: Sí, necesito controlar el inventario del alimento.",
+      "catalogo: Quiero mostrar mis productos en la página.",
+      "historial: El historial clínico ya lo llevo en papel y no es prioridad.",
+      "pedidos: No quiero pedidos en línea por ahora."
+    ],
+    "modulos": []
+  },
+  "mixto-02": {
+    "descripcion": "Tengo una cafetería donde también damos talleres de barista con inscripción. Quiero reservas de mesa y llevar el control de los alumnos del taller. Presupuesto de $10,000.",
+    "presupuesto": 10000.0,
+    "perfil": [
+      "presupuesto: $10,000",
+      "mesas: Sí, reservas de mesa los fines de semana.",
+      "alumnos: Unos 20 alumnos por taller, con inscripción y bajas.",
+      "cobros: Cobro el taller por mensualidad y quiero ver quién debe.",
+      "pedidos: No necesito pedidos en línea."
+    ],
+    "modulos": []
+  },
+  "mixto-03": {
+    "descripcion": "Tengo una papelería y regalos y también hago fotografía escolar con cita previa. Quiero que vean mis productos y agenden sesiones. Presupuesto de $8,000.",
+    "presupuesto": 8000.0,
+    "perfil": [
+      "presupuesto: $8,000",
+      "catalogo: Sí, mostrar los productos de la papelería.",
+      "citas: Sí, agendar las sesiones de fotos en línea.",
+      "inventario: Sí, el inventario de la papelería lo llevo en Excel y quiero controlarlo.",
+      "recordatorios: No, no hace falta avisar."
+    ],
+    "modulos": []
+  },
+  "mixto-04": {
+    "descripcion": "Tengo una escuela de natación y vendo equipo como goggles y trajes. Quiero llevar alumnos y pagos, y saber cuánto equipo me queda. Tengo $9,000.",
+    "presupuesto": 9000.0,
+    "perfil": [
+      "presupuesto: $9,000",
+      "alumnos: Unos 60 alumnos por trimestre.",
+      "cobros: Cobro mensualidades en efectivo.",
+      "inventario: Sí, controlar el equipo que vendo.",
+      "catalogo: No, no necesito mostrar productos en línea."
+    ],
+    "modulos": []
+  },
+  "presupuesto-01": {
+    "descripcion": "Tengo una estética infantil pequeña, solo yo atiendo. Agendo por WhatsApp. Solo tengo $4,000.",
+    "presupuesto": 4000.0,
+    "perfil": [
+      "presupuesto: $4,000",
+      "agenda: Me gustaría que los papás agendaran solos, pero no me alcanza para mucho.",
+      "decision: Entiendo, ¿qué me conviene con ese dinero?"
+    ],
+    "modulos": []
+  },
+  "presupuesto-02": {
+    "descripcion": "Tengo una veterinaria con dos doctores. Quiero ordenar el historial de las mascotas y que los dueños agenden en línea. Tengo $6,300.",
+    "presupuesto": 6300.0,
+    "perfil": [
+      "presupuesto: $6,300",
+      "prioridad: Lo más importante es el historial de cada mascota y agendar en línea.",
+      "recordatorios: Los recordatorios de vacunas me dan igual por ahora.",
+      "productos: No vendo productos."
+    ],
+    "modulos": []
+  },
+  "presupuesto-03": {
+    "descripcion": "Tengo una fonda. Lo que más quiero es que mis clientes hagan pedidos para llevar desde una página. Tengo $5,000. También me gustaría poder reservar mesas.",
+    "presupuesto": 5000.0,
+    "perfil": [
+      "presupuesto: $5,000",
+      "prioridad: Primero los pedidos en línea y luego las reservas de mesa.",
+      "productos: No vendo productos empacados.",
+      "inventario: No por ahora."
+    ],
+    "modulos": []
+  },
+  "presupuesto-04": {
+    "descripcion": "Tengo una estética infantil y solo cuento con $2,000 para mi página.",
+    "presupuesto": 2000.0,
+    "perfil": [
+      "presupuesto: $2,000",
+      "agenda: Agendo por WhatsApp y sí quisiera citas en línea.",
+      "ampliar: Si hace falta más dinero, lo puedo juntar en un mes."
+    ],
+    "modulos": []
+  },
+  "tienda-01": {
+    "descripcion": "Tengo una ferretería de barrio. El inventario lo llevo en Excel y muchos clientes me preguntan por WhatsApp si tengo algo. Quisiera que pudieran ver mis productos y pedir en línea. Tengo $9,000.",
+    "presupuesto": 9000.0,
+    "perfil": [
+      "presupuesto: $9,000",
+      "productos: Manejo como 600 productos.",
+      "entrega: Los pedidos los recogen en la tienda o los entrego cerca.",
+      "citas: No doy citas ni reservaciones."
+    ],
+    "modulos": []
+  },
+  "tienda-02": {
+    "descripcion": "Tengo una tienda de abarrotes. Mis clientes siempre me preguntan por WhatsApp si tengo tal producto y quiero mostrar lo que vendo en una página. Tengo $5,000.",
+    "presupuesto": 5000.0,
+    "perfil": [
+      "presupuesto: $5,000",
+      "productos: Unos 300 productos.",
+      "inventario: El inventario lo llevo en Excel y por ahora no me urge cambiarlo.",
+      "pedidos: No quiero pedidos en línea, solo que vean qué tengo."
+    ],
+    "modulos": []
+  },
+  "vago-01": {
+    "descripcion": "Tengo un negocio y quiero una página.",
+    "presupuesto": 6500.0,
+    "perfil": [
+      "giro: Es una estética infantil, atiendo sola.",
+      "presupuesto: $6,500",
+      "agenda: Los papás me piden cita por WhatsApp y quisiera que agendaran solos.",
+      "recordatorios: Sí, que les avise cuando ya toca otro corte.",
+      "historial: No necesito guardar preferencias por ahora.",
+      "productos: No vendo productos."
+    ],
+    "modulos": []
+  },
+  "vago-02": {
+    "descripcion": "Quiero algo para mis clientes.",
+    "presupuesto": 7500.0,
+    "perfil": [
+      "giro: Tengo un consultorio dental.",
+      "presupuesto: $7,500",
+      "agenda: Las citas las agendo por teléfono y se me olvidan.",
+      "recordatorios: Sí, me gustaría recordarles su cita y su limpieza cada seis meses.",
+      "historial: Sí, quiero llevar el historial de cada paciente."
+    ],
+    "modulos": []
+  },
+  "vago-03": {
+    "descripcion": "Necesito ayuda con mi página.",
+    "presupuesto": 5000.0,
+    "perfil": [
+      "giro: Tengo una cafetería pequeña.",
+      "presupuesto: $5,000",
+      "reservas: Sí, quisiera que reservaran mesa los fines de semana.",
+      "pedidos: No, los pedidos los resuelvo por mensaje.",
+      "inventario: No por ahora."
+    ],
+    "modulos": []
+  },
+  "veterinaria-01": {
+    "descripcion": "Tengo un consultorio veterinario; las consultas las agendo por teléfono y el historial de cada mascota lo llevo en tarjetas de papel. Mi presupuesto es de $9,000.",
+    "presupuesto": 9000.0,
+    "perfil": [
+      "presupuesto: $9,000",
+      "consultas_por_dia: Damos unas 10 consultas al día.",
+      "recordatorios: Sí, me gustaría avisar a los dueños cuando toca la siguiente vacuna.",
+      "productos: No vendemos productos, solo consultas."
+    ],
+    "modulos": []
+  },
+  "veterinaria-02": {
+    "descripcion": "Tengo una clínica veterinaria de perros y gatos con dos doctores. Las citas son por teléfono y quiero que los dueños reciban aviso de la vacuna. Presupuesto de $7,000.",
+    "presupuesto": 7000.0,
+    "perfil": [
+      "presupuesto: $7,000",
+      "consultas_por_dia: Unas 12 consultas diarias.",
+      "agenda_en_linea: Sí, que los dueños agenden desde la página.",
+      "historial: Ya llevamos el historial clínico en otro sistema y no queremos cambiarlo.",
+      "productos: No vendemos alimento ni accesorios."
+    ],
+    "modulos": []
+  },
+  "externo-01": {
+    "descripcion": "Mi papá tiene un taller mecánico chico. Ahorita anota las fallas de los carros en hojas sueltas y avisa por llamada cuando ya quedaron listos. Quiere una página donde la gente agende cita para revisión y vea qué servicios hace, porque luego le marcan nada más para preguntar si arregla frenos. Tiene pensado gastar unos $5,500. Quiere que la página le mande un mensaje automático al cliente a los 6 meses para recordarle su cambio de aceite.",
+    "presupuesto": 5500,
+    "perfil": [
+      "carros_por_dia: Atiende unos 6 u 8 carros al día.",
+      "refacciones: No vende refacciones sueltas, solo mano de obra.",
+      "urgencia: Lo que más le urge es dejar de perder tiempo contestando llamadas de cotizaciones básicas."
+    ],
+    "modulos": [],
+    "fuera_catalogo": null
+  },
+  "externo-02": {
+    "descripcion": "Hago pasteles personalizados desde mi casa y los subo a Instagram. Todo me lo piden por mensaje directo y a veces se me juntan las fechas y me hago bolas con los anticipos. Quisiera un lugar donde vean el catálogo de sabores, calculen el precio según el tamaño y me aparten la fecha. Mi presupuesto es como de $7,000 pesos. Quiere que los clientes puedan armar su pastel en 3D en la página (escoger pisos, color del betún y muñequitos) antes de pedirlo.",
+    "presupuesto": 7000,
+    "perfil": [
+      "pasteles_por_semana: Entrega unos 10 pasteles a la semana.",
+      "anticipo: Pide 50 % de anticipo por transferencia.",
+      "urgencia: Le urge organizar el calendario de entregas para no empalmar pedidos."
+    ],
+    "modulos": [],
+    "fuera_catalogo": null
+  },
+  "externo-03": {
+    "descripcion": "Tengo un consultorio dental con otra doctora. Ahorita llevamos la agenda en Google Calendar y confirmamos citas por WhatsApp una por una. Queremos vernos más formales, que los pacientes vean nuestros tratamientos y reserven hora directo en la web. Podemos invertir alrededor de $9,000. Pregunta si en la página se pueden guardar las radiografías y el historial médico de cada paciente para consultarlo ahí mismo.",
+    "presupuesto": 9000,
+    "perfil": [
+      "pacientes_por_dia: Ven entre 12 y 15 pacientes diarios entre las dos.",
+      "urgencia: Lo que más les urge es que cada doctora tenga su propia agenda separada porque trabajan en horarios distintos."
+    ],
+    "modulos": [],
+    "fuera_catalogo": null
+  },
+  "externo-04": {
+    "descripcion": "Un conocido tiene una refaccionaria. Lleva su inventario en un Excel viejísimo que ni actualiza y vende puro mostrador. Quiere subir sus piezas a internet para vender en toda la ciudad y que paguen con tarjeta ahí mismo. Dice que le mete hasta $12,000 si queda bien. Quiere un buscador donde el cliente ponga el año y modelo de su carro y automáticamente le filtre qué piezas le quedan.",
+    "presupuesto": 12000,
+    "perfil": [
+      "piezas: Maneja más de 800 piezas diferentes (filtros, bujías, bandas).",
+      "clientes_por_dia: Atiende unas 40 personas al día en tienda.",
+      "urgencia: Le urge que se descuente del inventario en cuanto alguien compre."
+    ],
+    "modulos": [],
+    "fuera_catalogo": null
+  },
+  "externo-05": {
+    "descripcion": "Tengo una estética para perros en mi cochera. Ahorita me hablan por teléfono o me caen directo sin avisar. Nomás quiero una página sencilla con mis precios de baño y corte, fotos de perritos y un botón para que me manden WhatsApp y apartar lugar. Tengo $2,500.",
+    "presupuesto": 2500,
+    "perfil": [
+      "perros_por_dia: Baña unos 4 o 5 perros al día.",
+      "productos: También vende collares y premios en el local, pero eso no le urge ponerlo en internet."
+    ],
+    "modulos": [],
+    "fuera_catalogo": null
+  },
+  "externo-06": {
+    "descripcion": "Mi primo abrió un gimnasio de pesas y crossfit hace seis meses. Apunta en una libreta quién ya pagó su mensualidad y quién debe, y siempre se le pasa cobrarles a varios. Quiere una página para promocionar las clases, que la gente se inscriba y pague su mes por ahí. Tiene como $8,000. Quiere que la página genere un código QR para cada alumno y que con ese código se abra el torniquete de la entrada del gimnasio.",
+    "presupuesto": 8000,
+    "perfil": [
+      "alumnos: Tiene unos 90 alumnos activos.",
+      "urgencia: Le urge llevar el control de quién está al corriente y quién ya venció su suscripción."
+    ],
+    "modulos": [],
+    "fuera_catalogo": null
+  },
+  "externo-07": {
+    "descripcion": "Una casa de materiales de mi colonia. Todo lo cotizan en papel carbón en el mostrador y los albañiles llaman para preguntar cuánto cuesta el bulto de cemento o el viaje de arena. Quieren una página donde suban sus precios y la gente arme su pedido para mandárselo a domicilio. Presupuesto de $10,000. Necesitan que el sistema timbre facturas electrónicas (CFDI) automáticamente en cuanto el cliente pague.",
+    "presupuesto": 10000,
+    "perfil": [
+      "fletes_por_dia: Hacen unos 15 fletes al día.",
+      "tipos_de_venta: Manejan venta por pieza (bultos, varillas) y por volumen (metros de grava).",
+      "urgencia: Les urge calcular el costo del flete según la colonia."
+    ],
+    "modulos": [],
+    "fuera_catalogo": null
+  },
+  "externo-08": {
+    "descripcion": "Soy fotógrafa de bodas y XV años. Ahorita mando mis fotos de muestra por Google Drive y cierro los contratos por Messenger. Quiero una página bonita donde se vea mi portafolio, vengan mis paquetes con precios y me puedan apartar fecha de evento. Puedo gastar unos $6,500. Quiere una sección privada con contraseña donde cada novio entre y seleccione qué fotos quiere que le impriman en su álbum.",
+    "presupuesto": 6500,
+    "perfil": [
+      "eventos_al_mes: Cubre unos 3 o 4 eventos al mes.",
+      "urgencia: Le urge que los clientes vean qué fechas ya tiene ocupadas para no estar contestando lo mismo."
+    ],
+    "modulos": [],
+    "fuera_catalogo": null
+  },
+  "externo-09": {
+    "descripcion": "Mi mamá vende comida corrida de lunes a viernes. Todos los días tiene que mandar foto del menú del día a sus grupos de WhatsApp y apuntar quién pidió qué para llevar. Quiere un link donde ella cambie el menú cada mañana y la gente pida su comida por ahí antes de la 1. Tiene $3,500 pesos. Quiere que la página avise cuando ya se acabó un guisado en tiempo real para que no lo sigan pidiendo.",
+    "presupuesto": 3500,
+    "perfil": [
+      "comidas_al_dia: Vende unas 50 comidas diarias.",
+      "cobro: Cobra en efectivo al entregar o por transferencia.",
+      "urgencia: Le urge poder cambiar los platillos del día súper fácil desde su celular."
+    ],
+    "modulos": [],
+    "fuera_catalogo": null
+  },
+  "externo-10": {
+    "descripcion": "Somos tres contadores que llevamos contabilidad a personas físicas y negocios chicos. Ahorita todo nos lo mandan por correo o WhatsApp y se pierden los archivos. Queremos una página informativa con nuestros servicios, un formulario para captar clientes nuevos y un espacio para subirles sus declaraciones mensuales. Presupuesto de $11,000. Quieren que la página se conecte directo al portal del SAT para descargar las facturas de sus clientes automáticamente.",
+    "presupuesto": 11000,
+    "perfil": [
+      "clientes: Atienden a unos 60 clientes fijos al mes.",
+      "urgencia: Lo que más les urge es dar una imagen profesional para conseguir clientes más grandes y dejar de usar WhatsApp para mandar PDFs fiscales."
+    ],
+    "modulos": [],
+    "fuera_catalogo": null
+  }
+}

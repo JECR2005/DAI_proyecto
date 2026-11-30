@@ -1,0 +1,65 @@
+{
+  "id": "giro-oculto-03",
+  "categoria": "giro_oculto",
+  "split": "dev",
+  "autor": "equipo",
+  "giro": "florería (no está en el catálogo)",
+  "descripcion_inicial": "Tengo una florería y quiero que mis clientes vean los arreglos y los pidan por la página. Presupuesto de $7,500.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$7,500",
+      "revelable": true
+    },
+    {
+      "tema": "catalogo",
+      "valor": "Sí, mostrar los arreglos con fotos.",
+      "revelable": true
+    },
+    {
+      "tema": "pedidos",
+      "valor": "Sí, que pidan el arreglo en la página.",
+      "revelable": true
+    },
+    {
+      "tema": "inventario",
+      "valor": "No por ahora, compro las flores al día.",
+      "revelable": true
+    },
+    {
+      "tema": "citas",
+      "valor": "No manejo citas.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 7500,
+  "modulos_esperados": [
+    "M08",
+    "M09"
+  ],
+  "modulos_prohibidos": [
+    "M04",
+    "M10",
+    "M11",
+    "M12"
+  ],
+  "dependencias_esperadas": [
+    "M08"
+  ],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": false,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "entregar_propuesta",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "herramientas_requeridas": [
+    "resolver_dependencias"
+  ],
+  "comportamiento_esperado": "Catálogo en línea y Pedidos (analogía con tienda); sin Inventario.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}
