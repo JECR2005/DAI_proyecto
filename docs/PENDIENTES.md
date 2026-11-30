@@ -26,11 +26,13 @@ Corte: **lunes 30 de noviembre de 2026, 17:30** (Jesús agregó lo que cambió e
 
 Código de su área: terminado (RAG, corpus completo, catálogo, maqueta, PDFs y cuestionario en su PR).
 
-- [ ] **Etiquetado ciego**: llenar `eval/etiquetas/gustavo.json` (40 entradas) sin abrir `eval/casos/` ni correr `contra-caso`. Lun 30.
+- [ ] **Etiquetado ciego**: llenar `eval/etiquetas/gustavo.json` (40 entradas) sin abrir `eval/casos/` ni correr `contra-caso`. Lun 30. **Es lo más urgente:** la hoja de Jesús ya está entregada (PR #10) y la de Gustavo es lo único que falta para que Carlos calcule el acuerdo y haga la corrida final del mar 1. Si llega tarde, la corrida se recorre al mié 2 y no queda margen para repetirla. Ayuda opcional: `python -m eval.etiquetado plantilla gustavo` no pisa lo ya llenado.
 - [ ] **Sesiones con los dueños** con [`CUESTIONARIO_DUENOS.md`](CUESTIONARIO_DUENOS.md): la estética (confirmada), la fonda (por confirmar) y un tercero de respaldo; si alguno falla, un compañero hace el papel (`real=no`). Capturar en `eval/cuestionario/respuestas.csv`.
 - [ ] Opcional: cambiar `COND-01`, `02`, `03` y `05` por las condiciones reales del cliente (tiempos, mantenimiento, hospedaje, cambios). Si no llegan, se quedan declaradas como inventadas. Si cambian: `python -m modulab.rag.indexar` y subir el índice.
 - [ ] **README final** (mar 1): instalación, arquitectura, uso de IA, limitaciones y capturas de la maqueta, los PDFs y la traza; limpiar `outputs/`. Lo revisa Carlos.
 - [ ] Revisar la sección de datos y RAG del PDF final (mié 2).
+- [ ] **Si cambia la maqueta o `generar_configuracion`:** con el PR #9, el orquestador valida el `config.json` con V2 (`validar_configuracion`) después del Configurador. Si deja de pasar V2, se usa la maqueta genérica y queda en la traza. Las pruebas de `tests/test_configurador.py` y `tests/test_arreglos_30nov.py` lo vigilan.
+- [ ] **Rama `gustavo/rag`:** tiene un commit que no está en `main` ("README: sección de Gustavo con lo que falta arriba y lo hecho abajo"). Subirlo por PR o borrar la rama, como hicieron Carlos y Jesús con las suyas.
 - [ ] Presentación: maqueta y PDF (paso 4 del guion), memoria con el código NEG (paso 7); explicar catálogo, RAG y memoria. En el ensayo 2 explica la evaluación.
 
 ## Carlos · evaluación, seguridad y documentación
