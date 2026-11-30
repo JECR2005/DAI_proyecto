@@ -201,3 +201,27 @@ def test_filtro_por_giro_respeta_k_y_el_orden_por_similitud(rag, monkeypatch):
 def test_sin_giro_en_la_consulta_el_umbral_sigue_mandando(rag, monkeypatch):
     monkeypatch.setattr(config, "RAG_UMBRAL", 0.99)
     assert cat.buscar_catalogo(cat.ArgsBuscarCatalogo(consulta="rifar premios entre mis clientes"))["resultados"] == []
+
+
+# ------------------------------------------------------------------ comparación con el corpus completo (Fase 2)
+def test_modo_corpus_entrega_los_42_documentos_completos(monkeypatch):
+    monkeypatch.setattr(config, "RAG_MODO", "corpus")
+    r = cat.buscar_catalogo(cat.ArgsBuscarCatalogo(consulta="lo que sea", k=3))
+    assert r["metodo"] == "corpus" and len(r["resultados"]) == 42
+    por_id = {x["doc_id"]: x for x in r["resultados"]}
+    assert por_id["CASO-ESTETICA-01"]["fragmento"].startswith("# Caso de uso") and len(por_id["CASO-ESTETICA-01"]["fragmento"]) > 300
+    assert por_id["FICHA-M05"]["modulo"] == "M05"
+    json.dumps(r)
+
+
+def test_la_evaluacion_cuenta_las_busquedas_por_metodo():
+    from eval.run_eval import _busquedas
+    from modulab.schemas import Traza
+    registros = [Traza(ejecucion_id="x", agente="analista", paso=1, herramienta="buscar_catalogo",
+                       resultado={"metodo": "rag", "resultados": []}),
+                 Traza(ejecucion_id="x", agente="analista", paso=2, herramienta="buscar_catalogo",
+                       resultado={"metodo": "lexico", "respaldo": "429", "resultados": []}),
+                 Traza(ejecucion_id="x", agente="analista", paso=3, herramienta="consultar_precios", resultado={}),
+                 Traza(ejecucion_id="x", agente="analista", paso=4, herramienta="buscar_catalogo",
+                       resultado={"metodo": "rag", "resultados": []})]
+    assert _busquedas(registros) == {"rag": 2, "lexico": 1}

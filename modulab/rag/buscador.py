@@ -149,8 +149,21 @@ def buscar_semantico(consulta: str, k: int) -> list[dict]:
     return resultados[:max(k, len(fichas_pedidas))]
 
 
+def corpus_completo() -> list[dict]:
+    """Los 42 documentos completos, sin buscar: la comparación "corpus completo en el prompt" de la ficha.
+
+    Los prompts están congelados, así que el corpus no se pega en el prompt del analista: cada llamada a
+    buscar_catalogo lo entrega entero (~6,500 tokens). Todo lo demás (bucle, preguntas, validador) es igual,
+    y la comparación aísla lo único que cambia: recuperar 5 documentos o leerlos todos.
+    """
+    return [{"doc_id": d["doc_id"], "modulo": ",".join(d["modulos"]) or None, "fragmento": d["texto"],
+             "relevancia": None} for d in documentos.todos()]
+
+
 def buscar(consulta: str, k: int, respaldo_lexico) -> dict:
     """Punto de entrada de buscar_catalogo. Devuelve {"resultados", "metodo", ["respaldo"]}."""
+    if config.RAG_MODO == "corpus":
+        return {"resultados": corpus_completo(), "metodo": "corpus"}
     motivo = motivo_sin_rag()
     if motivo is None:
         try:

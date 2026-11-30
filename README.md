@@ -58,6 +58,7 @@ python -m eval.run_eval --split seguridad                              # los 10 
 python -m eval.run_eval --sistema reglas                               # línea base A (sin modelo)
 python -m eval.run_eval --sistema prompt_unico                         # línea base B (una sola llamada)
 python -m eval.run_eval --sistema oraculo                              # techo: prompt único con el perfil completo
+python -m eval.run_eval --split reservado --busqueda corpus           # comparación: corpus completo en lugar del RAG
 python -m eval.etiquetado plantilla <nombre>                           # hoja en blanco para el etiquetado ciego
 python -m eval.nuevo_caso --id externo-01 ...                          # crea un caso externo validado
 ```
