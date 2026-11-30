@@ -18,7 +18,7 @@ Corte: **lunes 30 de noviembre de 2026, 17:30** (Jesús agregó lo que cambió e
 
 1. ~~Fusionar el PR de Gustavo~~ **Hecho (30 nov):** el RAG, el catálogo corregido, la maqueta y los PDFs ya están en `main`. El PR #2 también se fusionó y el PR #3 se cerró porque su contenido ya estaba en `main`.
 2. **Etiquetado ciego** de Gustavo y Jesús, y la conciliación de Carlos: sin él no se pueden convertir los casos externos ni reportar el acuerdo. **Jesús ya entregó su hoja (PR #10). La de Gustavo sigue vacía** (0 de 40 al 30 nov, 17:30).
-3. **Fusionar los PR #8, #9 y #10 antes de la corrida final**, en ese orden. El #9 cambia el código que se evalúa (orquestador y validador): la corrida final debe hacerse sobre `main` con el #9 ya fusionado, para que el sistema evaluado sea el que se entrega.
+3. **Fusionar los PR antes de la corrida final.** Hecho el 30 nov por la noche: el #8 y el #9 (el #9 cambia el código que se evalúa: orquestador y validador; la corrida final se hace sobre este `main`). **El #10 (hoja de Jesús) se deja abierto a propósito:** si entra a `main`, Gustavo vería las respuestas de Jesús al actualizar su copia y el etiquetado dejaría de ser ciego. Se fusiona cuando Gustavo entregue su hoja y se haya calculado el acuerdo.
 4. **Corrida final** sobre los 18 casos reservados: los números del PDF salen de ahí, y se corre una sola vez con los prompts congelados.
 5. ~~Fusionar todo a `main`~~ **Hecho (30 nov).** Lo que se haga desde ahora entra a `main` por pull request revisado.
 
@@ -39,8 +39,8 @@ Código de su área: terminado (RAG, corpus completo, catálogo, maqueta, PDFs y
 
 ### Lo nuevo para Carlos tras los cambios de Jesús (30 nov, tarde)
 
-- [ ] **Fusionar el PR #8** (este). Jesús lo aprobó con cuatro comentarios; el cuarto ya está confirmado: sí hubo plática con la dueña de la estética y dio su permiso.
-- [ ] **Revisar y fusionar el PR #9** (`jesus/arreglos-30nov`) antes de la corrida final. Trae:
+- [x] **Fusionar el PR #8.** Hecho el 30 nov; Jesús lo aprobó con cuatro comentarios, y el cuarto está confirmado: sí hubo plática con la dueña de la estética y dio su permiso.
+- [x] **Revisar y fusionar el PR #9** (`jesus/arreglos-30nov`) antes de la corrida final. Revisado y fusionado el 30 nov (186 pruebas pasan con SQL Server real). Trae:
     - el cambio que pediste en `_resolver`: si la base falla, la acción sigue pendiente y el reintento emite un solo folio;
     - V2 después del Configurador (si falla, maqueta genérica) y V7 después de emitir (queda en la traza);
     - en V4, un módulo descartado y fuera de presupuesto a la vez;
@@ -48,7 +48,7 @@ Código de su área: terminado (RAG, corpus completo, catálogo, maqueta, PDFs y
     - la causa de "pregunta menos" en `docs/decisiones.md`.
 
   Se probó con SQL Server real: con el servicio detenido, la acción siguió pendiente; al levantarlo salió un solo folio (traza `1717e1b6a4da`, COT-2026-0011). Tiene 181 pruebas, 9 nuevas en `tests/test_arreglos_30nov.py`.
-- [ ] **Revisar y fusionar el PR #10** (`jesus/etiquetado`): la hoja de Jesús, con 40 casos y la forma revisada. Además de los 10 externos, marcó `fuera_catalogo` en los 30 del equipo; `eval.etiquetado` solo lee `modulos`.
+- [ ] **PR #10** (`jesus/etiquetado`): la hoja de Jesús, con 40 casos y la forma revisada. Revisado: tiene las 40 entradas con `modulos`; cuatro quedan sin módulos (`presupuesto-01`, `presupuesto-04`, `externo-05`, `externo-09`) y hay que confirmar con Jesús que es intencional. **No fusionarlo todavía** (ver arriba: rompería el etiquetado ciego de Gustavo). Marcó además `fuera_catalogo` en los 30 del equipo; `eval.etiquetado` solo lee `modulos`.
 - [ ] **Pedirle a Gustavo su hoja** (`eval/etiquetas/gustavo.json` sigue vacía) y, cuando llegue, correr `python -m eval.etiquetado acuerdo gustavo jesus`.
 - [ ] **Corrida final sobre `main` con el #9 fusionado.** En el PDF hay que declarar que la corrida de desarrollo del 30 nov (02:05) se hizo antes del #9. La regla nueva de V4 puede regresarle una propuesta al analista: con Gemini pasó el 30 nov a las 14:57, cuando el analista corrigió que Inventario estaba en "descartados" y en "fuera de presupuesto" a la vez.
 - [ ] **Borrador del PDF** (`BORRADOR_PDF_CARLOS.md`):
@@ -91,7 +91,7 @@ Código de su área: terminado (RAG, corpus completo, catálogo, maqueta, PDFs y
 - [x] Etiquetado ciego: `eval/etiquetas/jesus.json`, 40 casos, sin abrir `eval/casos/`. **PR #10.**
 - [x] Revisar el PR #8 de Carlos: aprobado el 30 nov con cuatro comentarios.
 - [x] Revisar el historial de Git por secretos con su propio `.env` y borrar sus ramas ya fusionadas (30 nov).
-- [ ] Etiqueta `v1.1` con lo que se entrega, cuando estén fusionados los PR #8, #9 y #10 (`v1.0` apunta al 27-nov).
+- [ ] Etiqueta `v1.1` con lo que se entrega, cuando estén fusionados los PR #8 y #9 (hechos) y el #10 (en espera de la hoja de Gustavo); `v1.0` apunta al 27-nov.
 - [ ] Video de respaldo con la conversación de la demo, 2 tomas (mar 1).
 - [ ] Laptop de la demo (dom 6): `.env`, caché precargada, plan B en consola y SQL Server con inicio automático.
 - [ ] Revisar la sección de agentes del PDF final (mié 2). En el ensayo 2 explica datos y RAG.
