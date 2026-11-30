@@ -99,7 +99,7 @@ if r.requiere_confirmacion:               # mostrar botones Confirmar / Cancelar
 
 ## Pendientes del equipo
 
-Marquen cada casilla al terminar en su propio commit. Las dudas van como comentario en el PR #3 (o en el #2 si tocan el código de agentes). Estado al 29 de noviembre: lo de Carlos está en el PR #3; lo de Gustavo sigue sin empezar.
+Marquen cada casilla al terminar en su propio commit. Las dudas van como comentario en el PR #3 (o en el #2 si tocan el código de agentes). Estado al 29 de noviembre: lo de Carlos está en el PR #3; lo de Gustavo (RAG, datos, maqueta, PDFs y cuestionario) está en su PR hacia `carlos/evaluacion`; le faltan el etiquetado ciego y las sesiones con los dueños.
 
 **Prompts congelados.** `analista_v2`, `cotizador_v2` y `configurador_v1` no se cambian antes de la evaluación final. `test_prompts_congelados` falla si alguno cambia. Cambiar uno exige versión nueva, su entrada en `modulab/prompts/CHANGELOG.md` y volver a correr los 6 casos de desarrollo.
 
@@ -151,8 +151,8 @@ El cambio principal es sustituir la búsqueda provisional por el RAG sin tocar a
     - los estilos propios que la hacen legible con el tema oscuro de Streamlit.
 
   Las pruebas de `tests/test_configurador.py` lo vigilan.
-- [ ] Revisar `sql/schema.sql` y correr `sql/crear_base.py` en su máquina; confirmar folios `COT-AAAA-NNNN` y vigencia de 15 días.
-- [ ] Revisar o rediseñar `app.py` conservando `responder` y `confirmar`.
+- [x] Revisar `sql/schema.sql` y correr `sql/crear_base.py` en su máquina; confirmar folios `COT-AAAA-NNNN` y vigencia de 15 días.
+- [x] Revisar o rediseñar `app.py` conservando `responder` y `confirmar` (revisada con la maqueta y los PDFs nuevos; sin cambios).
 
 ### Ambos
 
