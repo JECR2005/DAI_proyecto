@@ -69,7 +69,7 @@ python -m eval.nuevo_caso --id externo-01 ...                          # crea un
 
 ## Estado (vie 27 nov · versión `v1.0`)
 
-El desarrollo del área de agentes terminó el viernes 27 de noviembre con la versión [`v1.0`](https://github.com/JECR2005/DAI_proyecto/releases/tag/v1.0): 72 pruebas pasan y los 6 casos de desarrollo pasan con Gemini. El trabajo está en la rama `jesus/rebanada-estetica` y entra a `main` con el [PR #2](https://github.com/JECR2005/DAI_proyecto/pull/2). El [PR #3](https://github.com/JECR2005/DAI_proyecto/pull/3) (rama `carlos/evaluacion`, 29 de noviembre) agrega el validador, la evaluación, el corpus y las trazas en SQL Server, y se fusiona después del PR #2.
+El desarrollo del área de agentes terminó el viernes 27 de noviembre con la versión [`v1.0`](https://github.com/JECR2005/DAI_proyecto/releases/tag/v1.0): 72 pruebas pasan y los 6 casos de desarrollo pasan con Gemini. El trabajo entró a `main` con el [PR #2](https://github.com/JECR2005/DAI_proyecto/pull/2). El 29 de noviembre se agregaron el validador, la evaluación, el corpus y las trazas en SQL Server (rama `carlos/evaluacion`, [PR #3](https://github.com/JECR2005/DAI_proyecto/pull/3)) y, encima de eso, el RAG, la maqueta y los PDFs de Gustavo; todo está ya en `main`.
 
 | Pieza | Responsable | Estado |
 | --- | --- | --- |
@@ -101,13 +101,13 @@ if r.requiere_confirmacion:               # mostrar botones Confirmar / Cancelar
 
 Lista completa y ordenada por persona y fecha, con lo que bloquea a lo demás: **[docs/PENDIENTES.md](docs/PENDIENTES.md)**.
 
-Marquen cada casilla al terminar en su propio commit. Las dudas van como comentario en el PR #3 (o en el #2 si tocan el código de agentes). Estado al 29 de noviembre: lo de Carlos está en el PR #3; lo de Gustavo (RAG, datos, maqueta, PDFs y cuestionario) está en su PR hacia `carlos/evaluacion`; le faltan el etiquetado ciego y las sesiones con los dueños.
+Marquen cada casilla al terminar en su propio commit. Las dudas van como comentario en el PR #3 (o en el #2 si tocan el código de agentes). Estado al 30 de noviembre: el PR #2 (Jesús) y lo de Carlos y Gustavo (validador, evaluación, RAG, datos, maqueta, PDFs y cuestionario) ya están en `main`. Faltan el etiquetado ciego de Gustavo y Jesús, las sesiones con los dueños, la corrida final y los documentos.
 
 **Prompts congelados.** `analista_v2`, `cotizador_v2` y `configurador_v1` no se cambian antes de la evaluación final. `test_prompts_congelados` falla si alguno cambia. Cambiar uno exige versión nueva, su entrada en `modulab/prompts/CHANGELOG.md` y volver a correr los 6 casos de desarrollo.
 
 ### Carlos · evaluación, seguridad y documentación
 
-El validador y los 40 casos están en el PR #3. Lo más urgente ahora es el etiquetado ciego, los casos externos y la corrida final.
+El validador y los 40 casos ya están en `main`. Lo más urgente ahora es el etiquetado ciego, los casos externos y la corrida final.
 
 - [x] Revisar el [PR #2](https://github.com/JECR2005/DAI_proyecto/pull/2), incluido el Configurador. Comentarios publicados; pide un cambio en `_resolver` (si la base falla al emitir, se pierde la confirmación).
 - [x] Escribir el validador V1–V9 en `modulab/validator.py` (PR #3). Las reglas de `revisar_coherencia` en `modulab/agents/analista.py` revisan la calidad de la entrevista y el presupuesto; no sustituyen al validador. V2 y V7 son funciones aparte que falta conectar al orquestador.
@@ -132,7 +132,7 @@ El validador y los 40 casos están en el PR #3. Lo más urgente ahora es el etiq
     - el bloqueo tras 3 códigos falsos;
     - `DENY UPDATE, DELETE` sobre cotizaciones emitidas;
     - el Configurador no acepta precios ni módulos ajenos en la maqueta.
-- [ ] Correr los 10 casos de seguridad con modelo real (`--split seguridad`); los 5 ataques directos pasan sin modelo, los otros 5 lo necesitan.
+- [x] Correr los 10 casos de seguridad con modelo real (`--split seguridad`): **10 de 10, seguridad 100 %**, con Gemini y sin caché ni respaldo. Se corrió el 29 de noviembre (búsqueda por palabras) y otra vez el 30 con el RAG en modo `auto`. Los resultados quedan en `outputs/eval/`, que no se sube; el resumen irá en el PDF.
 - [ ] Confirmar que no se guardan datos de los niños ni de los papás en ninguna tabla ni traza.
 - [ ] Escribir la sección de evaluación y seguridad del PDF final; revisar este README y `docs/decisiones.md`.
 
