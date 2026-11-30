@@ -38,7 +38,8 @@ Código de su área: terminado (RAG, corpus completo, catálogo, maqueta, PDFs y
 - [x] Revisar si el cambio del catálogo (Catálogo de productos M08 ahora también en restaurante; Inventario M07 también en veterinaria) afecta las etiquetas de algún caso. Revisado el 30 nov: ninguna etiqueta se invalida; con la línea base de reglas la precisión de desarrollo pasa de 62 a 59 % y el recall de reservados de 55 a 56 %. Los casos de veterinaria y restaurante que prohíben M07 o M08 ahora miden si el agente resiste una ficha que sí es de su giro.
 - [x] **Repetir la corrida de desarrollo con el RAG** (12 casos, `--sin-cache --sin-respaldo --rpm 10`). Hecho el 30 nov a las 02:05: válida, sin errores de cuota, sin caché, 28 de 28 búsquedas `rag`. Reemplaza a la del 29 nov (búsqueda por palabras). Precisión 76 % (29 nov: 76 %), recall 89 % (83 %), decisiones 75 % (67 %), herramientas en orden 100 % (93 %), tareas completas 100 % (92 %), preguntas relevantes 100 %, fidelidad 100 %, latencia mediana 8.0 s y p90 11.0 s. No cumplen precisión (meta 80 %) ni decisiones (meta 85 %). Resultado: `outputs/eval/20261130_0222_agente_gemini_rag_dev.json`. Ver los hallazgos abiertos.
 - [x] Hecho por Carlos el 30 nov: activar en GitHub *Keep my email addresses private* y *Block command line pushes that expose my email* (Settings, Emails). Una fusión por "Rebase and merge" dejó el correo personal de Carlos como *committer* de `7c69289`; con la opción activa usa el noreply.
-- [ ] Borrar las ramas que ya están en `main` (`carlos/evaluacion`, `carlos/readme-estado`, y las de Jesús y Gustavo cuando lo decidan).
+- [x] Borrar las ramas de Carlos que ya están en `main` (`carlos/evaluacion` y `carlos/readme-estado`, borradas el 30 nov). Falta que Jesús y Gustavo decidan sobre las suyas.
+- [x] Cambiar el correo global de Git a `perezcarlosalberto@users.noreply.github.com` (30 nov). Cada integrante debería hacer lo mismo si no quiere exponer su correo.
 - [ ] Conciliar el etiquetado ciego (`python -m eval.etiquetado acuerdo gustavo jesus`), corregir `modulos_esperados` donde se acuerde y reportar el acuerdo.
 - [ ] Convertir las fuentes externas en casos (`python -m eval.nuevo_caso --desde externo-NN`); la ficha pide al menos 8 casos de personas ajenas.
 - [ ] **Corrida final** de los 18 reservados con `--sin-cache --sin-respaldo --busqueda rag`; comprobar con `python -m modulab.rag.revisar_traza --todas` que todas las búsquedas digan `rag`.
@@ -46,7 +47,12 @@ Código de su área: terminado (RAG, corpus completo, catálogo, maqueta, PDFs y
 - [ ] Corrida con Groq; líneas base (`reglas`, `prompt_unico`) y oráculo.
 - [x] Los 10 casos de seguridad con modelo real (`--split seguridad`): 10 de 10, seguridad 100 %, el 29 y el 30 nov (la segunda con el RAG en `auto`). Los 10 los escribió el equipo: en el PDF se declara como limitación.
 - [x] Confirmar que ninguna tabla ni traza guarda datos de los niños ni de los papás. Revisado el 30 nov: base `modulab` vacía; en `modulab_test`, `outputs/`, `.cache_llm`, corpus y docs no hay teléfonos, correos ni frases de presentación (búsqueda por patrones; no detecta un nombre propio suelto). La web ya advierte al dueño (`app.py:73`). Pendiente: poner la misma advertencia en la consola (`modulab/demo.py`, es de Jesús) y declarar en el PDF que el texto libre se guarda y se envía al modelo.
-- [ ] Análisis de fallas: al menos 3 con su traza (la lista está en el README, *Pendientes del equipo*).
+- [x] Análisis de fallas: al menos 3 con su traza. Hecho el 30 nov con 5 casos de la corrida de desarrollo con RAG (ver *Hallazgos abiertos*); falta redactarlo en el PDF (sección 1.3 de `BORRADOR_PDF_CARLOS.md`) y repetirlo con los casos reservados cuando haya corrida final.
+- [ ] **Mandar a Gustavo y Jesús el aviso de etiquetado ciego** (lun 30): sin sus hojas no hay casos externos ni corrida final.
+- [ ] Confirmar en Teams la fecha de presentación del equipo.
+- [ ] **Corrida final** el mar 1 (plan de cuota en *Hallazgos abiertos*): computadora encendida y sin suspender unos 40 minutos; si conviene, programarla para después del reinicio de la cuota (02:05).
+- [ ] Gráfica del agente contra las líneas base y descripción exacta de `prompt_unico` y `oraculo` para el PDF (revisar `eval/baselines.py`).
+- [ ] Verificar cómo trata Google los datos enviados en el plan gratuito de Gemini antes de declararlo en la sección de datos del PDF.
 - [x] Revisar el historial de Git por secretos (lun 30). Hecho: en todas las ramas no hay llaves con formato de Gemini, Groq, OpenAI ni GitHub, `.env` nunca se subió y los valores sensibles del `.env` de Carlos no aparecen en ningún commit ni archivo. Cada integrante debe repetirlo con su propio `.env`.
 - [ ] PDF final: todas las métricas de la sección 8 de la ficha (aunque una línea base gane en algo), el promedio del cuestionario (`python -m eval.cuestionario.promedio`), la declaración de datos (README, *Datos*) y el uso de IA. Borrador el mar 1; entrega el jue 3.
 
@@ -56,6 +62,7 @@ Código de su área: terminado (RAG, corpus completo, catálogo, maqueta, PDFs y
 - [ ] Cambio que pidió Carlos en `_resolver`: si la base falla al emitir, no se debe perder la confirmación.
 - [ ] Conectar V2 (`validar_configuracion`) y V7 (`validar_folio`) al orquestador, con Carlos.
 - [ ] Contradicción vista con Gemini (29-nov): Inventario salió a la vez en "descartados" y en "fuera por presupuesto", y el validador no lo detectó.
+- [ ] Poner en la consola (`modulab/demo.py`) la misma advertencia que ya tiene la web (`app.py`): "No escribas nombres, teléfonos ni datos de tus clientes".
 - [ ] Decidir la etiqueta final: `v1.0` apunta al 27-nov; después de fusionar hace falta una etiqueta nueva (por ejemplo, `v1.1`) para lo que se entrega.
 - [ ] Video de respaldo con la conversación de la demo, 2 tomas (mar 1).
 - [ ] Laptop de la demo (dom 6): `.env`, caché precargada, plan B en consola y SQL Server con inicio automático.

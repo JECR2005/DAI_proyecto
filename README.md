@@ -140,7 +140,10 @@ El validador y los 40 casos ya están en `main`. Lo más urgente ahora es el eti
 - [ ] Reportar en el PDF el acuerdo entre etiquetadores, los casos externos (quién los redactó, sin datos personales) y cualquier caso corregido después de ver resultados.
 - [x] Activar en GitHub la privacidad del correo, hecho por Carlos el 30 de noviembre (*Keep my email addresses private* y *Block command line pushes that expose my email*): una fusión web dejó el correo personal como *committer* de un commit de `main`.
 - [x] Confirmar que no se guardan datos de los niños ni de los papás (30 de noviembre): la base `modulab` está vacía; en `modulab_test`, trazas, resultados, caché, cotizaciones, corpus y docs no hay teléfonos, correos ni frases de presentación. La interfaz web ya advierte "No escribas nombres, teléfonos ni datos de tus clientes" (`app.py`). Quedan por hacer: la misma advertencia en la consola (`modulab/demo.py`) y declarar en el PDF la limitación de que el texto libre del dueño se guarda en `conversaciones`/trazas y se envía al modelo (Gemini o Groq). La búsqueda fue por patrones: no detecta un nombre propio suelto.
-- [ ] Escribir la sección de evaluación y seguridad del PDF final; revisar este README y `docs/decisiones.md`.
+- [ ] Escribir la sección de evaluación y seguridad del PDF final; revisar este README y `docs/decisiones.md`. Hay un borrador con cifras provisionales en `docs/BORRADOR_PDF_CARLOS.md`.
+- [ ] Mandar a Gustavo y Jesús el aviso de etiquetado ciego (lun 30) y confirmar en Teams la fecha de presentación.
+- [ ] Corrida final el mar 1, según el plan de cuota de Gemini de `docs/PENDIENTES.md`; gráfica del agente contra las líneas base para el PDF.
+- [x] Cambiar el correo global de Git a noreply y borrar las ramas de Carlos ya fusionadas (30 de noviembre).
 
 ### Gustavo · datos, RAG y plataforma web
 
@@ -171,6 +174,7 @@ El área de agentes está terminada y fusionada. Lo que falta, según `docs/PEND
 - [ ] Cambio que pidió Carlos en `_resolver`: si la base falla al emitir, no se debe perder la confirmación.
 - [ ] Conectar V2 (`validar_configuracion`) y V7 (`validar_folio`) al orquestador, con Carlos.
 - [ ] Contradicción vista con Gemini (29 de noviembre): Inventario salió a la vez en "descartados" y en "fuera por presupuesto", y el validador no lo detectó.
+- [ ] Poner en la consola (`modulab/demo.py`) la misma advertencia que ya tiene la web: "No escribas nombres, teléfonos ni datos de tus clientes".
 - [ ] Etiqueta nueva (por ejemplo `v1.1`) para lo que se entrega; `v1.0` apunta al 27 de noviembre.
 - [ ] Video de respaldo con la conversación de la demo (2 tomas, mar 1) y laptop de la demo lista (dom 6): `.env`, caché precargada, plan B en consola y SQL Server con inicio automático.
 - [ ] Revisar la sección de agentes del PDF final (mié 2).
