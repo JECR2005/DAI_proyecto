@@ -144,7 +144,7 @@ El cambio principal es sustituir la búsqueda provisional por el RAG sin tocar a
 - [ ] Revisar el corpus `data/corpus/` (30 archivos que, con las 12 fichas de `catalogo.json`, suman 42 documentos): 10 casos de uso, 15 `FAQ-*` y 5 `COND-*`. La primera línea de cada documento lista los módulos que respalda (el validador V9 la usa). Sustituir `COND-01`, `02`, `03` y `05`, que son condiciones inventadas, con las del cliente.
 - [x] Revisar `data/catalogo.json` y `data/precios.csv`: nombres, dependencias, giros y precios. Cargar los precios reales del cliente y declarar qué es real y qué sintético (sección *Datos*).
 - [ ] Etiquetado ciego: llenar `eval/etiquetas/gustavo.json` **sin mirar `eval/casos/`**, y pedir 2 o 3 casos a personas ajenas ([`docs/CASOS_EXTERNOS.md`](docs/CASOS_EXTERNOS.md)).
-- [ ] Sesiones con los dueños que aceptaron probar el prototipo (la estética y la fonda), con el cuestionario de 5 preguntas; solo se anota su giro y su forma de trabajar.
+- [ ] Sesiones con los dueños que aceptaron probar el prototipo (la estética y la fonda), con el cuestionario de 5 preguntas ([`docs/CUESTIONARIO_DUENOS.md`](docs/CUESTIONARIO_DUENOS.md)); solo se anota su giro y su forma de trabajar. Respuestas en `eval/cuestionario/respuestas.csv`; promedio con `python -m eval.cuestionario.promedio`.
 - [x] Si reemplaza la maqueta o `generar_configuracion` (`modulab/tools/salidas.py`), conservar:
     - los campos que llena el Configurador (`bienvenida`, `secciones` con `id`, `titulo`, `texto`);
     - el rechazo de precios y de módulos ajenos;
@@ -183,6 +183,6 @@ Parte del código, las pruebas, los casos de evaluación, el corpus y la documen
 | --- | --- | --- |
 | Jesús | Agentes y orquestación | Claude Code para escribir y depurar el bucle, los agentes, la base de datos y las pruebas (lo indica el PR #2). |
 | Carlos | Evaluación, seguridad y documentación | Claude para el validador, los 40 casos y su generador, el usuario simulado, las métricas, las líneas base, el corpus de preguntas frecuentes y condiciones, las trazas en SQL Server, las revisiones de código y la documentación; cada cambio lo revisa Carlos. |
-| Gustavo | Datos, RAG y plataforma web | Por completar. |
+| Gustavo | Datos, RAG y plataforma web | Claude (en la app de Claude, conectado a su repositorio) para escribir el RAG (`modulab/rag/`), el modo corpus completo, la revisión y corrección del catálogo, la maqueta con Jinja2, los PDFs y el cuestionario de los dueños. Gustavo corrió el indexado, la calibración del umbral, las pruebas y los casos de desarrollo con su llave, decidió el umbral y la corrección del catálogo, y revisó cada cambio antes de subirlo. |
 
 Los modelos de lenguaje del propio sistema son Gemini (principal) y Groq (respaldo).

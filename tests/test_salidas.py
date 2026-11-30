@@ -80,3 +80,15 @@ def test_la_cotizacion_oficial_lleva_folio_vigencia_y_los_precios_del_csv():
     texto = _texto_pdf(ruta)
     assert "COT-2026-0042" in texto and "2026-12-14" in texto and "BORRADOR" not in texto
     assert "$1,800.00" in texto and "$7,300.00" in texto   # Citas y el total salen del CSV
+
+
+# ------------------------------------------------------------------ cuestionario de los dueños
+def test_promedio_del_cuestionario(tmp_path):
+    from eval.cuestionario.promedio import resumen
+    archivo = tmp_path / "r.csv"
+    archivo.write_text("sesion,fecha,giro,real,p1,p2,p3,p4,p5,comentario,traza\n"
+                       "D1,2026-11-30,estética infantil,si,5,4,4,5,4,,abc\n"
+                       "D2,2026-11-30,restaurante o venta de comida,no,4,3,4,4,3,,def\n", encoding="utf-8")
+    r = resumen(archivo)
+    assert r["promedio"] == pytest.approx((4.4 + 3.6) / 2) and r["reales"] == 1 and r["cumple"]
+    assert r["por_pregunta"]["p2"] == 3.5
