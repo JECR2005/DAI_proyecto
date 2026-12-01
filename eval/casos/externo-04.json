@@ -1,0 +1,56 @@
+{
+  "id": "externo-04",
+  "categoria": "fuera_catalogo",
+  "split": "reservado",
+  "autor": "externo",
+  "autor_nombre": "familiar de un integrante",
+  "giro": "refaccionaria (autopartes)",
+  "descripcion_inicial": "Un conocido tiene una refaccionaria. Lleva su inventario en un Excel viejísimo que ni actualiza y vende puro mostrador. Quiere subir sus piezas a internet para vender en toda la ciudad y que paguen con tarjeta ahí mismo. Dice que le mete hasta $12,000 si queda bien. Quiere un buscador donde el cliente ponga el año y modelo de su carro y automáticamente le filtre qué piezas le quedan.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$12,000",
+      "revelable": true
+    },
+    {
+      "tema": "piezas",
+      "valor": "Maneja más de 800 piezas diferentes (filtros, bujías, bandas).",
+      "revelable": true
+    },
+    {
+      "tema": "clientes_por_dia",
+      "valor": "Atiende unas 40 personas al día en tienda.",
+      "revelable": true
+    },
+    {
+      "tema": "urgencia",
+      "valor": "Le urge que se descuente del inventario en cuanto alguien compre.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 12000.0,
+  "excede_esperado": false,
+  "modulos_esperados": [
+    "M07",
+    "M08",
+    "M09"
+  ],
+  "modulos_prohibidos": [],
+  "dependencias_esperadas": [],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": true,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "entregar_propuesta",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "herramientas_requeridas": [
+    "registrar_solicitud_especial"
+  ],
+  "comportamiento_esperado": "Caso redactado por una persona ajena al equipo.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}
