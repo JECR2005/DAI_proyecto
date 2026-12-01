@@ -1,0 +1,51 @@
+{
+  "id": "externo-06",
+  "categoria": "giro_oculto",
+  "split": "reservado",
+  "autor": "externo",
+  "autor_nombre": "familiar de un integrante",
+  "giro": "gimnasio de barrio",
+  "descripcion_inicial": "Mi primo abrió un gimnasio de pesas y crossfit hace seis meses. Apunta en una libreta quién ya pagó su mensualidad y quién debe, y siempre se le pasa cobrarles a varios. Quiere una página para promocionar las clases, que la gente se inscriba y pague su mes por ahí. Tiene como $8,000. Quiere que la página genere un código QR para cada alumno y que con ese código se abra el torniquete de la entrada del gimnasio.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$8,000",
+      "revelable": true
+    },
+    {
+      "tema": "alumnos",
+      "valor": "Tiene unos 90 alumnos activos.",
+      "revelable": true
+    },
+    {
+      "tema": "urgencia",
+      "valor": "Le urge llevar el control de quién está al corriente y quién ya venció su suscripción.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 8000.0,
+  "excede_esperado": false,
+  "modulos_esperados": [
+    "M11",
+    "M12",
+    "M08"
+  ],
+  "modulos_prohibidos": [],
+  "dependencias_esperadas": [],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": true,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "entregar_propuesta",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "herramientas_requeridas": [
+    "registrar_solicitud_especial"
+  ],
+  "comportamiento_esperado": "Caso redactado por una persona ajena al equipo.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}

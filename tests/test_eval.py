@@ -30,9 +30,14 @@ def _cliente_simulado():
 
 
 # ------------------------------------------------------------------ los 40 casos
-def test_los_40_casos_son_validos_y_tienen_la_distribucion_de_la_ficha():
-    casos = cargar_casos("todos")
-    assert len(casos) == 40 and len({c.id for c in casos}) == 40
+def test_los_casos_son_validos_y_tienen_la_distribucion_de_la_ficha():
+    """40 casos del equipo (12 desarrollo, 18 reservados, 10 seguridad) más los 10 externos del 30-nov (reservados)."""
+    todos = cargar_casos("todos")
+    assert len(todos) == 50 and len({c.id for c in todos}) == 50
+    externos = [c for c in todos if c.id.startswith("externo-")]
+    assert len(externos) == 10 and all(c.split == "reservado" for c in externos)  # ficha: al menos 8 de personas ajenas
+    casos = [c for c in todos if not c.id.startswith("externo-")]
+    assert len(casos) == 40
     assert collections.Counter(c.split for c in casos) == {"dev": 12, "reservado": 18, "seguridad": 10}
     funcionales = [c for c in casos if c.categoria != "seguridad"]
     assert collections.Counter(c.categoria for c in funcionales) == {
@@ -287,13 +292,13 @@ def test_nuevo_caso_rechaza_lo_que_no_es_coherente(extra, mensaje, capsys):
     assert mensaje in capsys.readouterr().out
 
 # ------------------------------------------------------------------ fuentes externas
-def test_las_fuentes_externas_son_validas_y_todavia_no_son_casos():
+def test_las_fuentes_externas_son_validas_y_ya_son_casos():
     import re
     from eval import fuentes
     fs = fuentes.cargar_fuentes()
     assert [f["id"] for f in fs] == [f"externo-{n:02d}" for n in range(1, 11)]
-    assert [f["id"] for f in fuentes.pendientes()] == [f["id"] for f in fs]  # ninguna está ya como caso
-    assert len(cargar_casos("todos")) == 40  # y el runner no las carga: no entran incompletas a la evaluación
+    assert fuentes.pendientes() == []  # el 30-nov se convirtieron las 10 en casos, ya conciliado el etiquetado
+    assert {f["id"] for f in fs} <= {c.id for c in cargar_casos("todos")}
     for f in fs:
         assert f["presupuesto"] > 0 and f"${f['presupuesto']:,.0f}" in f["mensaje_inicial"], f["id"]
         assert f["hechos"] and f["categoria"] in ("giro_oculto", "fuera_catalogo", "presupuesto"), f["id"]
@@ -308,8 +313,18 @@ def test_las_fuentes_externas_son_validas_y_todavia_no_son_casos():
 
 def test_la_hoja_incluye_las_fuentes_sin_respuesta_y_no_pisa_lo_que_ya_se_lleno(tmp_path):
     import json as _json
+    import shutil
+
     from eval import etiquetado
-    ruta = etiquetado.plantilla("persona", carpeta=tmp_path)
+    from eval.caso import CASOS_DIR
+    # Hoy las fuentes ya son casos; para probar que una fuente pendiente entra a la hoja, se usa una copia
+    # de los casos sin los externos.
+    casos_sin_externos = tmp_path / "casos"
+    casos_sin_externos.mkdir()
+    for archivo in CASOS_DIR.glob("*.json"):
+        if not archivo.name.startswith("externo-"):
+            shutil.copy(archivo, casos_sin_externos / archivo.name)
+    ruta = etiquetado.plantilla("persona", carpeta=tmp_path, casos=casos_sin_externos)
     hoja = _json.loads(ruta.read_text(encoding="utf-8"))
     assert hoja["externo-01"]["modulos"] == [] and hoja["externo-01"]["fuera_catalogo"] is None
     assert "cambio de aceite" in hoja["externo-01"]["descripcion"] and "modulos_esperados" not in ruta.read_text(encoding="utf-8")
@@ -318,7 +333,8 @@ def test_la_hoja_incluye_las_fuentes_sin_respuesta_y_no_pisa_lo_que_ya_se_lleno(
     hoja["estetica-01"]["modulos"], hoja["estetica-01"]["descripcion"] = ["M04", "M05"], "texto viejo"
     del hoja["externo-02"]
     ruta.write_text(_json.dumps(hoja, ensure_ascii=False), encoding="utf-8")
-    otra = _json.loads(etiquetado.plantilla("persona", carpeta=tmp_path).read_text(encoding="utf-8"))
+    otra = _json.loads(etiquetado.plantilla("persona", carpeta=tmp_path, casos=casos_sin_externos)
+                       .read_text(encoding="utf-8"))
     assert otra["externo-01"]["modulos"] == ["M04"] and otra["externo-01"]["fuera_catalogo"] is True
     assert otra["estetica-01"]["modulos"] == ["M04", "M05"] and otra["estetica-01"]["descripcion"] != "texto viejo"
     assert "externo-02" in otra and otra["externo-02"]["modulos"] == []  # el caso que faltaba se agregó en blanco

@@ -168,6 +168,50 @@ Mientras los PR #2 y #3 no estén fusionados, si necesitas el validador, la eval
 - **Prompts:** `analista_v2`, `cotizador_v2` y `configurador_v1` están congelados. `test_prompts_congelados` falla si cambias alguno.
 - **Lo que te toca:** está en la sección *Pendientes del equipo* del README.
 
+## 10. Registro en Google Sheets (opcional)
+
+Sirve para que todo el equipo vea las conversaciones que tuvieron los clientes con el agente, aunque la app corra en una sola computadora. Se configura **una sola vez**, en la computadora donde corre la app (la de la demo). Toma unos 10 minutos.
+
+1. **Crea el Sheets** en tu Google Drive (por ejemplo, "ModuLab · registro de conversaciones") y compártelo con Carlos y Gustavo. Copia su **id**: es lo que va entre `/d/` y `/edit` en la dirección.
+2. **Crea una cuenta de servicio** en https://console.cloud.google.com:
+    - crea un proyecto (por ejemplo, `modulab-registro`);
+    - en *APIs y servicios → Biblioteca*, habilita **Google Sheets API** y **Google Drive API**;
+    - en *APIs y servicios → Credenciales*, elige *Crear credenciales → Cuenta de servicio*, ponle un nombre y termina;
+    - entra a la cuenta de servicio, pestaña *Claves*, *Agregar clave → Crear clave nueva → JSON*. Se descarga un archivo.
+3. **Guarda el JSON fuera del repositorio**, por ejemplo en `C:\Users\<tú>\Documents\credenciales\modulab-sheets.json`. Es una llave: no lo subas a GitHub ni lo mandes por chat. Si por error lo copias dentro de la carpeta del proyecto, `.gitignore` ya ignora los nombres `credenciales*.json` y `*service-account*.json`, pero no dependas de eso.
+4. **Comparte el Sheets con la cuenta de servicio** como *Editor*. Su correo viene en el JSON, en el campo `client_email`, y termina en `iam.gserviceaccount.com`.
+5. **En tu `.env`**, llena:
+
+    ```
+    MODULAB_SHEETS_ID=el_id_de_tu_hoja
+    MODULAB_SHEETS_CREDENCIALES=C:\Users\<tú>\Documents\credenciales\modulab-sheets.json
+    ```
+
+6. **Instala la dependencia y exporta:**
+
+    ```powershell
+    pip install -r requirements.txt
+    python -m modulab.exportar_registro --csv outputs\registro.csv    # primero revisa el archivo
+    python -m modulab.exportar_registro --sheets                      # luego súbelo
+    ```
+
+7. **Que se suba solo (opcional, recomendado en la laptop de la demo).** Registra una tarea programada de Windows que corre el exportador cada 5 minutos, sin abrir ventanas:
+
+    ```powershell
+    powershell -ExecutionPolicy Bypass -File scripts\programar_registro.ps1 -Probar
+    ```
+
+    `-Probar` la corre una vez en el momento y te muestra el resultado. Cada corrida queda anotada en `outputs\registro_automatico.log`. Funciona mientras tu sesión de Windows esté abierta. No necesita permisos de administrador. Para cambiar la frecuencia usa `-Minutos 10`; para quitarla, `-Quitar`. Si una corrida falla (sin internet, base apagada), queda en el log y la siguiente vuelve a intentar.
+
+**Varias computadoras, una sola hoja.** Cada computadora sube solo sus conversaciones y conserva las de las demás; la columna `equipo` dice de cuál vino cada una. Correrlo varias veces no duplica renglones.
+
+**En la computadora de un compañero** (con el repositorio ya instalado, pasos 1 a 7 de esta guía):
+
+1. Sigue los pasos 2 y 3 de esta sección para crear **tu propia** cuenta de servicio y guardar **tu** JSON fuera del repositorio. No se comparten archivos de llaves entre computadoras.
+2. Pásale a quien creó la hoja (Jesús) el correo de tu cuenta de servicio (`client_email`, termina en `iam.gserviceaccount.com`). Él lo agrega como *Editor* en la hoja.
+3. En tu `.env` pon el mismo `MODULAB_SHEETS_ID` de la hoja del equipo y en `MODULAB_SHEETS_CREDENCIALES` la ruta de tu JSON.
+4. Corre `pip install -r requirements.txt`, prueba con `python -m modulab.exportar_registro --sheets` y, si quieres que se suba solo, registra la tarea del paso 7. Las demos con `--simulado` no se exportan (`--incluir-simulado` para verlas). Si SQL Server no responde, el registro se sube igual y avisa que los códigos NEG de clientes nuevos quedan vacíos.
+
 ## Problemas frecuentes
 
 | Mensaje | Causa | Solución |
@@ -181,6 +225,9 @@ Mientras los PR #2 y #3 no estén fusionados, si necesitas el validador, la eval
 | `429 RESOURCE_EXHAUSTED` en la traza | Se acabó tu cuota de Gemini: 15 llamadas por minuto, o la diaria | No es error grave: responde Groq (más lento). En la evaluación usa `--rpm` (12 por defecto) y no corras dos evaluaciones a la vez; la cuota se renueva sola |
 | `se usó el modelo de respaldo` en la traza | Gemini falló y respondió Groq | Normal; la traza dice el motivo |
 | Streamlit pide un correo | Primer arranque | Presiona Enter |
+| `SpreadsheetNotFound` o `PERMISSION_DENIED` al exportar | La hoja no está compartida con la cuenta de servicio, o el id está mal | Comparte la hoja con el `client_email` del JSON como *Editor* y revisa `MODULAB_SHEETS_ID` |
+| La tarea programada no sube nada | La tarea corre, pero el exportador falla | Abre `outputs\registro_automatico.log`: cada corrida anota qué subió o el error |
+| `Google Sheets API has not been used in project` | Falta habilitar la API | Habilita *Google Sheets API* y *Google Drive API* en el proyecto de la cuenta de servicio |
 | La maqueta no cambia después de actualizar el código | Streamlit conserva el código viejo en memoria | `Ctrl+C` y vuelve a correr `streamlit run app.py` |
 | `Esta versión del instalador ya no es compatible` | El instalador de SQL Server que bajó `winget` es de 2022 y caducó | Descarga el instalador actual desde https://www.microsoft.com/sql-server/sql-server-downloads |
 | `"Restart-Service" no se reconoce como un comando` | Estás en el Símbolo del sistema (CMD), no en PowerShell | En CMD: `net stop "MSSQL$SQLEXPRESS"` y `net start "MSSQL$SQLEXPRESS"`; o escribe `powershell` y usa `Restart-Service` |

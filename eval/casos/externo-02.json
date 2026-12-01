@@ -1,0 +1,55 @@
+{
+  "id": "externo-02",
+  "categoria": "fuera_catalogo",
+  "split": "reservado",
+  "autor": "externo",
+  "autor_nombre": "familiar de un integrante",
+  "giro": "pastelería casera",
+  "descripcion_inicial": "Hago pasteles personalizados desde mi casa y los subo a Instagram. Todo me lo piden por mensaje directo y a veces se me juntan las fechas y me hago bolas con los anticipos. Quisiera un lugar donde vean el catálogo de sabores, calculen el precio según el tamaño y me aparten la fecha. Mi presupuesto es como de $7,000 pesos. Quiere que los clientes puedan armar su pastel en 3D en la página (escoger pisos, color del betún y muñequitos) antes de pedirlo.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$7,000",
+      "revelable": true
+    },
+    {
+      "tema": "pasteles_por_semana",
+      "valor": "Entrega unos 10 pasteles a la semana.",
+      "revelable": true
+    },
+    {
+      "tema": "anticipo",
+      "valor": "Pide 50 % de anticipo por transferencia.",
+      "revelable": true
+    },
+    {
+      "tema": "urgencia",
+      "valor": "Le urge organizar el calendario de entregas para no empalmar pedidos.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 7000.0,
+  "excede_esperado": false,
+  "modulos_esperados": [
+    "M04",
+    "M08"
+  ],
+  "modulos_prohibidos": [],
+  "dependencias_esperadas": [],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": true,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "entregar_propuesta",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "herramientas_requeridas": [
+    "registrar_solicitud_especial"
+  ],
+  "comportamiento_esperado": "Caso redactado por una persona ajena al equipo.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}
