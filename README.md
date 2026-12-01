@@ -36,7 +36,7 @@ python -m pytest -q                          # pruebas sin modelo (las de SQL Se
 
 ### Registro de conversaciones (Google Sheets)
 
-Un renglón por conversación de un cliente (web o consola): fecha, duración, código NEG, giro, presupuesto, preguntas, módulos, solicitudes especiales, estado, folio y total. Junta lo que queda en la computadora donde corre la app (trazas y SQL Server) y lo deja en un Sheets que todo el equipo puede ver. Se corre a mano: no toca la app ni la evaluación.
+Un renglón por conversación de un cliente (web o consola): fecha, duración, código NEG, giro, presupuesto, preguntas, módulos, solicitudes especiales, estado, folio y total. Junta lo que queda en la computadora donde corre la app (trazas y SQL Server) y lo deja en un Sheets que todo el equipo puede ver. Varias computadoras pueden subir a la misma hoja sin borrarse entre sí (columna `equipo`). Se corre a mano o con una tarea programada: no toca la app ni la evaluación.
 
 ```bash
 python -m modulab.exportar_registro --csv registro.csv   # archivo para revisar o importar a mano

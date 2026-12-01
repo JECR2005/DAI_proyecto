@@ -20,14 +20,16 @@ especiales son el resumen corto que escribe el agente al registrarlas (por ejemp
 
 Google Sheets (una sola vez): ver docs/INSTALACION.md, "Registro en Google Sheets". En el .env van
 MODULAB_SHEETS_ID (el id de la hoja, de su URL) y MODULAB_SHEETS_CREDENCIALES (ruta al JSON de la cuenta de
-servicio, guardado FUERA del repositorio). Cada exportación reescribe la pestaña completa: correrlo dos veces
-no duplica renglones.
+servicio, guardado FUERA del repositorio). Varias computadoras del equipo pueden subir a la misma hoja: cada una
+actualiza solo sus conversaciones (columna `equipo`) y conserva las de las demás; correrlo dos veces no duplica.
 """
 from __future__ import annotations
 
 import argparse
 import csv
 import json
+import os
+import platform
 import re
 import sys
 from collections import Counter
@@ -37,11 +39,16 @@ from typing import Iterable, Optional
 from . import config, db
 from .tools import datos
 
-COLUMNAS = ["fecha", "hora_inicio", "duracion_min", "origen", "sesion", "ejecucion", "codigo_negocio",
+COLUMNAS = ["fecha", "hora_inicio", "duracion_min", "origen", "equipo", "sesion", "ejecucion", "codigo_negocio",
             "cliente_que_regresa", "giro", "presupuesto", "preguntas", "modulos", "fuera_presupuesto",
             "solicitudes_especiales", "estado", "folio", "vigencia", "total_emitido", "modelo"]
 PESTANA = "Conversaciones"
 _CARPETA = re.compile(r"^(?P<sesion>.+)_(?P<ejecucion>[0-9a-f]{12})$")
+
+
+def _equipo() -> str:
+    """Nombre de la computadora donde ocurrió la conversación (varias del equipo suben a la misma hoja)."""
+    return os.environ.get("COMPUTERNAME") or platform.node() or "desconocido"
 
 
 def _origen(sesion: str) -> Optional[str]:
@@ -135,6 +142,7 @@ def resumir(sesion: str, ejecucion: str, origen: str, registros: list[dict],
         duracion = round(segundos / 60, 1)
     return {
         "fecha": inicio[:10], "hora_inicio": inicio[11:16], "duracion_min": duracion, "origen": origen,
+        "equipo": _equipo(),
         "sesion": sesion, "ejecucion": ejecucion, "codigo_negocio": codigo, "cliente_que_regresa": regresa,
         "giro": (propuesta or {}).get("giro", ""), "presupuesto": _monto((propuesta or {}).get("presupuesto") or ""),
         "preguntas": preguntas, "modulos": _nombres(modulos),
@@ -181,8 +189,35 @@ def escribir_csv(filas: list[dict], ruta: Path) -> Path:
     return ruta
 
 
+def _celda(valor):
+    """Un texto que empieza con =, +, - o @ se guarda como texto literal y no como fórmula (inyección de fórmulas)."""
+    if isinstance(valor, str) and valor[:1] in ("=", "+", "-", "@"):
+        return "'" + valor
+    return valor
+
+
+def _mezclar(existentes: list[list[str]], filas: list[dict]) -> list[list]:
+    """Renglones que ya estaban en la hoja más los de esta computadora, sin duplicar.
+
+    Cada conversación se identifica por su `ejecucion`: si ya estaba, se reemplaza (pudo cambiar de estado);
+    los renglones de otras computadoras se conservan tal cual. Si la hoja tiene columnas de una versión
+    anterior, cada valor se acomoda por el nombre de su columna."""
+    por_ejecucion: dict[str, dict] = {}
+    if existentes and "ejecucion" in existentes[0]:
+        encabezado = existentes[0]
+        for renglon in existentes[1:]:
+            dato = dict(zip(encabezado, renglon))
+            if dato.get("ejecucion"):
+                por_ejecucion[dato["ejecucion"]] = {c: dato.get(c, "") for c in COLUMNAS}
+    for f in filas:
+        por_ejecucion[f["ejecucion"]] = f
+    ordenadas = sorted(por_ejecucion.values(), key=lambda f: (str(f["fecha"]), str(f["hora_inicio"])), reverse=True)
+    return [COLUMNAS] + [[f[c] for c in COLUMNAS] for f in ordenadas]
+
+
 def subir_a_sheets(filas: list[dict], hoja_id: str, credenciales: str, cliente=None) -> str:
-    """Reescribe la pestaña "Conversaciones" del Sheets con el registro completo. Devuelve la URL de la hoja."""
+    """Actualiza la pestaña "Conversaciones" del Sheets con las conversaciones de esta computadora, sin borrar
+    las que subieron las demás. Devuelve la URL de la hoja."""
     if cliente is None:
         try:
             import gspread
@@ -196,9 +231,10 @@ def subir_a_sheets(filas: list[dict], hoja_id: str, credenciales: str, cliente=N
         pestana = hoja.worksheet(PESTANA)
     except Exception:  # gspread.WorksheetNotFound
         pestana = hoja.add_worksheet(title=PESTANA, rows=max(len(filas) + 10, 100), cols=len(COLUMNAS))
-    valores = [COLUMNAS] + [[f[c] for c in COLUMNAS] for f in filas]
+    valores = [[_celda(v) for v in renglon] for renglon in _mezclar(pestana.get_all_values(), filas)]
     pestana.clear()
-    pestana.update(range_name="A1", values=valores)
+    # USER_ENTERED: Sheets vuelve a leer los montos y fechas como números aunque vengan como texto de la hoja.
+    pestana.update(range_name="A1", values=valores, value_input_option="USER_ENTERED")
     return getattr(hoja, "url", f"https://docs.google.com/spreadsheets/d/{hoja_id}")
 
 

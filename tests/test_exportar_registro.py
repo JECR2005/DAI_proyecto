@@ -89,8 +89,11 @@ class _PestanaFalsa:
     def clear(self):
         self.limpiada = True
 
-    def update(self, range_name=None, values=None):
-        self.valores = values
+    def update(self, range_name=None, values=None, value_input_option=None):
+        self.valores, self.modo = values, value_input_option
+
+    def get_all_values(self):
+        return [list(map(str, r)) for r in self.valores] if self.valores else []
 
 
 class _HojaFalsa:
@@ -167,3 +170,54 @@ def test_con_log_todo_va_al_archivo_incluidos_los_errores(entorno, tmp_path, mon
     assert lineas[0].startswith("[") and "Conversaciones de clientes: 1" in lineas[0]
     assert any("ERROR" in l and "MODULAB_SHEETS_ID" in l for l in lineas)
     assert capsys.readouterr().out == ""  # nada a la pantalla
+
+
+def _fila(ejecucion, equipo, hora, estado="emitida"):
+    return {**{c: "" for c in COLUMNAS}, "ejecucion": ejecucion, "equipo": equipo, "fecha": "2026-12-01",
+            "hora_inicio": hora, "estado": estado}
+
+
+def test_varias_computadoras_no_se_borran_entre_si():
+    """Cada computadora sube solo sus conversaciones: mezclar, no reescribir (si no, se borrarían cada 5 min)."""
+    cliente = _ClienteFalso()
+    subir_a_sheets([_fila("aaaaaaaaaaaa", "LAPTOP-JESUS", "10:00")], "HOJA", "", cliente=cliente)
+    subir_a_sheets([_fila("bbbbbbbbbbbb", "PC-CARLOS", "11:00")], "HOJA", "", cliente=cliente)
+    # Jesús vuelve a exportar: su conversación cambió de estado y tiene una nueva; la de Carlos se conserva.
+    subir_a_sheets([_fila("aaaaaaaaaaaa", "LAPTOP-JESUS", "10:00", "propuesta sin emitir"),
+                    _fila("cccccccccccc", "LAPTOP-JESUS", "12:00")], "HOJA", "", cliente=cliente)
+    valores = cliente.hoja.pestanas[PESTANA].valores
+    assert valores[0] == COLUMNAS and len(valores) == 4
+    i_ej, i_eq, i_es = COLUMNAS.index("ejecucion"), COLUMNAS.index("equipo"), COLUMNAS.index("estado")
+    por_ejecucion = {v[i_ej]: v for v in valores[1:]}
+    assert set(por_ejecucion) == {"aaaaaaaaaaaa", "bbbbbbbbbbbb", "cccccccccccc"}
+    assert por_ejecucion["bbbbbbbbbbbb"][i_eq] == "PC-CARLOS"
+    assert por_ejecucion["aaaaaaaaaaaa"][i_es] == "propuesta sin emitir"
+    assert [v[i_ej] for v in valores[1:]] == ["cccccccccccc", "bbbbbbbbbbbb", "aaaaaaaaaaaa"]  # recientes arriba
+
+
+def test_la_hoja_con_el_formato_anterior_se_conserva_al_agregar_columnas():
+    """La primera exportación del 30-nov no tenía la columna 'equipo': sus renglones no se pierden."""
+    cliente = _ClienteFalso()
+    viejas = [c for c in COLUMNAS if c != "equipo"]
+    pestana = cliente.hoja.add_worksheet(title=PESTANA, rows=10, cols=len(viejas))
+    fila_vieja = {c: "" for c in viejas} | {"ejecucion": "dddddddddddd", "fecha": "2026-11-30", "folio": "COT-2026-0012"}
+    pestana.update(range_name="A1", values=[viejas, [fila_vieja[c] for c in viejas]])
+    subir_a_sheets([_fila("eeeeeeeeeeee", "PC-GUSTAVO", "09:00")], "HOJA", "", cliente=cliente)
+    valores = cliente.hoja.pestanas[PESTANA].valores
+    assert valores[0] == COLUMNAS
+    folios = {v[COLUMNAS.index("ejecucion")]: v[COLUMNAS.index("folio")] for v in valores[1:]}
+    assert folios == {"dddddddddddd": "COT-2026-0012", "eeeeeeeeeeee": ""}
+
+
+def test_cada_renglon_dice_de_que_computadora_vino(entorno):
+    _conversar("web-1a2b3c4d", confirmar=True)
+    assert registro(incluir_simulado=True)[0][0]["equipo"]
+
+
+def test_textos_que_parecen_formulas_no_se_ejecutan_en_sheets():
+    cliente = _ClienteFalso()
+    fila = _fila("ffffffffffff", "LAPTOP-JESUS", "08:00") | {"solicitudes_especiales": "=IMPORTXML(\"http://x\")"}
+    subir_a_sheets([fila], "HOJA", "", cliente=cliente)
+    pestana = cliente.hoja.pestanas[PESTANA]
+    assert pestana.modo == "USER_ENTERED"
+    assert pestana.valores[1][COLUMNAS.index("solicitudes_especiales")].startswith("'=")
