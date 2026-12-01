@@ -203,7 +203,14 @@ Sirve para que todo el equipo vea las conversaciones que tuvieron los clientes c
 
     `-Probar` la corre una vez en el momento y te muestra el resultado. Cada corrida queda anotada en `outputs\registro_automatico.log`. Funciona mientras tu sesión de Windows esté abierta. No necesita permisos de administrador. Para cambiar la frecuencia usa `-Minutos 10`; para quitarla, `-Quitar`. Si una corrida falla (sin internet, base apagada), queda en el log y la siguiente vuelve a intentar.
 
-Cada exportación reescribe la pestaña *Conversaciones* completa: correrlo varias veces no duplica renglones. Las demos con `--simulado` no se exportan (`--incluir-simulado` para verlas). Si SQL Server no responde, el registro se sube igual y avisa que los códigos NEG de clientes nuevos quedan vacíos.
+**Varias computadoras, una sola hoja.** Cada computadora sube solo sus conversaciones y conserva las de las demás; la columna `equipo` dice de cuál vino cada una. Correrlo varias veces no duplica renglones.
+
+**En la computadora de un compañero** (con el repositorio ya instalado, pasos 1 a 7 de esta guía):
+
+1. Sigue los pasos 2 y 3 de esta sección para crear **tu propia** cuenta de servicio y guardar **tu** JSON fuera del repositorio. No se comparten archivos de llaves entre computadoras.
+2. Pásale a quien creó la hoja (Jesús) el correo de tu cuenta de servicio (`client_email`, termina en `iam.gserviceaccount.com`). Él lo agrega como *Editor* en la hoja.
+3. En tu `.env` pon el mismo `MODULAB_SHEETS_ID` de la hoja del equipo y en `MODULAB_SHEETS_CREDENCIALES` la ruta de tu JSON.
+4. Corre `pip install -r requirements.txt`, prueba con `python -m modulab.exportar_registro --sheets` y, si quieres que se suba solo, registra la tarea del paso 7. Las demos con `--simulado` no se exportan (`--incluir-simulado` para verlas). Si SQL Server no responde, el registro se sube igual y avisa que los códigos NEG de clientes nuevos quedan vacíos.
 
 ## Problemas frecuentes
 
