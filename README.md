@@ -41,6 +41,7 @@ Un renglón por conversación de un cliente (web o consola): fecha, duración, c
 ```bash
 python -m modulab.exportar_registro --csv registro.csv   # archivo para revisar o importar a mano
 python -m modulab.exportar_registro --sheets             # sube el registro al Sheets del equipo
+powershell -ExecutionPolicy Bypass -File scripts\programar_registro.ps1 -Probar   # que se suba solo cada 5 minutos
 ```
 
 Conectar el Sheets se hace una sola vez: [docs/INSTALACION.md](docs/INSTALACION.md#10-registro-en-google-sheets-opcional).

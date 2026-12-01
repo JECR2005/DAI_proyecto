@@ -154,3 +154,16 @@ def test_montos_enteros_sin_decimales(entorno):
     _conversar("web-1a2b3c4d", confirmar=True)
     fila = registro(incluir_simulado=True)[0][0]
     assert fila["presupuesto"] == 8000 and isinstance(fila["presupuesto"], int) and fila["total_emitido"] == 7300
+
+
+def test_con_log_todo_va_al_archivo_incluidos_los_errores(entorno, tmp_path, monkeypatch, capsys):
+    """La tarea programada corre con pythonw (sin consola): si algo falla debe quedar escrito, no perderse."""
+    _conversar("web-1a2b3c4d", confirmar=True)
+    log = tmp_path / "registro_automatico.log"
+    assert main(["--csv", str(tmp_path / "r.csv"), "--incluir-simulado", "--log", str(log)]) == 0
+    monkeypatch.setattr(config, "SHEETS_ID", "")
+    assert main(["--sheets", "--log", str(log)]) == 1  # sin hoja configurada: error anotado, sin excepción
+    lineas = log.read_text(encoding="utf-8").splitlines()
+    assert lineas[0].startswith("[") and "Conversaciones de clientes: 1" in lineas[0]
+    assert any("ERROR" in l and "MODULAB_SHEETS_ID" in l for l in lineas)
+    assert capsys.readouterr().out == ""  # nada a la pantalla
