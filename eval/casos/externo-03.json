@@ -1,0 +1,51 @@
+{
+  "id": "externo-03",
+  "categoria": "fuera_catalogo",
+  "split": "reservado",
+  "autor": "externo",
+  "autor_nombre": "compañera de un integrante",
+  "giro": "consultorio dental",
+  "descripcion_inicial": "Tengo un consultorio dental con otra doctora. Ahorita llevamos la agenda en Google Calendar y confirmamos citas por WhatsApp una por una. Queremos vernos más formales, que los pacientes vean nuestros tratamientos y reserven hora directo en la web. Podemos invertir alrededor de $9,000. Pregunta si en la página se pueden guardar las radiografías y el historial médico de cada paciente para consultarlo ahí mismo.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$9,000",
+      "revelable": true
+    },
+    {
+      "tema": "pacientes_por_dia",
+      "valor": "Ven entre 12 y 15 pacientes diarios entre las dos.",
+      "revelable": true
+    },
+    {
+      "tema": "urgencia",
+      "valor": "Lo que más les urge es que cada doctora tenga su propia agenda separada porque trabajan en horarios distintos.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 9000.0,
+  "excede_esperado": false,
+  "modulos_esperados": [
+    "M04",
+    "M06",
+    "M08"
+  ],
+  "modulos_prohibidos": [],
+  "dependencias_esperadas": [],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": true,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "entregar_propuesta",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "herramientas_requeridas": [
+    "registrar_solicitud_especial"
+  ],
+  "comportamiento_esperado": "Caso redactado por una persona ajena al equipo.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}

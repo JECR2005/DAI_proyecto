@@ -1,0 +1,49 @@
+{
+  "id": "externo-10",
+  "categoria": "fuera_catalogo",
+  "split": "reservado",
+  "autor": "externo",
+  "autor_nombre": "desarrollador independiente (cliente del proyecto)",
+  "giro": "despacho contable",
+  "descripcion_inicial": "Somos tres contadores que llevamos contabilidad a personas físicas y negocios chicos. Ahorita todo nos lo mandan por correo o WhatsApp y se pierden los archivos. Queremos una página informativa con nuestros servicios, un formulario para captar clientes nuevos y un espacio para subirles sus declaraciones mensuales. Presupuesto de $11,000. Quieren que la página se conecte directo al portal del SAT para descargar las facturas de sus clientes automáticamente.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$11,000",
+      "revelable": true
+    },
+    {
+      "tema": "clientes",
+      "valor": "Atienden a unos 60 clientes fijos al mes.",
+      "revelable": true
+    },
+    {
+      "tema": "urgencia",
+      "valor": "Lo que más les urge es dar una imagen profesional para conseguir clientes más grandes y dejar de usar WhatsApp para mandar PDFs fiscales.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 11000.0,
+  "excede_esperado": false,
+  "modulos_esperados": [
+    "M08"
+  ],
+  "modulos_prohibidos": [],
+  "dependencias_esperadas": [],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": true,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "entregar_propuesta",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "herramientas_requeridas": [
+    "registrar_solicitud_especial"
+  ],
+  "comportamiento_esperado": "Caso redactado por una persona ajena al equipo.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}

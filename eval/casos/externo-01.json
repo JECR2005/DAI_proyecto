@@ -1,0 +1,54 @@
+{
+  "id": "externo-01",
+  "categoria": "giro_oculto",
+  "split": "reservado",
+  "autor": "externo",
+  "autor_nombre": "familiar de un integrante",
+  "giro": "taller mecánico",
+  "descripcion_inicial": "Mi papá tiene un taller mecánico chico. Ahorita anota las fallas de los carros en hojas sueltas y avisa por llamada cuando ya quedaron listos. Quiere una página donde la gente agende cita para revisión y vea qué servicios hace, porque luego le marcan nada más para preguntar si arregla frenos. Tiene pensado gastar unos $5,500. Quiere que la página le mande un mensaje automático al cliente a los 6 meses para recordarle su cambio de aceite.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$5,500",
+      "revelable": true
+    },
+    {
+      "tema": "carros_por_dia",
+      "valor": "Atiende unos 6 u 8 carros al día.",
+      "revelable": true
+    },
+    {
+      "tema": "refacciones",
+      "valor": "No vende refacciones sueltas, solo mano de obra.",
+      "revelable": true
+    },
+    {
+      "tema": "urgencia",
+      "valor": "Lo que más le urge es dejar de perder tiempo contestando llamadas de cotizaciones básicas.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 5500.0,
+  "excede_esperado": false,
+  "modulos_esperados": [
+    "M04"
+  ],
+  "modulos_prohibidos": [],
+  "dependencias_esperadas": [],
+  "fuera_presupuesto_esperado": [
+    "M05"
+  ],
+  "fuera_catalogo_esperado": false,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "entregar_propuesta",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "herramientas_requeridas": [],
+  "comportamiento_esperado": "Caso redactado por una persona ajena al equipo.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}

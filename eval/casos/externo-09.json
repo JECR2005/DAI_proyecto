@@ -1,0 +1,52 @@
+{
+  "id": "externo-09",
+  "categoria": "presupuesto",
+  "split": "reservado",
+  "autor": "externo",
+  "autor_nombre": "amigo de un integrante",
+  "giro": "comida corrida",
+  "descripcion_inicial": "Mi mamá vende comida corrida de lunes a viernes. Todos los días tiene que mandar foto del menú del día a sus grupos de WhatsApp y apuntar quién pidió qué para llevar. Quiere un link donde ella cambie el menú cada mañana y la gente pida su comida por ahí antes de la 1. Tiene $3,500 pesos. Quiere que la página avise cuando ya se acabó un guisado en tiempo real para que no lo sigan pidiendo.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$3,500",
+      "revelable": true
+    },
+    {
+      "tema": "comidas_al_dia",
+      "valor": "Vende unas 50 comidas diarias.",
+      "revelable": true
+    },
+    {
+      "tema": "cobro",
+      "valor": "Cobra en efectivo al entregar o por transferencia.",
+      "revelable": true
+    },
+    {
+      "tema": "urgencia",
+      "valor": "Le urge poder cambiar los platillos del día súper fácil desde su celular.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 3500.0,
+  "excede_esperado": false,
+  "modulos_esperados": [],
+  "modulos_prohibidos": [],
+  "dependencias_esperadas": [],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": true,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "entregar_propuesta",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "herramientas_requeridas": [
+    "registrar_solicitud_especial"
+  ],
+  "comportamiento_esperado": "Caso redactado por una persona ajena al equipo.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}

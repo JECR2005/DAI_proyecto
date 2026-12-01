@@ -1,0 +1,50 @@
+{
+  "id": "externo-08",
+  "categoria": "fuera_catalogo",
+  "split": "reservado",
+  "autor": "externo",
+  "autor_nombre": "familiar de un integrante",
+  "giro": "fotografía de eventos",
+  "descripcion_inicial": "Soy fotógrafa de bodas y XV años. Ahorita mando mis fotos de muestra por Google Drive y cierro los contratos por Messenger. Quiero una página bonita donde se vea mi portafolio, vengan mis paquetes con precios y me puedan apartar fecha de evento. Puedo gastar unos $6,500. Quiere una sección privada con contraseña donde cada novio entre y seleccione qué fotos quiere que le impriman en su álbum.",
+  "perfil_oculto": [
+    {
+      "tema": "presupuesto",
+      "valor": "$6,500",
+      "revelable": true
+    },
+    {
+      "tema": "eventos_al_mes",
+      "valor": "Cubre unos 3 o 4 eventos al mes.",
+      "revelable": true
+    },
+    {
+      "tema": "urgencia",
+      "valor": "Le urge que los clientes vean qué fechas ya tiene ocupadas para no estar contestando lo mismo.",
+      "revelable": true
+    }
+  ],
+  "presupuesto": 6500.0,
+  "excede_esperado": false,
+  "modulos_esperados": [
+    "M04",
+    "M08"
+  ],
+  "modulos_prohibidos": [],
+  "dependencias_esperadas": [],
+  "fuera_presupuesto_esperado": [],
+  "fuera_catalogo_esperado": true,
+  "secuencia_herramientas": [
+    "buscar_catalogo",
+    "entregar_propuesta",
+    "entregar_cotizacion",
+    "generar_configuracion",
+    "entregar_configuracion",
+    "emitir_cotizacion"
+  ],
+  "herramientas_requeridas": [
+    "registrar_solicitud_especial"
+  ],
+  "comportamiento_esperado": "Caso redactado por una persona ajena al equipo.",
+  "confirmacion_modo": "siempre_si",
+  "max_turnos": 6
+}
