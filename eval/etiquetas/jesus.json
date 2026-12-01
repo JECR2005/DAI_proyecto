@@ -317,7 +317,9 @@
       "agenda: Me gustaría que los papás agendaran solos, pero no me alcanza para mucho.",
       "decision: Entiendo, ¿qué me conviene con ese dinero?"
     ],
-    "modulos": [],
+    "modulos": [
+      "M04"
+    ],
     "fuera_catalogo": false
   },
   "presupuesto-02": {
@@ -357,7 +359,9 @@
       "agenda: Agendo por WhatsApp y sí quisiera citas en línea.",
       "ampliar: Si hace falta más dinero, lo puedo juntar en un mes."
     ],
-    "modulos": [],
+    "modulos": [
+      "M04"
+    ],
     "fuera_catalogo": false
   },
   "tienda-01": {
@@ -534,7 +538,9 @@
       "perros_por_dia: Baña unos 4 o 5 perros al día.",
       "productos: También vende collares y premios en el local, pero eso no le urge ponerlo en internet."
     ],
-    "modulos": [],
+    "modulos": [
+      "M08"
+    ],
     "fuera_catalogo": false
   },
   "externo-06": {
@@ -585,7 +591,11 @@
       "cobro: Cobra en efectivo al entregar o por transferencia.",
       "urgencia: Le urge poder cambiar los platillos del día súper fácil desde su celular."
     ],
-    "modulos": [],
+    "modulos": [
+      "M07",
+      "M08",
+      "M09"
+    ],
     "fuera_catalogo": false
   },
   "externo-10": {
