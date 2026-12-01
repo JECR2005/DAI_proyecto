@@ -149,7 +149,7 @@ El validador y los 40 casos ya están en `main`. Lo más urgente ahora es el eti
 
 El código de su área está terminado y en `main` (RAG, corpus completo, catálogo, maqueta, PDFs y cuestionario). Le falta:
 
-- [ ] **Etiquetado ciego** (lo más urgente; de él depende la corrida final): llenar `eval/etiquetas/gustavo.json` **sin mirar `eval/casos/`** ni correr `contra-caso`. Reglas y catálogo en [`docs/ACORDEON_ETIQUETADO.md`](docs/ACORDEON_ETIQUETADO.md); revisar la forma con `python -m eval.revisar_hoja gustavo`.
+- [x] **Etiquetado ciego** (30 de noviembre; 40 casos, revisado con `python -m eval.revisar_hoja gustavo`): llenar `eval/etiquetas/gustavo.json` **sin mirar `eval/casos/`** ni correr `contra-caso`. Reglas y catálogo en [`docs/ACORDEON_ETIQUETADO.md`](docs/ACORDEON_ETIQUETADO.md); revisar la forma con `python -m eval.revisar_hoja gustavo`.
 - [ ] Sesiones con los dueños que aceptaron probar el prototipo (la estética y la fonda), con el cuestionario de 5 preguntas ([`docs/CUESTIONARIO_DUENOS.md`](docs/CUESTIONARIO_DUENOS.md)); solo se anota su giro y su forma de trabajar. Respuestas en `eval/cuestionario/respuestas.csv`; promedio con `python -m eval.cuestionario.promedio`.
 - [ ] Opcional: sustituir `COND-01`, `02`, `03` y `05` (condiciones inventadas) con las del cliente; si no llegan, quedan declaradas en *Datos*. Si cambian, reindexar (`python -m modulab.rag.indexar`).
 - [ ] Después del desarrollo (ver [docs/PENDIENTES.md](docs/PENDIENTES.md)): README final con capturas (mar 1) y revisión de la sección de datos y RAG del PDF final (mié 2).
