@@ -195,6 +195,14 @@ Sirve para que todo el equipo vea las conversaciones que tuvieron los clientes c
     python -m modulab.exportar_registro --sheets                      # luego súbelo
     ```
 
+7. **Que se suba solo (opcional, recomendado en la laptop de la demo).** Registra una tarea programada de Windows que corre el exportador cada 5 minutos, sin abrir ventanas:
+
+    ```powershell
+    powershell -ExecutionPolicy Bypass -File scripts\programar_registro.ps1 -Probar
+    ```
+
+    `-Probar` la corre una vez en el momento y te muestra el resultado. Cada corrida queda anotada en `outputs\registro_automatico.log`. Funciona mientras tu sesión de Windows esté abierta. No necesita permisos de administrador. Para cambiar la frecuencia usa `-Minutos 10`; para quitarla, `-Quitar`. Si una corrida falla (sin internet, base apagada), queda en el log y la siguiente vuelve a intentar.
+
 Cada exportación reescribe la pestaña *Conversaciones* completa: correrlo varias veces no duplica renglones. Las demos con `--simulado` no se exportan (`--incluir-simulado` para verlas). Si SQL Server no responde, el registro se sube igual y avisa que los códigos NEG de clientes nuevos quedan vacíos.
 
 ## Problemas frecuentes
@@ -211,6 +219,7 @@ Cada exportación reescribe la pestaña *Conversaciones* completa: correrlo vari
 | `se usó el modelo de respaldo` en la traza | Gemini falló y respondió Groq | Normal; la traza dice el motivo |
 | Streamlit pide un correo | Primer arranque | Presiona Enter |
 | `SpreadsheetNotFound` o `PERMISSION_DENIED` al exportar | La hoja no está compartida con la cuenta de servicio, o el id está mal | Comparte la hoja con el `client_email` del JSON como *Editor* y revisa `MODULAB_SHEETS_ID` |
+| La tarea programada no sube nada | La tarea corre, pero el exportador falla | Abre `outputs\registro_automatico.log`: cada corrida anota qué subió o el error |
 | `Google Sheets API has not been used in project` | Falta habilitar la API | Habilita *Google Sheets API* y *Google Drive API* en el proyecto de la cuenta de servicio |
 | La maqueta no cambia después de actualizar el código | Streamlit conserva el código viejo en memoria | `Ctrl+C` y vuelve a correr `streamlit run app.py` |
 | `Esta versión del instalador ya no es compatible` | El instalador de SQL Server que bajó `winget` es de 2022 y caducó | Descarga el instalador actual desde https://www.microsoft.com/sql-server/sql-server-downloads |

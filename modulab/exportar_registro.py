@@ -2,6 +2,7 @@
 
     python -m modulab.exportar_registro --csv registro.csv     # archivo para revisar o importar a mano
     python -m modulab.exportar_registro --sheets               # sube el registro al Google Sheets del equipo
+    powershell -ExecutionPolicy Bypass -File scripts\\programar_registro.ps1   # que se suba solo cada 5 minutos
 
 Para qué: el historial se guarda en la computadora donde corre la app (SQL Server y outputs/), y el resto del
 equipo no lo ve. Este script lo junta y lo deja en un Sheets compartido. Se corre a mano, cuando el equipo
@@ -201,15 +202,7 @@ def subir_a_sheets(filas: list[dict], hoja_id: str, credenciales: str, cliente=N
     return getattr(hoja, "url", f"https://docs.google.com/spreadsheets/d/{hoja_id}")
 
 
-def main(argv: Optional[list[str]] = None) -> int:
-    p = argparse.ArgumentParser(description="Registro de conversaciones de clientes (Google Sheets o CSV)")
-    p.add_argument("--csv", metavar="ARCHIVO", help="escribe el registro en un CSV")
-    p.add_argument("--sheets", action="store_true", help="sube el registro al Google Sheets del .env")
-    p.add_argument("--incluir-simulado", action="store_true", help="incluye las demos con el modelo simulado")
-    a = p.parse_args(argv)
-    if not a.csv and not a.sheets:
-        p.error("indica --csv ARCHIVO, --sheets o ambos")
-
+def _exportar(a) -> int:
     filas, aviso = registro(incluir_simulado=a.incluir_simulado)
     emitidas = sum(f["estado"] == "emitida" for f in filas)
     print(f"Conversaciones de clientes: {len(filas)} ({emitidas} con cotización emitida)")
@@ -222,6 +215,43 @@ def main(argv: Optional[list[str]] = None) -> int:
             raise SystemExit("Falta MODULAB_SHEETS_ID en .env (ver docs/INSTALACION.md, 'Registro en Google Sheets').")
         print("Google Sheets:", subir_a_sheets(filas, config.SHEETS_ID, config.SHEETS_CREDENCIALES))
     return 0
+
+
+def main(argv: Optional[list[str]] = None) -> int:
+    p = argparse.ArgumentParser(description="Registro de conversaciones de clientes (Google Sheets o CSV)")
+    p.add_argument("--csv", metavar="ARCHIVO", help="escribe el registro en un CSV")
+    p.add_argument("--sheets", action="store_true", help="sube el registro al Google Sheets del .env")
+    p.add_argument("--incluir-simulado", action="store_true", help="incluye las demos con el modelo simulado")
+    p.add_argument("--log", metavar="ARCHIVO",
+                   help="anota el resultado en este archivo en vez de la pantalla (para la tarea programada)")
+    a = p.parse_args(argv)
+    if not a.csv and not a.sheets:
+        p.error("indica --csv ARCHIVO, --sheets o ambos")
+    if not a.log:
+        return _exportar(a)
+
+    # Tarea programada (pythonw, sin consola): todo, incluidos los errores, va al archivo. Un error (sin red,
+    # sin base) no debe quedar invisible ni detener las siguientes corridas: se anota y la próxima reintenta.
+    import contextlib
+    import io
+    import traceback
+    from datetime import datetime
+    salida, codigo = io.StringIO(), 0
+    with contextlib.redirect_stdout(salida), contextlib.redirect_stderr(salida):
+        try:
+            codigo = _exportar(a)
+        except SystemExit as e:
+            codigo = 1
+            print(f"ERROR: {e}")
+        except Exception:
+            codigo = 1
+            print("ERROR inesperado:\n" + traceback.format_exc(limit=3))
+    ruta = Path(a.log)
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    with ruta.open("a", encoding="utf-8") as f:
+        texto = salida.getvalue().strip().replace("\n", "\n    ")
+        f.write(f"[{datetime.now():%Y-%m-%d %H:%M:%S}] {texto}\n")
+    return codigo
 
 
 if __name__ == "__main__":
