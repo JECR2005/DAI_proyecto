@@ -147,23 +147,24 @@ El validador y los 40 casos ya están en `main`. Lo más urgente ahora es el eti
 
 ### Gustavo · datos, RAG y plataforma web
 
-El cambio principal es sustituir la búsqueda provisional por el RAG sin tocar a los agentes.
+El código de su área está terminado y en `main` (RAG, corpus completo, catálogo, maqueta, PDFs y cuestionario). Le falta:
 
-- [x] Reemplazar la búsqueda léxica de `buscar_catalogo` (`modulab/tools/catalogo.py`) por el RAG, con los mismos argumentos y el mismo formato de salida (fichas con `doc_id`). Debe seguir devolviendo primero la ficha cuando la consulta trae el id de un módulo (`test_buscar_por_id_de_modulo_devuelve_su_ficha`).
-- [x] Comprobar en una traza que, para la estética, `buscar_catalogo` devuelve las fichas de Citas, Recordatorios, Expediente e Inventario.
-- [x] Agregar el modo "corpus completo en el prompt" para la comparación de la ficha (RAG contra todo el corpus).
-- [ ] Revisar el corpus `data/corpus/` (30 archivos que, con las 12 fichas de `catalogo.json`, suman 42 documentos): 10 casos de uso, 15 `FAQ-*` y 5 `COND-*`. La primera línea de cada documento lista los módulos que respalda (el validador V9 la usa). Sustituir `COND-01`, `02`, `03` y `05`, que son condiciones inventadas, con las del cliente.
-- [x] Revisar `data/catalogo.json` y `data/precios.csv`: nombres, dependencias, giros y precios. Cargar los precios reales del cliente y declarar qué es real y qué sintético (sección *Datos*).
-- [ ] Etiquetado ciego: llenar `eval/etiquetas/gustavo.json` **sin mirar `eval/casos/`**, y pedir 2 o 3 casos a personas ajenas ([`docs/CASOS_EXTERNOS.md`](docs/CASOS_EXTERNOS.md)).
+- [ ] **Etiquetado ciego** (lo más urgente; de él depende la corrida final): llenar `eval/etiquetas/gustavo.json` **sin mirar `eval/casos/`** ni correr `contra-caso`. Reglas y catálogo en [`docs/ACORDEON_ETIQUETADO.md`](docs/ACORDEON_ETIQUETADO.md); revisar la forma con `python -m eval.revisar_hoja gustavo`.
 - [ ] Sesiones con los dueños que aceptaron probar el prototipo (la estética y la fonda), con el cuestionario de 5 preguntas ([`docs/CUESTIONARIO_DUENOS.md`](docs/CUESTIONARIO_DUENOS.md)); solo se anota su giro y su forma de trabajar. Respuestas en `eval/cuestionario/respuestas.csv`; promedio con `python -m eval.cuestionario.promedio`.
-- [x] Si reemplaza la maqueta o `generar_configuracion` (`modulab/tools/salidas.py`), conservar:
-    - los campos que llena el Configurador (`bienvenida`, `secciones` con `id`, `titulo`, `texto`);
-    - el rechazo de precios y de módulos ajenos;
-    - los estilos propios que la hacen legible con el tema oscuro de Streamlit.
+- [ ] Opcional: sustituir `COND-01`, `02`, `03` y `05` (condiciones inventadas) con las del cliente; si no llegan, quedan declaradas en *Datos*. Si cambian, reindexar (`python -m modulab.rag.indexar`).
+- [ ] Después del desarrollo (ver [docs/PENDIENTES.md](docs/PENDIENTES.md)): README final con capturas (mar 1) y revisión de la sección de datos y RAG del PDF final (mié 2).
 
-  Las pruebas de `tests/test_configurador.py` lo vigilan.
-- [x] Revisar `sql/schema.sql` y correr `sql/crear_base.py` en su máquina; confirmar folios `COT-AAAA-NNNN` y vigencia de 15 días.
-- [x] Revisar o rediseñar `app.py` conservando `responder` y `confirmar` (revisada con la maqueta y los PDFs nuevos; sin cambios).
+Hecho (29 y 30 de noviembre):
+
+- [x] RAG en `buscar_catalogo` (`modulab/rag/`) con la misma firma y formato de salida; la ficha va primero si la consulta trae su id; umbral calibrado con Gemini (0.655) y filtro por giro. Comprobado en una traza de la estética: Citas, Recordatorios, Expediente e Inventario.
+- [x] Modo "corpus completo" para la comparación de la ficha (`python -m eval.run_eval --busqueda corpus`).
+- [x] Corpus revisado: los 42 documentos se indexan y cada uno lista en su primera línea los módulos que respalda (V9).
+- [x] Catálogo y precios revisados: precios sintéticos que el cliente revisó como cercanos a los suyos; catálogo corregido (M08 en restaurante, M07 en veterinaria). Declarado en *Datos*.
+- [x] Maqueta con Jinja2 (`templates/`) y cotizaciones en PDF (borrador con marca y oficial con folio), conservando las reglas del Configurador y los estilos propios. Pasa V2 en el orquestador (PR #9); lo vigilan `tests/test_configurador.py`, `tests/test_salidas.py` y `tests/test_arreglos_30nov.py`.
+- [x] `sql/schema.sql` revisado y `sql/crear_base.py` corrido; folios `COT-AAAA-NNNN` y vigencia de 15 días confirmados.
+- [x] `app.py` revisada con la maqueta y los PDFs nuevos (sin cambios).
+- [x] Casos externos: ya hay 10 en `eval/fuentes_externas/`.
+- [x] Acordeón y revisor de forma para el etiquetado ciego (`docs/ACORDEON_ETIQUETADO.md`, `python -m eval.revisar_hoja <nombre>`); el revisor no lee `eval/casos/` ni sugiere módulos.
 
 ### Jesús · agentes y orquestación
 
@@ -181,11 +182,11 @@ El área de agentes está terminada y fusionada. Lo que falta, según `docs/PEND
 
 ### Ambos
 
-- [ ] Instalar el sistema siguiendo [docs/INSTALACION.md](docs/INSTALACION.md), con sus propias llaves. El `.env` nunca se sube a GitHub ni se comparte por chat.
-- [ ] Correr `python -m pytest -q` (las pruebas de SQL Server se omiten si no hay base) y `python -m modulab.casos_dev`.
-- [ ] Probar `python -m modulab.demo --guion --trazas` y `streamlit run app.py` con el caso de la estética.
+- [ ] Instalar el sistema siguiendo [docs/INSTALACION.md](docs/INSTALACION.md), con sus propias llaves. El `.env` nunca se sube a GitHub ni se comparte por chat. *(Gustavo: hecho)*
+- [ ] Correr `python -m pytest -q` (las pruebas de SQL Server se omiten si no hay base) y `python -m modulab.casos_dev`. *(Gustavo: hecho)*
+- [ ] Probar `python -m modulab.demo --guion --trazas` y `streamlit run app.py` con el caso de la estética. *(Gustavo: hecho)*
 - [ ] Revisar la descripción de la estética en `modulab/guion_estetica.py`: sin datos de los niños ni de los papás.
-- [ ] Pasarle a Jesús su usuario de GitHub para asignarlos como revisores.
+- [ ] Pasarle a Jesús su usuario de GitHub para asignarlos como revisores. *(Gustavo: hecho)*
 
 ## Datos
 
