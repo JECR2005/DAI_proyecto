@@ -52,7 +52,7 @@ Código de su área: terminado (RAG, corpus completo, catálogo, maqueta, PDFs y
 - [x] **Acuerdo entre etiquetadores** calculado el 30 nov: 23 de 40 idénticos (57.5 %), Jaccard medio 0.71, kappa 0.78 (`python -m eval.etiquetado acuerdo gustavo jesus`).
 - [ ] **Corrida final (mar 1)** de los 28 reservados (18 del equipo y 10 externos) sobre este `main` (con el #9 y el #12 fusionados), con `--sin-cache --sin-respaldo --busqueda rag`; computadora encendida y sin suspender unos 40 minutos (plan de cuota en *Hallazgos abiertos*; si conviene, programarla para después del reinicio de la cuota, 02:05). Comprobar con `python -m modulab.rag.revisar_traza --todas` que todas las búsquedas digan `rag`. La regla nueva de V4 puede regresarle una propuesta al analista: con Gemini pasó el 30 nov a las 14:57, cuando el analista corrigió que Inventario estaba en "descartados" y en "fuera de presupuesto" a la vez.
 - [x] **Borrador del PDF** (`BORRADOR_PDF_CARLOS.md`), hecho el 30 nov (PR #16 y #17): la causa de que el analista pregunte poco (secciones 1.3 y 4), el respaldo Groq `openai/gpt-oss-120b` (1.1), la advertencia de la consola (sección 3), las líneas base descritas y las condiciones de datos de Gemini. Faltan las cifras finales, que dependen de la corrida final.
-- [ ] **De Jesús:** borrar `jesus/arreglos-30nov`, `jesus/etiquetado`, `jesus/registro-sheets` y `jesus/pendientes-para-carlos` (todo está ya en `main`) con el botón *Delete branch* de cada PR, y publicar la etiqueta `v1.1` con lo que se entrega.
+- [ ] **De Jesús:** ~~borrar `jesus/arreglos-30nov`, `jesus/etiquetado`, `jesus/registro-sheets` y `jesus/pendientes-para-carlos`~~ (borradas el 1 dic; todo su contenido ya estaba en `main`). Falta publicar la etiqueta `v1.1` con lo que se entrega, en cuanto Carlos suba los resultados de la corrida final.
 
 ### Lo que ya estaba
 
@@ -75,7 +75,7 @@ Código de su área: terminado (RAG, corpus completo, catálogo, maqueta, PDFs y
 - [x] Verificar cómo trata Google los datos enviados en el plan gratuito de Gemini (30 nov, noche): las Condiciones Adicionales de la API de Gemini (vigentes desde el 23-mar-2026, <https://ai.google.dev/gemini-api/terms>) dicen que con la cuota no pagada Google usa lo enviado para mejorar sus productos y que revisores humanos podrían leerlo; piden no enviar información personal, sensible ni confidencial. Con facturación de Cloud activada todo se trata como servicio pagado y no se usa para mejorar productos. Queda declarado en la sección 4 del borrador (limitación 6). **Aviso para Gustavo:** en las sesiones con dueños reales, que nadie escriba datos personales si se usa una llave gratuita. No se verificó la política de Groq.
 - [ ] **Cosas que declarar en el PDF:** (1) la corrida de desarrollo del 30 nov (02:05) se hizo antes del PR #9 y del registro de conversaciones (PR #12, un cambio mínimo en `orchestrator.py` que solo guarda el índice sesión-ejecución); (2) las cinco etiquetas de los externos que Carlos resolvió con el catálogo y el presupuesto, sin tercer voto; (3) el acuerdo entre etiquetadores, y que las etiquetas originales coinciden con Jesús en 28 de 30 casos y con Gustavo en 19 de 30; (4) los 10 casos de seguridad los escribió el equipo; (5) el texto libre del dueño se guarda y se envía al modelo.
 - [x] **Corrida de desarrollo repetida sobre el `main` actual** (30 nov, 23:05–23:23; con el #9 y el #12). Válida: 175 llamadas, sin errores de cuota, sin caché, 31 de 31 búsquedas `rag`. Precisión 81 % (02:05: 76 %), recall 89 % (89 %), decisiones 75 % (75 %), herramientas en orden 100 %, tareas completas 100 %, latencia mediana 7.6 s y p90 10.1 s. Cumple precisión (≥ 80 %) y recall; decisiones sigue bajo la meta (≥ 85 %): dependencias 0, fuera de catálogo 0, presupuesto 1.0. Por caso: `comida-01` ahora solo M10 y con 1 pregunta (antes 0); `fuera-catalogo-01` dejó de recomendar M07 y hizo 1 pregunta, pero sigue recomendando M06; `estetica-01` cambió M05 por M06 y sigue fallando; `dependencias-01` y `vago-03` no cambiaron. Las correcciones del validador subieron en 5 casos. Una sola corrida de 12 casos: no se afirma que el cambio sea del #9. Resultado: `outputs/eval/20261130_2323_agente_gemini_rag_dev.json`. Estas son las cifras de desarrollo del PDF; la del 02:05 se declara como la de antes del #9.
-- [x] PR #13 (pendientes) fusionado y ramas de Carlos borradas (30 nov). Falta que Jesús y Gustavo borren las suyas (`gustavo/etiquetado` y, tras decidir sobre su commit de README, `gustavo/rag`).
+- [x] PR #13 (pendientes) fusionado y ramas de Carlos borradas (30 nov). Jesús borró las suyas el 1 dic; falta Gustavo (`gustavo/etiquetado` y, tras decidir sobre su commit de README, `gustavo/rag`).
 - [ ] Revisar el README final de Gustavo (mar 1) y la sección de datos y RAG del PDF (mié 2).
 - [x] Revisar el historial de Git por secretos (lun 30). Hecho: en todas las ramas no hay llaves con formato de Gemini, Groq, OpenAI ni GitHub, `.env` nunca se subió y los valores sensibles del `.env` de Carlos no aparecen en ningún commit ni archivo. Cada integrante debe repetirlo con su propio `.env`. Jesús lo repitió el 30 nov: 60 commits en 7 ramas sin llaves, y sus valores de `GEMINI_API_KEY`, `GROQ_API_KEY` y `MODULAB_DB_PASSWORD` no aparecen en ningún archivo del proyecto, incluidas trazas y caché.
 - [ ] PDF final: todas las métricas de la sección 8 de la ficha (aunque una línea base gane en algo), el promedio del cuestionario (`python -m eval.cuestionario.promedio`), la declaración de datos (README, *Datos*) y el uso de IA. Borrador el mar 1; entrega el jue 3.
@@ -91,8 +91,8 @@ Código de su área: terminado (RAG, corpus completo, catálogo, maqueta, PDFs y
 - [x] Revisar el PR #8 de Carlos: aprobado el 30 nov con cuatro comentarios.
 - [x] Revisar el historial de Git por secretos con su propio `.env` y borrar sus ramas ya fusionadas (30 nov).
 - [ ] Etiqueta `v1.1` con lo que se entrega, cuando se cierre la conciliación de los externos (los PR #8, #9 y #10 ya están fusionados); `v1.0` apunta al 27-nov.
-- [ ] Video de respaldo con la conversación de la demo, 2 tomas (mar 1).
-- [ ] Laptop de la demo (dom 6): `.env`, caché precargada, plan B en consola y SQL Server con inicio automático.
+- [x] Video de respaldo con la conversación de la demo, 2 tomas (mar 1). Hecho el 1 dic.
+- [x] Laptop de la demo (dom 6): `.env`, caché precargada, plan B en consola y SQL Server con inicio automático. Hecho el 1 dic.
 - [ ] Revisar la sección de agentes del PDF final (mié 2). En el ensayo 2 explica datos y RAG.
 
 ## Todos
@@ -108,7 +108,7 @@ Código de su área: terminado (RAG, corpus completo, catálogo, maqueta, PDFs y
 - [ ] El visor de trazas muestra razonamiento, herramienta, resultado, tokens, latencia y modelo de un paso.
 - [ ] Tabla y gráfica del agente contra reglas, prompt único y oráculo.
 - [ ] Un fallo real elegido y explicado con su traza.
-- [ ] Video de respaldo de la demo completa.
+- [x] Video de respaldo de la demo completa (Jesús, 1 dic).
 - [ ] README y `docs/decisiones.md` completos; uso de IA declarado.
 - [ ] PDF final y repositorio entregados en Teams.
 
