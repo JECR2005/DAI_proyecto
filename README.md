@@ -122,10 +122,10 @@ Marquen cada casilla al terminar en su propio commit. Cada cambio entra a `main`
 El validador y los 40 casos ya están en `main`. Lo más urgente ahora es el etiquetado ciego, los casos externos y la corrida final.
 
 - [x] Revisar el [PR #2](https://github.com/JECR2005/DAI_proyecto/pull/2), incluido el Configurador. Comentarios publicados; pide un cambio en `_resolver` (si la base falla al emitir, se pierde la confirmación).
-- [x] Escribir el validador V1–V9 en `modulab/validator.py` (PR #3). Las reglas de `revisar_coherencia` en `modulab/agents/analista.py` revisan la calidad de la entrevista y el presupuesto; no sustituyen al validador. V2 y V7 son funciones aparte que falta conectar al orquestador.
+- [x] Escribir el validador V1–V9 en `modulab/validator.py` (PR #3). Las reglas de `revisar_coherencia` en `modulab/agents/analista.py` revisan la calidad de la entrevista y el presupuesto; no sustituyen al validador. V2 y V7 son funciones aparte que el orquestador ya llama (PR #9, 30 de noviembre).
 - [x] Armar los 40 casos de evaluación (PR #3). Los 6 casos de `modulab/casos_dev.py` sirven de ejemplo de formato, pero no cuentan como evaluación.
-- [ ] Etiquetado ciego de los 30 casos funcionales (Gustavo y Jesús) y al menos 8 casos redactados por personas ajenas ([`docs/CASOS_EXTERNOS.md`](docs/CASOS_EXTERNOS.md)).
-- [ ] Correr la evaluación final sobre los 18 casos reservados con `--sin-cache --sin-respaldo`, con los prompts congelados. La primera corrida de desarrollo (29 de noviembre) está resumida en `docs/decisiones.md`.
+- [x] Etiquetado ciego de los 30 casos funcionales (Gustavo y Jesús) y al menos 8 casos redactados por personas ajenas ([`docs/CASOS_EXTERNOS.md`](docs/CASOS_EXTERNOS.md)). Hecho el 30 de noviembre: acuerdo 23 de 40 idénticos, kappa 0.78; los 10 externos son casos y los reservados pasan de 18 a 28.
+- [ ] Correr la evaluación final sobre los 28 casos reservados (18 del equipo y 10 externos) con `--sin-cache --sin-respaldo`, con los prompts congelados. La primera corrida de desarrollo (29 de noviembre) está resumida en `docs/decisiones.md`.
 - [ ] Escribir el análisis de fallas. Cada falla real está en `modulab/prompts/CHANGELOG.md` con su traza, su corrección y su prueba:
     - `e220347f93af`: descartó Expediente con un motivo inventado.
     - `bb37bba1ea02`: sobrecorrección, solo Citas por $4,800 de $8,000.
@@ -151,10 +151,13 @@ El validador y los 40 casos ya están en `main`. Lo más urgente ahora es el eti
 - [ ] Comparación RAG contra corpus completo (`--busqueda corpus`), corrida con Groq y líneas base (`reglas`, `prompt_unico`, `oraculo`) sobre los mismos casos que la corrida final; comprobar con `python -m modulab.rag.revisar_traza --todas` que todas las búsquedas fueron `rag`.
 - [ ] Reportar en el PDF el acuerdo entre etiquetadores, los casos externos (quién los redactó, sin datos personales) y cualquier caso corregido después de ver resultados.
 - [x] Activar en GitHub la privacidad del correo, hecho por Carlos el 30 de noviembre (*Keep my email addresses private* y *Block command line pushes that expose my email*): una fusión web dejó el correo personal como *committer* de un commit de `main`.
-- [x] Confirmar que no se guardan datos de los niños ni de los papás (30 de noviembre): la base `modulab` está vacía; en `modulab_test`, trazas, resultados, caché, cotizaciones, corpus y docs no hay teléfonos, correos ni frases de presentación. La interfaz web ya advierte "No escribas nombres, teléfonos ni datos de tus clientes" (`app.py`). Quedan por hacer: la misma advertencia en la consola (`modulab/demo.py`) y declarar en el PDF la limitación de que el texto libre del dueño se guarda en `conversaciones`/trazas y se envía al modelo (Gemini o Groq). La búsqueda fue por patrones: no detecta un nombre propio suelto.
+- [x] Confirmar que no se guardan datos de los niños ni de los papás (30 de noviembre): la base `modulab` está vacía; en `modulab_test`, trazas, resultados, caché, cotizaciones, corpus y docs no hay teléfonos, correos ni frases de presentación. La interfaz web ya advierte "No escribas nombres, teléfonos ni datos de tus clientes" (`app.py`). La consola ya tiene la misma advertencia (PR #9). Queda por hacer: declarar en el PDF la limitación de que el texto libre del dueño se guarda en `conversaciones`/trazas y se envía al modelo (Gemini o Groq). La búsqueda fue por patrones: no detecta un nombre propio suelto.
 - [ ] Escribir la sección de evaluación y seguridad del PDF final; revisar este README y `docs/decisiones.md`. Hay un borrador con cifras provisionales en `docs/BORRADOR_PDF_CARLOS.md`.
-- [ ] Mandar a Gustavo y Jesús el aviso de etiquetado ciego (lun 30) y confirmar en Teams la fecha de presentación.
-- [ ] Corrida final el mar 1, según el plan de cuota de Gemini de `docs/PENDIENTES.md`; gráfica del agente contra las líneas base para el PDF.
+- [ ] Confirmar en Teams la fecha de presentación del equipo.
+- [ ] Corrida final el mar 1 sobre los 28 reservados, según el plan de cuota de Gemini de `docs/PENDIENTES.md`; gráfica del agente contra las líneas base para el PDF.
+- [ ] Cosas que declarar en el PDF: (1) la corrida de desarrollo del 30 de noviembre (02:05) se hizo antes del PR #9 y del registro de conversaciones (PR #12, un cambio mínimo en `orchestrator.py`); (2) las cinco etiquetas de los externos que Carlos resolvió con el catálogo y el presupuesto, sin tercer voto (`docs/PENDIENTES.md`); (3) el acuerdo entre etiquetadores y que las etiquetas originales del equipo coinciden con Jesús en 28 de 30 casos y con Gustavo en 19 de 30; (4) los 10 casos de seguridad los escribió el equipo; (5) el texto libre del dueño se guarda y se envía al modelo.
+- [ ] Decidir si se repite la corrida de desarrollo sobre el `main` actual (unas 180 llamadas de Gemini, un día aparte de la corrida final) o si solo se declara que se hizo antes del #9.
+- [ ] Borrar las ramas ya fusionadas (`carlos/casos-externos`, `carlos/pendientes-30nov`, `jesus/*`, `gustavo/etiquetado`) y la rama del PR de pendientes cuando se fusione.
 - [x] Cambiar el correo global de Git a noreply y borrar las ramas de Carlos ya fusionadas (30 de noviembre).
 
 ### Gustavo · datos, RAG y plataforma web
@@ -183,11 +186,12 @@ Hecho (29 y 30 de noviembre):
 El área de agentes está terminada y fusionada. Lo que falta, según `docs/PENDIENTES.md`:
 
 - [x] Fusionar el PR #2 (`jesus/rebanada-estetica` → `main`).
-- [ ] Etiquetado ciego: llenar `eval/etiquetas/jesus.json` **sin mirar `eval/casos/`**.
-- [ ] Cambio que pidió Carlos en `_resolver`: si la base falla al emitir, no se debe perder la confirmación.
-- [ ] Conectar V2 (`validar_configuracion`) y V7 (`validar_folio`) al orquestador, con Carlos.
-- [ ] Contradicción vista con Gemini (29 de noviembre): Inventario salió a la vez en "descartados" y en "fuera por presupuesto", y el validador no lo detectó.
-- [ ] Poner en la consola (`modulab/demo.py`) la misma advertencia que ya tiene la web: "No escribas nombres, teléfonos ni datos de tus clientes".
+- [x] Etiquetado ciego: `eval/etiquetas/jesus.json`, 40 casos (PR #10, 30 de noviembre).
+- [x] Cambio que pidió Carlos en `_resolver`: si la base falla al emitir, no se pierde la confirmación (PR #9).
+- [x] Conectar V2 (`validar_configuracion`) y V7 (`validar_folio`) al orquestador (PR #9).
+- [x] Contradicción vista con Gemini (29 de noviembre): ahora la detecta V4 (PR #9).
+- [x] Advertencia de privacidad en la consola (`modulab/demo.py`), igual que la web (PR #9).
+- [x] Registro de conversaciones en Google Sheets (PR #12, opcional).
 - [ ] Etiqueta nueva (por ejemplo `v1.1`) para lo que se entrega; `v1.0` apunta al 27 de noviembre.
 - [ ] Video de respaldo con la conversación de la demo (2 tomas, mar 1) y laptop de la demo lista (dom 6): `.env`, caché precargada, plan B en consola y SQL Server con inicio automático.
 - [ ] Revisar la sección de agentes del PDF final (mié 2).
