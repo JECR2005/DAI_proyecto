@@ -17,8 +17,8 @@ Corte: **lunes 30 de noviembre de 2026, 17:30** (Jesús agregó lo que cambió e
 ## Lo que bloquea a lo demás (en este orden)
 
 1. ~~Fusionar el PR de Gustavo~~ **Hecho (30 nov):** el RAG, el catálogo corregido, la maqueta y los PDFs ya están en `main`. El PR #2 también se fusionó y el PR #3 se cerró porque su contenido ya estaba en `main`.
-2. **Etiquetado ciego** de Gustavo y Jesús, y la conciliación de Carlos: sin él no se pueden convertir los casos externos ni reportar el acuerdo. **Jesús ya entregó su hoja (PR #10). La de Gustavo sigue vacía** (0 de 40 al 30 nov, 17:30).
-3. **Fusionar los PR antes de la corrida final.** Hecho el 30 nov por la noche: el #8 y el #9 (el #9 cambia el código que se evalúa: orquestador y validador; la corrida final se hace sobre este `main`). **El #10 (hoja de Jesús) se deja abierto a propósito:** si entra a `main`, Gustavo vería las respuestas de Jesús al actualizar su copia y el etiquetado dejaría de ser ciego. Se fusiona cuando Gustavo entregue su hoja y se haya calculado el acuerdo.
+2. ~~Etiquetado ciego~~ **Entregado (30 nov, noche):** las hojas de Gustavo (PR #14) y de Jesús (PR #10) están en `main`. Acuerdo: 23 de 40 casos idénticos (57.5 %), Jaccard medio 0.71, kappa 0.78. **Falta la conciliación de Carlos** (ver su sección): los 4 casos externos en desacuerdo y confirmar los 10 externos.
+3. ~~Fusionar los PR antes de la corrida final~~ **Hecho (30 nov, noche):** #8, #9 (cambia el código que se evalúa: orquestador y validador) y #10 están en `main`; la corrida final se hace sobre este `main`. El #10 se fusionó hasta que Gustavo entregó su hoja, para no romper el etiquetado ciego.
 4. **Corrida final** sobre los 18 casos reservados: los números del PDF salen de ahí, y se corre una sola vez con los prompts congelados.
 5. ~~Fusionar todo a `main`~~ **Hecho (30 nov).** Lo que se haga desde ahora entra a `main` por pull request revisado.
 
@@ -26,7 +26,7 @@ Corte: **lunes 30 de noviembre de 2026, 17:30** (Jesús agregó lo que cambió e
 
 Código de su área: terminado (RAG, corpus completo, catálogo, maqueta, PDFs y cuestionario en su PR).
 
-- [ ] **Etiquetado ciego**: llenar `eval/etiquetas/gustavo.json` (40 entradas) sin abrir `eval/casos/` ni correr `contra-caso`. Lun 30. **Es lo más urgente:** la hoja de Jesús ya está entregada (PR #10) y la de Gustavo es lo único que falta para que Carlos calcule el acuerdo y haga la corrida final del mar 1. Si llega tarde, la corrida se recorre al mié 2 y no queda margen para repetirla. Ayuda opcional: `python -m eval.etiquetado plantilla gustavo` no pisa lo ya llenado.
+- [x] **Etiquetado ciego**: `eval/etiquetas/gustavo.json`, 40 entradas, entregado el 30 nov (PR #14).
 - [ ] **Sesiones con los dueños** con [`CUESTIONARIO_DUENOS.md`](CUESTIONARIO_DUENOS.md): la estética (confirmada), la fonda (por confirmar) y un tercero de respaldo; si alguno falla, un compañero hace el papel (`real=no`). Capturar en `eval/cuestionario/respuestas.csv`.
 - [ ] Opcional: cambiar `COND-01`, `02`, `03` y `05` por las condiciones reales del cliente (tiempos, mantenimiento, hospedaje, cambios). Si no llegan, se quedan declaradas como inventadas. Si cambian: `python -m modulab.rag.indexar` y subir el índice.
 - [ ] **README final** (mar 1): instalación, arquitectura, uso de IA, limitaciones y capturas de la maqueta, los PDFs y la traza; limpiar `outputs/`. Lo revisa Carlos.
@@ -48,14 +48,14 @@ Código de su área: terminado (RAG, corpus completo, catálogo, maqueta, PDFs y
     - la causa de "pregunta menos" en `docs/decisiones.md`.
 
   Se probó con SQL Server real: con el servicio detenido, la acción siguió pendiente; al levantarlo salió un solo folio (traza `1717e1b6a4da`, COT-2026-0011). Tiene 181 pruebas, 9 nuevas en `tests/test_arreglos_30nov.py`.
-- [ ] **PR #10** (`jesus/etiquetado`): la hoja de Jesús, con 40 casos y la forma revisada. Revisado: tiene las 40 entradas con `modulos`; cuatro quedan sin módulos (`presupuesto-01`, `presupuesto-04`, `externo-05`, `externo-09`) y hay que confirmar con Jesús que es intencional. **No fusionarlo todavía** (ver arriba: rompería el etiquetado ciego de Gustavo). Marcó además `fuera_catalogo` en los 30 del equipo; `eval.etiquetado` solo lee `modulos`.
-- [ ] **Pedirle a Gustavo su hoja** (`eval/etiquetas/gustavo.json` sigue vacía) y, cuando llegue, correr `python -m eval.etiquetado acuerdo gustavo jesus`.
+- [x] **PR #10** (`jesus/etiquetado`): la hoja de Jesús, con 40 casos. Fusionado el 30 nov, noche, después de que Gustavo entregó la suya. Jesús completó los 4 casos que habían quedado sin módulos.
+- [x] **Acuerdo entre etiquetadores** calculado el 30 nov: 23 de 40 idénticos (57.5 %), Jaccard medio 0.71, kappa 0.78 (`python -m eval.etiquetado acuerdo gustavo jesus`).
 - [ ] **Corrida final sobre `main` con el #9 fusionado.** En el PDF hay que declarar que la corrida de desarrollo del 30 nov (02:05) se hizo antes del #9. La regla nueva de V4 puede regresarle una propuesta al analista: con Gemini pasó el 30 nov a las 14:57, cuando el analista corrigió que Inventario estaba en "descartados" y en "fuera de presupuesto" a la vez.
 - [ ] **Borrador del PDF** (`BORRADOR_PDF_CARLOS.md`):
     - en 1.3 y en las limitaciones, la causa de que el analista pregunte poco: sus reglas solo lo obligan a preguntar cuando quita o recorta un módulo del giro, no cuando recomienda todos (detalle en `docs/decisiones.md`, 30-nov);
     - en 1.1, el respaldo es Groq `openai/gpt-oss-120b`;
     - en la sección 3, el aviso de la consola deja de estar `[pendiente]` cuando se fusione el #9.
-- [ ] Después de fusionar el #9 y el #10, borrar `jesus/arreglos-30nov` y `jesus/etiquetado` con el botón *Delete branch* de cada PR. Jesús publica la etiqueta `v1.1` con lo que se entrega.
+- [ ] Borrar `jesus/arreglos-30nov` y `jesus/etiquetado` (el #9 y el #10 ya están fusionados) con el botón *Delete branch* de cada PR. Jesús publica la etiqueta `v1.1` con lo que se entrega.
 
 ### Lo que ya estaba
 
@@ -65,7 +65,7 @@ Código de su área: terminado (RAG, corpus completo, catálogo, maqueta, PDFs y
 - [x] Hecho por Carlos el 30 nov: activar en GitHub *Keep my email addresses private* y *Block command line pushes that expose my email* (Settings, Emails). Una fusión por "Rebase and merge" dejó el correo personal de Carlos como *committer* de `7c69289`; con la opción activa usa el noreply.
 - [x] Borrar las ramas de Carlos que ya están en `main` (`carlos/evaluacion` y `carlos/readme-estado`, borradas el 30 nov). Jesús borró las suyas el 30 nov (`jesus/rebanada-estetica`, `jesus/configurador` y `version-v0.1-minimo`); falta Gustavo.
 - [x] Cambiar el correo global de Git a `perezcarlosalberto@users.noreply.github.com` (30 nov). Cada integrante debería hacer lo mismo si no quiere exponer su correo.
-- [ ] Conciliar el etiquetado ciego (`python -m eval.etiquetado acuerdo gustavo jesus`), corregir `modulos_esperados` donde se acuerde y reportar el acuerdo.
+- [ ] **Conciliar el etiquetado ciego** (calculado el 30 nov, noche). En los 30 casos del equipo hay 13 desacuerdos entre Gustavo y Jesús; la etiqueta original de `eval/casos/` (escrita antes por Carlos, sin ver ninguna de las dos hojas) hace de tercer voto y coincide con la mayoría en los 30: **no cambia ningún `modulos_esperados`**. Los 4 casos de desarrollo con desacuerdo (`estetica-01`, `presupuesto-01`, `vago-03`, `veterinaria-01`) se dejan como estaban: cambiarlos después de ver resultados sería ajustar a la medida. Quedan **4 externos en desacuerdo** (`externo-02`, `05`, `06`, `09`) y no hay tercer voto: Carlos decide con el equipo antes de convertirlos. Aparte, `externo-01` pide un aviso automático a los 6 meses, que se parece a Recordatorios (M05), y los dos lo etiquetaron solo con M04: confirmar si es de verdad fuera de catálogo.
 - [ ] Convertir las fuentes externas en casos (`python -m eval.nuevo_caso --desde externo-NN`); la ficha pide al menos 8 casos de personas ajenas.
 - [ ] **Corrida final** de los 18 reservados con `--sin-cache --sin-respaldo --busqueda rag`; comprobar con `python -m modulab.rag.revisar_traza --todas` que todas las búsquedas digan `rag`.
 - [ ] Comparación RAG contra corpus completo: la misma corrida con `--busqueda corpus`.
@@ -73,7 +73,7 @@ Código de su área: terminado (RAG, corpus completo, catálogo, maqueta, PDFs y
 - [x] Los 10 casos de seguridad con modelo real (`--split seguridad`): 10 de 10, seguridad 100 %, el 29 y el 30 nov (la segunda con el RAG en `auto`). Los 10 los escribió el equipo: en el PDF se declara como limitación.
 - [x] Confirmar que ninguna tabla ni traza guarda datos de los niños ni de los papás. Revisado el 30 nov: base `modulab` vacía; en `modulab_test`, `outputs/`, `.cache_llm`, corpus y docs no hay teléfonos, correos ni frases de presentación (búsqueda por patrones; no detecta un nombre propio suelto). La web ya advierte al dueño (`app.py:73`). La advertencia de la consola (`modulab/demo.py`) está en el PR #9. Pendiente: declarar en el PDF que el texto libre se guarda y se envía al modelo.
 - [x] Análisis de fallas: al menos 3 con su traza. Hecho el 30 nov con 5 casos de la corrida de desarrollo con RAG (ver *Hallazgos abiertos*); falta redactarlo en el PDF (sección 1.3 de `BORRADOR_PDF_CARLOS.md`) y repetirlo con los casos reservados cuando haya corrida final.
-- [ ] **Aviso de etiquetado ciego** (lun 30): Jesús ya entregó (PR #10); falta la hoja de Gustavo. Sin ella no hay casos externos ni corrida final.
+- [x] **Aviso de etiquetado ciego**: ya no hace falta, las dos hojas están entregadas y fusionadas.
 - [ ] Confirmar en Teams la fecha de presentación del equipo.
 - [ ] **Corrida final** el mar 1 (plan de cuota en *Hallazgos abiertos*): computadora encendida y sin suspender unos 40 minutos; si conviene, programarla para después del reinicio de la cuota (02:05).
 - [ ] Gráfica del agente contra las líneas base y descripción exacta de `prompt_unico` y `oraculo` para el PDF (revisar `eval/baselines.py`).
@@ -91,7 +91,7 @@ Código de su área: terminado (RAG, corpus completo, catálogo, maqueta, PDFs y
 - [x] Etiquetado ciego: `eval/etiquetas/jesus.json`, 40 casos, sin abrir `eval/casos/`. **PR #10.**
 - [x] Revisar el PR #8 de Carlos: aprobado el 30 nov con cuatro comentarios.
 - [x] Revisar el historial de Git por secretos con su propio `.env` y borrar sus ramas ya fusionadas (30 nov).
-- [ ] Etiqueta `v1.1` con lo que se entrega, cuando estén fusionados los PR #8 y #9 (hechos) y el #10 (en espera de la hoja de Gustavo); `v1.0` apunta al 27-nov.
+- [ ] Etiqueta `v1.1` con lo que se entrega, cuando se cierre la conciliación de los externos (los PR #8, #9 y #10 ya están fusionados); `v1.0` apunta al 27-nov.
 - [ ] Video de respaldo con la conversación de la demo, 2 tomas (mar 1).
 - [ ] Laptop de la demo (dom 6): `.env`, caché precargada, plan B en consola y SQL Server con inicio automático.
 - [ ] Revisar la sección de agentes del PDF final (mié 2). En el ensayo 2 explica datos y RAG.
