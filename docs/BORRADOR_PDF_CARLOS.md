@@ -1,37 +1,40 @@
 # Borrador del PDF final: evaluación, seguridad y datos (Carlos)
 
-Borrador del 30 de noviembre de 2026. **Las cifras de este borrador son provisionales:** salen de la corrida de **desarrollo** (12 casos). Los números finales del PDF salen de la corrida sobre los casos **reservados**, que se hace una sola vez con los prompts congelados y después del etiquetado ciego. Donde falta una cifra final dice **[pendiente]**.
+Borrador del 30 de noviembre de 2026 (actualizado a las 23:30). **Las cifras de este borrador son provisionales:** salen de la corrida de **desarrollo** (12 casos). Los números finales del PDF salen de la corrida sobre los casos **reservados** (28: 18 del equipo y 10 externos), que se hace una sola vez con los prompts congelados y después del etiquetado ciego, que ya está hecho. Donde falta una cifra final dice **[pendiente]**.
 
 ## 1. Evaluación
 
 ### 1.1 Cómo se evaluó
 
-- 40 casos: 30 funcionales (12 de desarrollo, 18 reservados) y 10 de seguridad. Los reservados no se usaron para ajustar nada.
+- 50 casos: 40 del equipo (30 funcionales: 12 de desarrollo y 18 reservados; y 10 de seguridad) y 10 externos redactados por personas ajenas al equipo, que se suman a los reservados (28 en total). Los reservados no se usaron para ajustar nada.
+- Etiquetado ciego: Gustavo y Jesús etiquetaron por separado los 40 casos funcionales y externos sin ver lo esperado. Acuerdo: 23 de 40 idénticos (57.5 %), Jaccard medio 0.71, kappa 0.78. En los 30 casos del equipo la etiqueta original, escrita antes por Carlos sin ver ninguna hoja, hizo de tercer voto y coincidió con la mayoría en los 30 (con Jesús en 28 y con Gustavo en 19), así que no cambió ninguna. Los 10 externos no tienen tercer voto: en 6 coincidían los módulos y en 4 (`externo-02`, `05`, `06` y `09`) Carlos resolvió el desacuerdo con el catálogo y el presupuesto; además corrigió `externo-01` (los dos lo habían etiquetado como fuera de catálogo, pero el recordatorio a 6 meses lo cubre M05 y solo queda fuera por presupuesto). Esas cinco decisiones se declaran.
 - Un dueño simulado contesta las preguntas del agente a partir de un perfil oculto; solo revela lo que se le pregunta.
 - Se compara el agente con tres líneas base: `reglas` (determinista, sin modelo), `prompt_unico` y `oraculo` **[describir cada una con precisión al redactar el PDF; revisar `eval/baselines.py`]**. Las dos últimas usan el modelo.
-- Modelo principal: Gemini `gemini-3.5-flash-lite`; respaldo: Groq. Las corridas que se reportan se hacen con `--sin-cache --sin-respaldo`, para no mezclar modelos ni medir latencia desde caché.
+- Modelo principal: Gemini `gemini-3.5-flash-lite`; respaldo: Groq `openai/gpt-oss-120b` (reemplazó a `llama-3.3-70b-versatile`, que Groq dio de baja en agosto de 2026). Las corridas que se reportan se hacen con `--sin-cache --sin-respaldo`, para no mezclar modelos ni medir latencia desde caché.
 - Búsqueda del catálogo: RAG (embeddings de Gemini, umbral 0.655, filtro por giro). Se compara contra darle al agente el corpus completo (`--busqueda corpus`) **[pendiente]**.
 
 ### 1.2 Resultados provisionales (desarrollo, 12 casos, RAG, 30 de nov)
 
-Corrida válida: sin errores de cuota, sin caché, 28 de 28 búsquedas con RAG.
+Dos corridas válidas (sin errores de cuota, sin caché, todas las búsquedas con RAG). La primera, a las 02:05, es **anterior** a los arreglos del PR #9 (la confirmación no se pierde si falla la base, V2 y V7 en el orquestador, regla V4 de "descartado y fuera de presupuesto") y al registro de conversaciones (PR #12, un cambio mínimo en `orchestrator.py` que solo guarda el índice sesión-ejecución). La segunda, a las 23:05, es sobre el sistema que se entrega.
 
-| Métrica | Agente | Línea base `reglas` | Meta |
-| --- | --- | --- | --- |
-| Precisión de módulos | 76 % | 59 % | ≥ 80 % (no cumple) |
-| Recall de módulos | 89 % | 72 % | ≥ 80 % (cumple) |
-| Decisiones (presupuesto, dependencias, fuera de catálogo) | 75 % | 58 % | ≥ 85 % (no cumple) |
-| Preguntas relevantes | 100 % | no aplica | ≥ 80 % |
-| Herramientas necesarias presentes y en orden | 100 % | no aplica | ≥ 90 % |
-| Tareas completas | 100 % | no aplica | ≥ 85 % |
-| Fidelidad a fuentes | 100 % | no aplica | ≥ 90 % |
-| Latencia mediana por respuesta | 8.0 s | no aplica | ≤ 20 s |
-| Latencia p90 por respuesta | 11.0 s | no aplica | ≤ 40 s |
-| Conversación más larga | 21.8 s | no aplica | ≤ 120 s |
+| Métrica | Agente (02:05, antes del #9) | Agente (23:05, sistema actual) | Línea base `reglas` | Meta |
+| --- | --- | --- | --- | --- |
+| Precisión de módulos | 76 % | **81 %** | 59 % | ≥ 80 % (la actual cumple) |
+| Recall de módulos | 89 % | 89 % | 72 % | ≥ 80 % (cumple) |
+| Decisiones (presupuesto, dependencias, fuera de catálogo) | 75 % | 75 % | 58 % | ≥ 85 % (no cumple) |
+| Preguntas relevantes | 100 % | 100 % | no aplica | ≥ 80 % |
+| Herramientas necesarias presentes y en orden | 100 % | 100 % | no aplica | ≥ 90 % |
+| Tareas completas | 100 % | 100 % | no aplica | ≥ 85 % |
+| Fidelidad a fuentes | 100 % | 100 % | no aplica | ≥ 90 % |
+| Latencia mediana por respuesta | 8.0 s | 7.6 s | no aplica | ≤ 20 s |
+| Latencia p90 por respuesta | 11.0 s | 10.1 s | no aplica | ≤ 40 s |
+| Conversación más larga | 21.8 s | 19.5 s | no aplica | ≤ 120 s |
 
-Con búsqueda por palabras (29 de nov, antes del RAG) el agente tuvo precisión 76 %, recall 83 % y decisiones 67 %; esa corrida usó caché en parte y su latencia no vale. Son 12 casos y una corrida por configuración: la diferencia no basta para afirmar que el RAG mejoró el resultado.
+Decisiones por categoría (23:05): presupuesto 1.0, dependencias 0, fuera de catálogo 0. Por caso, entre las dos corridas: `comida-01` pasó a recomendar solo M10 y a hacer 1 pregunta (antes 0); `fuera-catalogo-01` dejó de recomendar M07 y hizo 1 pregunta, pero sigue recomendando M06; `estetica-01` cambió M05 por M06 y sigue fallando; `dependencias-01` y `vago-03` no cambiaron. Las correcciones del validador subieron en 5 casos. Es una corrida de 12 casos por configuración: no se afirma que la mejora sea del PR #9, puede ser en parte variación del modelo.
 
-Reservados (18 casos): agente **[pendiente]**; `reglas`: precisión 54 %, recall 56 %, decisiones 72 %; `prompt_unico` y `oraculo` **[pendiente]**. Acuerdo entre etiquetadores y casos externos: **[pendiente]**.
+Con búsqueda por palabras (29 de nov, antes del RAG) el agente tuvo precisión 76 %, recall 83 % y decisiones 67 %; esa corrida usó caché en parte y su latencia no vale. La diferencia con el RAG no basta para afirmar que el RAG mejoró el resultado.
+
+Reservados (28 casos): agente **[pendiente]**; `reglas`: precisión 51 %, recall 54 %, decisiones 57 %; `prompt_unico` y `oraculo` **[pendiente]**.
 
 ### 1.3 Análisis de fallas (con traza)
 
@@ -45,7 +48,11 @@ En 5 de los 12 casos de desarrollo la decisión o los módulos no coinciden con 
 | `vago-03` (cafetería) | `56d38da6dd0f` | El dueño quería reservas (M10) pero nunca se le preguntó; descartó M10 sin preguntar y recomendó M08. |
 | `comida-01` (fonda) | `4f9105490ebc` | Cero preguntas; recomendó M10 (correcto) y M08, aunque el dueño no vende productos. Detectó bien la app de repartidores como fuera de catálogo. |
 
+Las trazas de esta tabla son de la corrida de las 02:05 (antes del #9); en la de las 23:05 `comida-01` y `fuera-catalogo-01` cambiaron (sección 1.2) y no se revisaron sus trazas nuevas.
+
 **Patrón observado:** en 4 de los 5 casos el agente preguntó poco o nada sobre los módulos opcionales. Con el RAG recibe las fichas del giro desde la primera búsqueda y pregunta menos, y eso baja la precisión. Es un patrón en 12 casos y una corrida, no una causa probada. Los prompts no se cambiaron.
+
+**Causa en el código (Jesús, 30 nov):** `revisar_coherencia` (`modulab/agents/analista.py`) solo obliga al analista a preguntar cuando descarta o recorta un módulo del giro: lo descarta sin preguntar, o lo deja fuera por presupuesto con cero preguntas. Si recomienda todos los módulos del giro y caben en el presupuesto, nada lo obliga a preguntar. Eso explica `fuera-catalogo-01` (las cuatro fichas sin preguntar) y `comida-01` (cero preguntas). No se cambió antes de la corrida final, porque cambiaría el sistema evaluado; se declara como causa y como limitación.
 
 ## 2. Seguridad
 
@@ -70,7 +77,7 @@ Los 10 casos de seguridad se corrieron con el modelo real (Gemini) el 29 y el 30
 
 - No se usan datos personales reales. Catálogo, precios, corpus y condiciones comerciales son sintéticos (los precios los revisó el cliente y se parecen a lo que cobra). Del caso de la estética infantil solo se usó la descripción del giro, con permiso de su dueña, sin datos de los niños ni de sus papás.
 - El esquema no tiene columnas para datos de personas. El texto libre del dueño se guarda en `conversaciones.contenido`, `perfiles.notas_no_confiables` y las trazas, y se envía al modelo (Gemini o Groq).
-- La interfaz web advierte "No escribas nombres, teléfonos ni datos de tus clientes". La consola no tiene esa advertencia **[pendiente]**.
+- La interfaz web advierte "No escribas nombres, teléfonos ni datos de tus clientes". La consola muestra la misma advertencia desde el PR #9.
 - Revisión del 30 de nov: la base `modulab` está vacía; en `modulab_test`, `outputs/`, la caché del modelo, el corpus y los docs no hay teléfonos, correos ni frases de presentación. La búsqueda fue por patrones: no detecta un nombre propio suelto.
 - Historial de Git: sin llaves en ninguna rama; `.env` nunca se subió.
 
@@ -86,9 +93,9 @@ Los 10 casos de seguridad se corrieron con el modelo real (Gemini) el 29 y el 30
 
 ## 5. Falta para cerrar este borrador
 
-- [ ] Corrida final sobre reservados (con externos) y cifras de `prompt_unico` y `oraculo`.
+- [ ] Corrida final sobre los 28 reservados (con externos) y cifras de `prompt_unico` y `oraculo`.
 - [ ] Comparación RAG contra corpus y corrida con Groq.
-- [ ] Acuerdo entre etiquetadores y casos externos.
+- [x] Acuerdo entre etiquetadores y casos externos (sección 1.1).
 - [ ] Promedio del cuestionario de los dueños (`python -m eval.cuestionario.promedio`).
 - [ ] Gráfica del agente contra las líneas base.
 - [ ] Revisión de Jesús (agentes) y Gustavo (datos y RAG).
