@@ -75,13 +75,13 @@ python -m eval.etiquetado plantilla <nombre>                           # hoja en
 python -m eval.nuevo_caso --id externo-01 ...                          # crea un caso externo validado
 ```
 
-- **Casos:** 40 archivos en `eval/casos/`: 30 funcionales (12 `dev` y 18 `reservado`) y 10 de `seguridad`. Los reservados no se usan para ajustar nada. Los casos redactados por personas ajenas se piden con [`docs/CASOS_EXTERNOS.md`](docs/CASOS_EXTERNOS.md).
+- **Casos:** 50 archivos en `eval/casos/`: 30 funcionales del equipo (12 `dev` y 18 `reservado`), 10 casos externos (`externo-01` a `10`, también `reservado`, de modo que los reservados son 28) y 10 de `seguridad`. Los reservados no se usan para ajustar nada. Los casos redactados por personas ajenas se piden con [`docs/CASOS_EXTERNOS.md`](docs/CASOS_EXTERNOS.md).
 - **Cuota:** la cuota gratuita de Gemini es de 15 llamadas por minuto. `--rpm` (12 por defecto) frena el ritmo y la latencia se mide sin esas esperas. Usa `--sin-cache` para medir latencia y `--sin-respaldo` para comparar modelos; el resumen avisa si hubo llamadas de caché, de otro modelo o errores 429.
 - **Resultados** en `outputs/eval/` (no se sube a Git). La corrida con la caché activa sirve para iterar, no para el documento final.
 
 ## Estado (vie 27 nov · versión `v1.0`)
 
-El desarrollo del área de agentes terminó el viernes 27 de noviembre con la versión [`v1.0`](https://github.com/JECR2005/DAI_proyecto/releases/tag/v1.0): 72 pruebas pasan y los 6 casos de desarrollo pasan con Gemini. El trabajo entró a `main` con el [PR #2](https://github.com/JECR2005/DAI_proyecto/pull/2). El 29 de noviembre se agregaron el validador, la evaluación, el corpus y las trazas en SQL Server (rama `carlos/evaluacion`, [PR #3](https://github.com/JECR2005/DAI_proyecto/pull/3)) y, encima de eso, el RAG, la maqueta y los PDFs de Gustavo; todo está ya en `main`.
+El desarrollo del área de agentes terminó el viernes 27 de noviembre con la versión [`v1.0`](https://github.com/JECR2005/DAI_proyecto/releases/tag/v1.0): 72 pruebas pasan y los 6 casos de desarrollo pasan con Gemini. El trabajo entró a `main` con el [PR #2](https://github.com/JECR2005/DAI_proyecto/pull/2). El 29 de noviembre se agregaron el validador, la evaluación, el corpus y las trazas en SQL Server (rama `carlos/evaluacion`, [PR #3](https://github.com/JECR2005/DAI_proyecto/pull/3)) y, encima de eso, el RAG, la maqueta y los PDFs de Gustavo; todo está ya en `main`. Estado al 2 de diciembre: `main` ya tiene la evaluación final (1 de diciembre), las líneas base, la comparación contra corpus completo (2 de diciembre) y los borradores del PDF; la etiqueta `v1.1` con lo que se entrega está por publicarse.
 
 | Pieza | Responsable | Estado |
 | --- | --- | --- |
@@ -97,7 +97,7 @@ El desarrollo del área de agentes terminó el viernes 27 de noviembre con la ve
 | Catálogo y precios | Gustavo | Revisados: precios sintéticos que el cliente revisó como cercanos a los suyos (ver *Datos*) |
 | Maqueta (Jinja2, `templates/`) y cotizaciones en PDF (borrador y oficial) | Gustavo | Listo |
 | `validator.py` V1–V9 (18 pruebas) | Carlos | Listo en el [PR #3](https://github.com/JECR2005/DAI_proyecto/pull/3) |
-| `eval/`: 40 casos, usuario simulado, métricas y líneas base | Carlos | Listo en el PR #3; primera corrida de desarrollo hecha; falta la evaluación final |
+| `eval/`: 40 casos, usuario simulado, métricas y líneas base | Carlos | Listo; corrida final de los 28 reservados hecha (1 de diciembre) y comparada con las líneas base |
 | Trazas también en SQL Server; corpus de 15 preguntas frecuentes y 5 condiciones comerciales | Carlos | Listo en el PR #3 (`COND-01`, `02`, `03` y `05` son condiciones inventadas) |
 
 ### Para `app.py` (Gustavo)
@@ -113,13 +113,13 @@ if r.requiere_confirmacion:               # mostrar botones Confirmar / Cancelar
 
 Lista completa y ordenada por persona y fecha, con lo que bloquea a lo demás: **[docs/PENDIENTES.md](docs/PENDIENTES.md)**.
 
-Marquen cada casilla al terminar en su propio commit. Cada cambio entra a `main` por pull request revisado por el apoyo del área; las dudas van como comentario en ese pull request. Estado al 30 de noviembre: el PR #2 (Jesús) y lo de Carlos y Gustavo (validador, evaluación, RAG, datos, maqueta, PDFs y cuestionario) ya están en `main`. Faltan el etiquetado ciego de Gustavo y Jesús, las sesiones con los dueños, la corrida final y los documentos.
+Marquen cada casilla al terminar en su propio commit. Cada cambio entra a `main` por pull request revisado por el apoyo del área; las dudas van como comentario en ese pull request. Estado al 2 de diciembre: todo el código, el etiquetado ciego, la corrida final y las comparaciones ya están en `main`. Faltan los documentos (README final de Gustavo y PDF final), la revisión cruzada del PDF, la etiqueta `v1.1` y los ensayos.
 
 **Prompts congelados.** `analista_v2`, `cotizador_v2` y `configurador_v1` no se cambian antes de la evaluación final. `test_prompts_congelados` falla si alguno cambia. Cambiar uno exige versión nueva, su entrada en `modulab/prompts/CHANGELOG.md` y volver a correr los 6 casos de desarrollo.
 
 ### Carlos · evaluación, seguridad y documentación
 
-El validador y los 40 casos ya están en `main`. Lo más urgente ahora es el etiquetado ciego, los casos externos y la corrida final.
+El trabajo de código y evaluación de Carlos está terminado y en `main`; lo que falta es la sección del PDF final (borrador completo en `docs/BORRADOR_PDF_CARLOS.md`), su revisión y los ensayos.
 
 - [x] Revisar el [PR #2](https://github.com/JECR2005/DAI_proyecto/pull/2), incluido el Configurador. Comentarios publicados; pide un cambio en `_resolver` (si la base falla al emitir, se pierde la confirmación).
 - [x] Escribir el validador V1–V9 en `modulab/validator.py` (PR #3). Las reglas de `revisar_coherencia` en `modulab/agents/analista.py` revisan la calidad de la entrevista y el presupuesto; no sustituyen al validador. V2 y V7 son funciones aparte que el orquestador ya llama (PR #9, 30 de noviembre).
@@ -151,7 +151,7 @@ El validador y los 40 casos ya están en `main`. Lo más urgente ahora es el eti
 - [x] Comparación RAG contra corpus completo (`--busqueda corpus`, 2 de diciembre, 28 reservados): precisión 88 %, recall 86 %, decisiones 93 % contra 85 %, 84 % y 86 % con RAG; mismas latencias; unas 2.8 veces más tokens (2.84 millones contra 1.02). Tres casos se repitieron por un corte de internet (detalle en `docs/PENDIENTES.md`). La corrida con Groq se intentó el 1 de diciembre y **no fue válida** (errores 400 de llamadas a herramientas y límite de 8,000 tokens por minuto del nivel gratuito). Líneas base sobre esos 28 (1 de diciembre): `reglas` (precisión 51 %, recall 54 %, decisiones 57 %), `prompt_unico` (56 %, 64 %, 75 %) y `oraculo` (74 %, 83 %, 86 %).
 - [x] Reportar en el PDF el acuerdo entre etiquetadores, los casos externos (quién los redactó, sin datos personales) y cualquier caso corregido después de ver resultados (sección 1.1 del borrador; ningún caso del equipo se corrigió después de ver resultados).
 - [x] Activar en GitHub la privacidad del correo, hecho por Carlos el 30 de noviembre (*Keep my email addresses private* y *Block command line pushes that expose my email*): una fusión web dejó el correo personal como *committer* de un commit de `main`.
-- [x] Confirmar que no se guardan datos de los niños ni de los papás (30 de noviembre): la base `modulab` está vacía; en `modulab_test`, trazas, resultados, caché, cotizaciones, corpus y docs no hay teléfonos, correos ni frases de presentación. La interfaz web ya advierte "No escribas nombres, teléfonos ni datos de tus clientes" (`app.py`). La consola ya tiene la misma advertencia (PR #9). Queda por hacer: declarar en el PDF la limitación de que el texto libre del dueño se guarda en `conversaciones`/trazas y se envía al modelo (Gemini o Groq). La búsqueda fue por patrones: no detecta un nombre propio suelto.
+- [x] Confirmar que no se guardan datos de los niños ni de los papás (30 de noviembre): la base `modulab` está vacía; en `modulab_test`, trazas, resultados, caché, cotizaciones, corpus y docs no hay teléfonos, correos ni frases de presentación. La interfaz web ya advierte "No escribas nombres, teléfonos ni datos de tus clientes" (`app.py`). La consola ya tiene la misma advertencia (PR #9). La limitación (el texto libre del dueño se guarda en `conversaciones`/trazas y se envía al modelo, Gemini o Groq) ya está declarada en `docs/BORRADOR_PDF_CARLOS.md`. La búsqueda fue por patrones: no detecta un nombre propio suelto.
 - [ ] Escribir la sección de evaluación y seguridad del PDF final: el borrador con cifras finales está completo en `docs/BORRADOR_PDF_CARLOS.md` (2 dic); falta la revisión de Jesús y Gustavo, revisar este README y `docs/decisiones.md`.
 - [x] Fecha de presentación confirmada: lunes 7 de diciembre de 2026.
 - [x] Gráfica del agente contra las líneas base para el PDF (`docs/img/comparacion_sistemas.png`, cifras del 1 de diciembre). Falta la revisión del PDF final.
@@ -193,7 +193,7 @@ El área de agentes está terminada y fusionada. Lo que falta, según `docs/PEND
 - [x] Advertencia de privacidad en la consola (`modulab/demo.py`), igual que la web (PR #9).
 - [x] Registro de conversaciones en Google Sheets (PR #12, opcional).
 - [ ] Etiqueta nueva (por ejemplo `v1.1`) para lo que se entrega; `v1.0` apunta al 27 de noviembre.
-- [ ] Video de respaldo con la conversación de la demo (2 tomas, mar 1) y laptop de la demo lista (dom 6): `.env`, caché precargada, plan B en consola y SQL Server con inicio automático.
+- [x] Video de respaldo con la conversación de la demo (2 tomas) y laptop de la demo lista: `.env`, caché precargada, plan B en consola y SQL Server con inicio automático. Hecho el 1 de diciembre, según `docs/PENDIENTES.md`.
 - [ ] Revisar la sección de agentes del PDF final (mié 2).
 
 ### Ambos
@@ -218,6 +218,8 @@ No se usan datos personales reales. Qué es sintético y qué viene del cliente:
 | 10 casos externos (`eval/fuentes_externas/`) | Redactados por personas ajenas al equipo, sin nombres |
 
 Registro en Google Sheets (`modulab/exportar_registro.py`): sale de la computadora del equipo hacia Google solo un resumen por conversación (giro, presupuesto, módulos, folio, total, código NEG y el resumen corto que escribe el agente para cada solicitud especial). **No se exporta el texto que escribió el dueño.** La hoja se comparte solo con el equipo y con la cuenta de servicio.
+
+Texto libre del dueño: se guarda en la base (`conversaciones`, `perfiles.notas_no_confiables`) y en las trazas, y se envía al modelo (Gemini o Groq). La web y la consola piden no escribir nombres, teléfonos ni datos de clientes. Con una llave gratuita de Gemini, las condiciones de Google (vigentes desde el 23 de marzo de 2026) dicen que lo enviado puede usarse para mejorar sus productos y ser revisado por personas; con facturación activada se trata como servicio pagado. Tampoco se permite una aplicación dirigida a menores de 18 años: ModuLab es para dueños de negocio adultos. No se verificó la política de Groq.
 
 ## Uso de asistentes de IA
 
