@@ -1,6 +1,6 @@
 # Borrador del PDF final: evaluación, seguridad y datos (Carlos)
 
-Borrador del 30 de noviembre de 2026 (actualizado a las 23:30). **Las cifras de este borrador son provisionales:** salen de la corrida de **desarrollo** (12 casos). Los números finales del PDF salen de la corrida sobre los casos **reservados** (28: 18 del equipo y 10 externos), que se hace una sola vez con los prompts congelados y después del etiquetado ciego, que ya está hecho. Donde falta una cifra final dice **[pendiente]**.
+Borrador actualizado el 2 de diciembre de 2026. **Las cifras finales están en las secciones 1.2b (agente contra líneas base) y 1.2c (RAG contra corpus completo)**, sobre los **28 casos reservados** (18 del equipo y 10 externos), con los prompts congelados y después del etiquetado ciego. La sección 1.2 (12 casos de desarrollo) se conserva como historia del trabajo y sus cifras no son las finales. Falta la revisión de Jesús (agentes) y de Gustavo (datos y RAG).
 
 ## 1. Evaluación
 
