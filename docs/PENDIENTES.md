@@ -1,6 +1,6 @@
 # Pendientes del proyecto ModuLab
 
-Corte: **lunes 30 de noviembre de 2026, 17:30** (Jesús agregó lo que cambió en la tarde; antes: Carlos, lunes 30 en la madrugada). Sale de la ficha v3, del plan de implementación v4, de la sección *Pendientes del equipo* del README y de lo que se encontró al integrar el RAG. Marquen cada casilla en su propio commit; si algo cambia de dueño o de fecha, se corrige aquí.
+Corte: **miércoles 2 de diciembre de 2026** (avisos de Carlos para Gustavo y Jesús; antes: Jesús, lunes 30 por la tarde, y Carlos, lunes 30 en la madrugada). Sale de la ficha v3, del plan de implementación v4, de la sección *Pendientes del equipo* del README y de lo que se encontró al integrar el RAG. Marquen cada casilla en su propio commit; si algo cambia de dueño o de fecha, se corrige aquí.
 
 ## Fechas que no se mueven
 
@@ -13,6 +13,23 @@ Corte: **lunes 30 de noviembre de 2026, 17:30** (Jesús agregó lo que cambió e
 | Vie 4 dic | Ensayo 2 con roles cruzados |
 | Sáb 5 – dom 6 dic | Holgura y ensayo final con la laptop de la demo |
 | **Lun 7 dic** | **Presentación del proyecto (fecha confirmada por el maestro)** |
+
+## Avisos de Carlos (mié 2 dic) para Gustavo y Jesús
+
+Ya están en `main` la corrida final, las líneas base, la comparación RAG contra corpus (`docs/BORRADOR_PDF_CARLOS.md`, secciones 1.2b y 1.2c) y la corrida con Groq, que no fue válida (limitación 9). **El código y los prompts siguen congelados** (`modulab/`, `eval/`): lo que falta es documentación, revisión y ensayos. Entrega en Teams: **jueves 3**.
+
+**Gustavo, hoy:**
+1. **README final**: era para el martes 1 y no ha llegado. Es lo más urgente porque Carlos tiene que revisarlo antes de la entrega.
+2. **Cuestionario** (`eval/cuestionario/respuestas.csv`): hay que corregir tres cosas. Los comentarios de las tres sesiones son idénticos; la columna `traza` está vacía; y la sesión 3 dice "papelería" pero el giro quedó como ferretería. Confirma además que ahí no hay nombres, teléfonos ni correos de los dueños.
+3. **Sección de datos y RAG del PDF**: revisa la sección 3 y la 1.2c del borrador de Carlos (hoy, antes del ensayo 1) y avisa si algo no coincide con lo que hiciste. Confirma también que el RAG usa una llave gratuita de Gemini: los términos de Google dicen que con la cuota gratuita el contenido puede usarse para mejorar sus productos.
+4. **Ramas:** `gustavo/rag` y `gustavo/sesiones` tienen commits que no están en `main`. Súbelos por PR o borra las ramas; también `gustavo/etiquetado` si ya no la necesitas.
+
+**Jesús, hoy:**
+1. **Etiqueta `v1.1`:** ya no te bloquea nada. Los PR #8, #9, #10, #12 y los de documentación con los resultados están en `main`. Publícala sobre el `main` actual.
+2. **Sección de agentes del PDF:** revisa las secciones 1.3 y 1.3b del borrador de Carlos (fallas con su traza y tu causa) y confirma que la explicación es correcta. Mira en especial `presupuesto-03`: el validador rechazó la cotización y aun así el agente la emitió después de los reintentos. Está declarado como límite de diseño y no se cambió.
+3. **Modelo de respaldo:** Groq (`openai/gpt-oss-120b`) no se pudo evaluar con la cuota gratuita (errores 400 de llamadas a herramientas y límite de 8,000 tokens por minuto). Decide si en la demo se menciona solo como último recurso; la laptop ya tiene la llave.
+
+**Todos:** ensayo 1 hoy (mié 2), ensayo 2 con roles cruzados el viernes 4, presentación el **lunes 7**. Marquen sus casillas en su propio commit.
 
 ## Lo que bloquea a lo demás (en este orden)
 
@@ -90,7 +107,7 @@ Código de su área: terminado (RAG, corpus completo, catálogo, maqueta, PDFs y
 - [x] Etiquetado ciego: `eval/etiquetas/jesus.json`, 40 casos, sin abrir `eval/casos/`. **PR #10.**
 - [x] Revisar el PR #8 de Carlos: aprobado el 30 nov con cuatro comentarios.
 - [x] Revisar el historial de Git por secretos con su propio `.env` y borrar sus ramas ya fusionadas (30 nov).
-- [ ] Etiqueta `v1.1` con lo que se entrega: la corrida final ya se hizo (1 dic) y los PR #8, #9, #10 y #12 están fusionados; Jesús puede publicarla cuando se fusione el PR de documentación con estos resultados. `v1.0` apunta al 27-nov.
+- [ ] Etiqueta `v1.1` con lo que se entrega: la corrida final ya se hizo (1 dic) y los PR #8, #9, #10 y #12 están fusionados; los PR de documentación con estos resultados también (#22, #23 y #24, 2 dic), así que Jesús ya puede publicarla. `v1.0` apunta al 27-nov.
 - [x] Video de respaldo con la conversación de la demo, 2 tomas (mar 1). Hecho el 1 dic.
 - [x] Laptop de la demo (dom 6): `.env`, caché precargada, plan B en consola y SQL Server con inicio automático. Hecho el 1 dic.
 - [ ] Revisar la sección de agentes del PDF final (mié 2). En el ensayo 2 explica datos y RAG.
