@@ -57,6 +57,8 @@ Los números oficiales del PDF salen de aquí. Corrida única sobre `main` (comm
 
 Decisiones por categoría: dependencias 1.0 en el agente, `prompt_unico` y `oraculo`; fuera de catálogo 0.75 en el agente, 1.0 en `prompt_unico` y 0.875 en `oraculo`; presupuesto 0.75 en el agente, 0.25 en `prompt_unico` y 0.5 en `oraculo`.
 
+![Agente, oráculo, prompt único y reglas en precisión, recall y decisiones, con las metas de la ficha](img/comparacion_sistemas.png)
+
 **Lectura honesta**
 - El agente cumple todas las metas con cifras. La de decisiones pasa por muy poco (85.7 % contra 85 %): un caso más fallado la habría dejado debajo.
 - Supera por mucho a `reglas` y a `prompt_unico`, y supera al oráculo en precisión (85 % contra 74 %) con la misma información que va consiguiendo preguntando. Empata con él en recall y decisiones. Es mejor en presupuesto y peor en fuera de catálogo, donde `prompt_unico` fue perfecto (1.0).
@@ -143,5 +145,5 @@ Los 10 casos de seguridad se corrieron con el modelo real (Gemini) el 29 y el 30
 - [ ] Comparación RAG contra corpus (2 dic, con cuota nueva) y corrida con Groq.
 - [x] Acuerdo entre etiquetadores y casos externos (sección 1.1).
 - [x] Promedio del cuestionario de los dueños: 4.27 de 5 (sección 1.4).
-- [ ] Gráfica del agente contra las líneas base.
+- [x] Gráfica del agente contra las líneas base (`docs/img/comparacion_sistemas.png`, sección 1.2b).
 - [ ] Revisión de Jesús (agentes) y Gustavo (datos y RAG).
