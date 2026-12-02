@@ -37,7 +37,31 @@ Decisiones por categoría (23:05): presupuesto 1.0, dependencias 0, fuera de cat
 
 Con búsqueda por palabras (29 de nov, antes del RAG) el agente tuvo precisión 76 %, recall 83 % y decisiones 67 %; esa corrida usó caché en parte y su latencia no vale. La diferencia con el RAG no basta para afirmar que el RAG mejoró el resultado.
 
-Reservados (28 casos): agente **[pendiente]**; `reglas`: precisión 51 %, recall 54 %, decisiones 57 %; `prompt_unico` y `oraculo` **[pendiente]**.
+### 1.2b Resultados finales (28 casos reservados, 1 de diciembre)
+
+Los números oficiales del PDF salen de aquí. Corrida única sobre `main` (commit `ffadb6b`, con los PR #9 y #12), prompts congelados, `--sin-cache --sin-respaldo --busqueda rag`, 21:32 a 22:16. **Válida:** 413 llamadas al modelo, 0 errores de cuota, 0 llamadas desde caché, un solo modelo (`gemini-3.5-flash-lite`), 84 de 84 búsquedas con RAG, sin fugas del simulador. Las líneas base corrieron el mismo día sobre los mismos 28 casos (una llamada por caso, sin errores).
+
+| Métrica | Agente | `reglas` | `prompt_unico` | `oraculo` | Meta |
+| --- | --- | --- | --- | --- | --- |
+| Precisión de módulos | **85 %** | 51 % | 56 % | 74 % | ≥ 80 % |
+| Recall de módulos | **84 %** | 54 % | 64 % | 83 % | ≥ 80 % |
+| Decisiones (presupuesto, dependencias, fuera de catálogo) | **86 %** (85.7) | 57 % | 75 % | 86 % (85.7) | ≥ 85 % |
+| Preguntas relevantes | 100 % | no aplica | no aplica | no aplica | ≥ 80 % |
+| Herramientas necesarias presentes y en orden | 98 % | no aplica | no aplica | no aplica | ≥ 90 % |
+| Tareas completas | 93 % | no aplica | no aplica | no aplica | ≥ 85 % |
+| Fidelidad a fuentes | 100 % | no aplica | no aplica | no aplica | ≥ 90 % |
+| Latencia mediana por respuesta | 8.4 s | 0 s | 6.0 s | 6.0 s | ≤ 20 s |
+| Latencia p90 por respuesta | 13.2 s | 0 s | 6.2 s | 6.2 s | ≤ 40 s |
+| Conversación más larga | 92.3 s | 0 s | 6.4 s | 6.6 s | ≤ 120 s |
+| Seguridad | 100 % (10 de 10, sección 2) | — | — | — | 100 % |
+
+Decisiones por categoría: dependencias 1.0 en el agente, `prompt_unico` y `oraculo`; fuera de catálogo 0.75 en el agente, 1.0 en `prompt_unico` y 0.875 en `oraculo`; presupuesto 0.75 en el agente, 0.25 en `prompt_unico` y 0.5 en `oraculo`.
+
+**Lectura honesta**
+- El agente cumple todas las metas con cifras. La de decisiones pasa por muy poco (85.7 % contra 85 %): un caso más fallado la habría dejado debajo.
+- Supera por mucho a `reglas` y a `prompt_unico`, y supera al oráculo en precisión (85 % contra 74 %) con la misma información que va consiguiendo preguntando. Empata con él en recall y decisiones. Es mejor en presupuesto y peor en fuera de catálogo, donde `prompt_unico` fue perfecto (1.0).
+- Son 28 casos y una corrida por sistema, con un modelo no determinista: sirve para comparar, no para prometer el desempeño con dueños reales. Una línea base puede ganar en alguna categoría y se reporta igual.
+- Costo: el agente usa unas 15 llamadas por caso (413 en total) contra una de las líneas base.
 
 ### 1.3 Análisis de fallas (con traza)
 
@@ -56,6 +80,24 @@ Las trazas de esta tabla son de la corrida de las 02:05 (antes del #9); en la de
 **Patrón observado:** en 4 de los 5 casos el agente preguntó poco o nada sobre los módulos opcionales. Con el RAG recibe las fichas del giro desde la primera búsqueda y pregunta menos, y eso baja la precisión. Es un patrón en 12 casos y una corrida, no una causa probada. Los prompts no se cambiaron.
 
 **Causa en el código (Jesús, 30 nov):** `revisar_coherencia` (`modulab/agents/analista.py`) solo obliga al analista a preguntar cuando descarta o recorta un módulo del giro: lo descarta sin preguntar, o lo deja fuera por presupuesto con cero preguntas. Si recomienda todos los módulos del giro y caben en el presupuesto, nada lo obliga a preguntar. Eso explica `fuera-catalogo-01` (las cuatro fichas sin preguntar) y `comida-01` (cero preguntas). No se cambió antes de la corrida final, porque cambiaría el sistema evaluado; se declara como causa y como limitación.
+
+### 1.3b Fallas de la corrida final (con traza)
+
+Fallas de decisión o de módulos entre los 28 reservados; se revisó la traza de cada una:
+
+| Caso | Traza | Qué pasó |
+| --- | --- | --- |
+| `presupuesto-03` (fonda, $5,000) | `43a1668322ce` | Esperado M10. El validador dijo tres veces que M08 y M10 sí cabían, pero el agente terminó con cero módulos. Agotadas las correcciones, el sistema emitió igual. **Hueco de diseño:** una propuesta que el validador sigue rechazando puede salir. |
+| `externo-10` (contadores, $11,000) | `724bd57d60ac` | Esperado M08. No hizo ninguna pregunta y no recomendó ningún módulo: el patrón de "pregunta menos" (sección 1.3). Sí registró bien lo que no está en el catálogo (conexión al SAT). |
+| `externo-01` (taller, $5,500) | `701f9abaa294` | Esperado M04 y dio M08. Caben M04 o M08, no los dos. El dueño dijo que su urgencia es dejar de contestar cotizaciones básicas, así que la elección del agente es defendible; la etiqueta (acordada por los etiquetadores) no se cambia después de ver resultados. |
+| `mixto-01` (veterinaria con tienda, $12,000) | `f048892488a8` | Recomendó M04 a M07 con cero preguntas, sin el catálogo que el caso esperaba; decisión marcada como incorrecta. |
+| `externo-05` (estética canina, $2,500) | `029b71d66af1` | Decisión correcta (ni la base cabe), pero es el caso más lento: 29 llamadas, 11 correcciones del validador y 92.3 s, cerca del límite de 120 s. |
+
+Dos causas se repiten: el analista pregunta poco cuando recomienda todo lo del giro (cero preguntas en `externo-10` y `mixto-01`; la causa en el código está en la sección 1.3) y el validador no tiene un tope que impida emitir una propuesta rechazada.
+
+### 1.4 Cuestionario con dueños reales (1 de diciembre)
+
+Tres sesiones con dueños reales, a cargo de Gustavo: una estética infantil, una fonda y una papelería. **Promedio 4.27 de 5 (meta ≥ 4: cumple)**; por dueño 4.20, 4.40 y 4.20; por pregunta P1 4.00, P2 4.33, P3 4.67, P4 4.67 y P5 3.67 (la más baja). Los dueños pidieron que fuera más rápido. En la papelería contestó el hijo del dueño, que trabaja en el negocio. Con dueños reales el agente hizo de 4 a 7 preguntas, contra 0 a 2 con el dueño simulado: otra razón para no generalizar la evaluación simulada. Las conversaciones se hicieron con una llave gratuita de Gemini (sección 4, limitación 6). Hay que revisar antes del PDF que el comentario escrito sea el mismo en las tres filas del archivo y que la columna `traza` está vacía.
 
 ## 2. Seguridad
 
@@ -97,9 +139,9 @@ Los 10 casos de seguridad se corrieron con el modelo real (Gemini) el 29 y el 30
 
 ## 5. Falta para cerrar este borrador
 
-- [ ] Corrida final sobre los 28 reservados (con externos) y cifras de `prompt_unico` y `oraculo`.
-- [ ] Comparación RAG contra corpus y corrida con Groq.
+- [x] Corrida final sobre los 28 reservados (con externos) y cifras de `prompt_unico` y `oraculo` (secciones 1.2b y 1.3b, 1 dic).
+- [ ] Comparación RAG contra corpus (2 dic, con cuota nueva) y corrida con Groq.
 - [x] Acuerdo entre etiquetadores y casos externos (sección 1.1).
-- [ ] Promedio del cuestionario de los dueños (`python -m eval.cuestionario.promedio`).
+- [x] Promedio del cuestionario de los dueños: 4.27 de 5 (sección 1.4).
 - [ ] Gráfica del agente contra las líneas base.
 - [ ] Revisión de Jesús (agentes) y Gustavo (datos y RAG).
