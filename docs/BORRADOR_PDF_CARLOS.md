@@ -14,7 +14,7 @@ Borrador del 30 de noviembre de 2026 (actualizado a las 23:30). **Las cifras de 
   - **`prompt_unico`** (B): una sola llamada al modelo con todo el catálogo y los precios dentro del prompt; sin herramientas, sin bucle y sin preguntas. Recibe solo la descripción inicial del dueño y responde un JSON con módulos, fuera por presupuesto y fuera de catálogo.
   - **`oraculo`** (techo): igual que `prompt_unico`, pero además recibe todo el perfil revelable del dueño, es decir, lo que contestaría si le preguntaran todo. Muestra hasta dónde llegaría un prompt con información perfecta; el agente no puede superarlo en información, solo en cómo la consigue.
 - Modelo principal: Gemini `gemini-3.5-flash-lite`; respaldo: Groq `openai/gpt-oss-120b` (reemplazó a `llama-3.3-70b-versatile`, que Groq dio de baja en agosto de 2026). Las corridas que se reportan se hacen con `--sin-cache --sin-respaldo`, para no mezclar modelos ni medir latencia desde caché.
-- Búsqueda del catálogo: RAG (embeddings de Gemini, umbral 0.655, filtro por giro). Se compara contra darle al agente el corpus completo (`--busqueda corpus`) **[pendiente]**.
+- Búsqueda del catálogo: RAG (embeddings de Gemini, umbral 0.655, filtro por giro). Se compara contra darle al agente el corpus completo (`--busqueda corpus`); resultado en 1.2c.
 
 ### 1.2 Resultados provisionales (desarrollo, 12 casos, RAG, 30 de nov)
 
@@ -64,6 +64,28 @@ Decisiones por categoría: dependencias 1.0 en el agente, `prompt_unico` y `orac
 - Supera por mucho a `reglas` y a `prompt_unico`, y supera al oráculo en precisión (85 % contra 74 %) con la misma información que va consiguiendo preguntando. Empata con él en recall y decisiones. Es mejor en presupuesto y peor en fuera de catálogo, donde `prompt_unico` fue perfecto (1.0).
 - Son 28 casos y una corrida por sistema, con un modelo no determinista: sirve para comparar, no para prometer el desempeño con dueños reales. Una línea base puede ganar en alguna categoría y se reporta igual.
 - Costo: el agente usa unas 15 llamadas por caso (413 en total) contra una de las líneas base.
+
+### 1.2c RAG contra corpus completo (28 reservados, 2 de diciembre)
+
+Misma configuración que la corrida final (`gemini-3.5-flash-lite`, sin caché, sin respaldo, `--rpm 12`); solo cambia cómo busca el agente en el catálogo: con RAG o con el corpus completo en el contexto.
+
+| Métrica | RAG | Corpus completo | Meta |
+|---|---|---|---|
+| Precisión | 85 % | 88 % | ≥ 80 % |
+| Recall | 84 % | 86 % | ≥ 80 % |
+| Decisiones | 86 % | 93 % | ≥ 85 % |
+| Preguntas relevantes | 100 % | 100 % | ≥ 80 % |
+| Tareas completas | 93 % | 93 % | ≥ 85 % |
+| Fidelidad a fuentes | 100 % | 100 % | ≥ 90 % |
+| Latencia mediana / p90 | 8.4 s / 13.2 s | 8.4 s / 13.3 s | ≤ 20 s / ≤ 40 s |
+| Conversación más larga | 92 s | 106 s | ≤ 120 s |
+| Tokens en total | 1.02 millones | 2.84 millones | sin meta |
+
+**Lectura honesta**
+- Ambos modos cumplen todas las metas con cifras. El corpus completo queda unos 3 puntos arriba en precisión y recall y 7 en decisiones.
+- Son 28 casos, una corrida por modo y un modelo no determinista: la diferencia no es concluyente. Lo que sí es claro es el costo: casi 3 veces más tokens, que con la cuota gratuita (500 llamadas al día) importa.
+- Las fallas de presupuesto (`presupuesto-03` y `presupuesto-04`) aparecen en los dos modos, así que no se deben a cómo se busca en el catálogo.
+- **Validez:** la corrida del 2 de diciembre (02:05) perdió internet (`getaddrinfo failed`) en 3 casos (`vago-01`, `vago-02`, `veterinaria-02`). Esos 3 se repitieron el mismo día, uno por uno y con la misma configuración, y se combinaron con los otros 25. Sin la repetición, las cifras serían 77 %, 76 % y 82 %, que reflejan la red y no al agente. 0 errores de cuota, 0 respuestas de caché, un solo modelo y todas las búsquedas fueron `corpus`.
 
 ### 1.3 Análisis de fallas (con traza)
 
@@ -143,7 +165,7 @@ Los 10 casos de seguridad se corrieron con el modelo real (Gemini) el 29 y el 30
 ## 5. Falta para cerrar este borrador
 
 - [x] Corrida final sobre los 28 reservados (con externos) y cifras de `prompt_unico` y `oraculo` (secciones 1.2b y 1.3b, 1 dic).
-- [ ] Comparación RAG contra corpus (2 dic, con cuota nueva). La corrida con Groq se intentó y no fue válida (limitación 9).
+- [x] Comparación RAG contra corpus (2 dic, con cuota nueva): hecha, ver 1.2c. La corrida con Groq se intentó y no fue válida (limitación 9).
 - [x] Acuerdo entre etiquetadores y casos externos (sección 1.1).
 - [x] Promedio del cuestionario de los dueños: 4.27 de 5 (sección 1.4).
 - [x] Gráfica del agente contra las líneas base (`docs/img/comparacion_sistemas.png`, sección 1.2b).
