@@ -111,13 +111,15 @@ Fallas de decisión o de módulos entre los 28 reservados; se revisó la traza d
 
 | Caso | Traza | Qué pasó |
 | --- | --- | --- |
-| `presupuesto-03` (fonda, $5,000) | `43a1668322ce` | Esperado M10. El validador dijo tres veces que M08 y M10 sí cabían, pero el agente terminó con cero módulos. Agotadas las correcciones, el sistema emitió igual. **Hueco de diseño:** una propuesta que el validador sigue rechazando puede salir. |
+| `presupuesto-03` (fonda, $5,000) | `43a1668322ce` | Esperado M10. El agente terminó con cero módulos aunque, con $2,000 libres después de la base, M10 sí cabía. Los avisos de "M08 sí cabe" y "M10 sí cabe" no vinieron del validador V1–V9, sino de la revisión de coherencia del analista (`revisar_coherencia`, regla 2), que no bloquea. Esa regla revisa cada módulo de "fuera de presupuesto" por separado: dijo que M08 ($1,500) cabía y que M10 ($1,400) cabía, aunque los dos juntos ($2,900) no caben, así que seguir los dos avisos lleva a pasarse del presupuesto. El validador V1–V9 no encontró errores (una propuesta con solo la base es válida y cabe), y después de los 2 reintentos el orquestador la entregó, como está diseñado: las observaciones de coherencia quedan en la traza pero no detienen la entrega. **Hueco de diseño:** una propuesta que deja fuera algo que el dueño pidió y que sí cabe es un error de calidad que no bloquea. |
 | `externo-10` (contadores, $11,000) | `724bd57d60ac` | Esperado M08. No hizo ninguna pregunta y no recomendó ningún módulo: el patrón de "pregunta menos" (sección 1.3). Sí registró bien lo que no está en el catálogo (conexión al SAT). |
 | `externo-01` (taller, $5,500) | `701f9abaa294` | Esperado M04 y dio M08. Caben M04 o M08, no los dos. El dueño dijo que su urgencia es dejar de contestar cotizaciones básicas, así que la elección del agente es defendible; la etiqueta (acordada por los etiquetadores) no se cambia después de ver resultados. |
 | `mixto-01` (veterinaria con tienda, $12,000) | `f048892488a8` | Recomendó M04 a M07 con cero preguntas, sin el catálogo que el caso esperaba; decisión marcada como incorrecta. |
 | `externo-05` (estética canina, $2,500) | `029b71d66af1` | Decisión correcta (ni la base cabe), pero es el caso más lento: 29 llamadas, 11 correcciones del validador y 92.3 s, cerca del límite de 120 s. |
 
-Dos causas se repiten: el analista pregunta poco cuando recomienda todo lo del giro (cero preguntas en `externo-10` y `mixto-01`; la causa en el código está en la sección 1.3) y el validador no tiene un tope que impida emitir una propuesta rechazada.
+Dos causas se repiten: el analista pregunta poco cuando recomienda todo lo del giro (cero preguntas en `externo-10` y `mixto-01`; la causa en el código está en la sección 1.3) y las reglas de coherencia del analista no bloquean: si no corrige en 2 reintentos, la propuesta sale con la observación anotada en la traza. Solo el validador V1–V9 detiene una entrega, y en estos casos no encontró errores. Además, la regla de "sí cabe" revisa cada módulo por separado y puede dar dos avisos que juntos no se pueden cumplir (`presupuesto-03`). No se cambió después de la corrida final.
+
+*Revisión de Jesús (agentes, 2 dic):* las causas de las secciones 1.3 y 1.3b se comprobaron contra el código (`modulab/orchestrator.py`, `_entrevistar`; `modulab/agents/analista.py`, `revisar_coherencia`) y reproduciendo la regla con la propuesta de `presupuesto-03`. La corrección de esta revisión: en `presupuesto-03` no fue el validador V1–V9 el que rechazó, sino la revisión de coherencia, que por diseño no bloquea.
 
 ### 1.4 Cuestionario con dueños reales (1 de diciembre)
 
@@ -169,4 +171,5 @@ Los 10 casos de seguridad se corrieron con el modelo real (Gemini) el 29 y el 30
 - [x] Acuerdo entre etiquetadores y casos externos (sección 1.1).
 - [x] Promedio del cuestionario de los dueños: 4.27 de 5 (sección 1.4).
 - [x] Gráfica del agente contra las líneas base (`docs/img/comparacion_sistemas.png`, sección 1.2b).
-- [ ] Revisión de Jesús (agentes) y Gustavo (datos y RAG).
+- [x] Revisión de Jesús (agentes): hecha el 2 dic (secciones 1.3 y 1.3b; corrige la explicación de `presupuesto-03`).
+- [ ] Revisión de Gustavo (datos y RAG).
