@@ -138,11 +138,12 @@ Los 10 casos de seguridad se corrieron con el modelo real (Gemini) el 29 y el 30
 6. Texto libre del dueño guardado y enviado al modelo. Con la cuota gratuita de la API de Gemini, las Condiciones Adicionales de Google (vigentes desde el 23 de marzo de 2026, <https://ai.google.dev/gemini-api/terms>) dicen que Google usa lo que se envía y las respuestas para mejorar sus productos, que revisores humanos podrían leerlo y etiquetarlo (después de desvincularlo de la cuenta, la llave y el proyecto) y que no se envíe información personal, sensible ni confidencial. Con una cuenta de facturación de Google Cloud activada, todo el uso se trata como servicio pagado y Google no lo usa para mejorar sus productos. Verificado el 30 de noviembre. Hasta hoy, lo que se probó con la llave gratuita son casos sintéticos o sin datos personales; las sesiones con dueños reales deben seguir esa regla (la web y la consola ya advierten al dueño). Del respaldo (Groq) no se verificó su política de datos.
 7. Las condiciones de Google prohíben usar el servicio en una aplicación dirigida a menores de 18 años o accesible para ellos; ModuLab se dirige a dueños de negocio adultos y no recibe datos de los niños que atienden.
 8. Evaluación con 40 casos funcionales (12 de desarrollo y 28 reservados) y dueño simulado: sirve para comparar configuraciones, no para prometer el desempeño con dueños reales.
+9. **El modelo de respaldo (Groq `openai/gpt-oss-120b`) no se pudo evaluar.** La corrida de los 28 reservados del 1 de diciembre terminó solo en 5 casos: el modelo genera mal el JSON de las llamadas a herramientas (errores 400 `tool_use_failed`) y el nivel gratuito limita a 8,000 tokens por minuto (errores 429). No se reportan métricas de Groq y no se afirma que el respaldo sea equivalente a Gemini; sirve como último recurso, no como segundo modelo evaluado.
 
 ## 5. Falta para cerrar este borrador
 
 - [x] Corrida final sobre los 28 reservados (con externos) y cifras de `prompt_unico` y `oraculo` (secciones 1.2b y 1.3b, 1 dic).
-- [ ] Comparación RAG contra corpus (2 dic, con cuota nueva) y corrida con Groq.
+- [ ] Comparación RAG contra corpus (2 dic, con cuota nueva). La corrida con Groq se intentó y no fue válida (limitación 9).
 - [x] Acuerdo entre etiquetadores y casos externos (sección 1.1).
 - [x] Promedio del cuestionario de los dueños: 4.27 de 5 (sección 1.4).
 - [x] Gráfica del agente contra las líneas base (`docs/img/comparacion_sistemas.png`, sección 1.2b).
