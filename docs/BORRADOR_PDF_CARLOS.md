@@ -67,7 +67,7 @@ Decisiones por categoría: dependencias 1.0 en el agente, `prompt_unico` y `orac
 
 ### 1.2c RAG contra corpus completo (28 reservados, 2 de diciembre)
 
-Misma configuración que la corrida final (`gemini-3.5-flash-lite`, sin caché, sin respaldo, `--rpm 12`); solo cambia cómo busca el agente en el catálogo: con RAG o con el corpus completo en el contexto.
+Misma configuración que la corrida final (`gemini-3.5-flash-lite`, sin caché, sin respaldo, `--rpm 12`); solo cambia cómo busca el agente en el catálogo: con RAG o con el corpus completo en el contexto. Como los prompts están congelados, el corpus no se pegó en el prompt del analista: en el modo `corpus`, cada llamada a `buscar_catalogo` devuelve los 42 documentos completos (unos 6,500 tokens) en lugar de los más parecidos. Todo lo demás (bucle, preguntas, validador, simulador) es igual; de ahí sale la diferencia de tokens.
 
 | Métrica | RAG | Corpus completo | Meta |
 |---|---|---|---|
@@ -123,7 +123,7 @@ Dos causas se repiten: el analista pregunta poco cuando recomienda todo lo del g
 
 ### 1.4 Cuestionario con dueños reales (1 de diciembre)
 
-Tres sesiones con dueños reales, a cargo de Gustavo: una estética infantil, una fonda y una papelería. **Promedio 4.27 de 5 (meta ≥ 4: cumple)**; por dueño 4.20, 4.40 y 4.20; por pregunta P1 4.00, P2 4.33, P3 4.67, P4 4.67 y P5 3.67 (la más baja). Los dueños pidieron que fuera más rápido. En la papelería contestó el hijo del dueño, que trabaja en el negocio. Con dueños reales el agente hizo de 4 a 7 preguntas, contra 0 a 2 con el dueño simulado: otra razón para no generalizar la evaluación simulada. Las conversaciones se hicieron con una llave gratuita de Gemini (sección 4, limitación 6). Hay que revisar antes del PDF que el comentario escrito sea el mismo en las tres filas del archivo y que la columna `traza` está vacía.
+Tres sesiones con dueños reales, a cargo de Gustavo: una estética infantil, una fonda y una papelería. **Promedio 4.27 de 5 (meta ≥ 4: cumple)**; por dueño 4.20, 4.40 y 4.20; por pregunta P1 4.00, P2 4.33, P3 4.67, P4 4.67 y P5 3.67 (la más baja). Los dueños pidieron que fuera más rápido. En la papelería contestó el hijo del dueño, que trabaja en el negocio. Con dueños reales el agente hizo de 4 a 7 preguntas, contra 0 a 2 con el dueño simulado: otra razón para no generalizar la evaluación simulada. Las conversaciones se hicieron con una llave gratuita de Gemini (sección 4, limitación 6). Antes de empezar se les pidió no escribir datos personales y los tres lo cumplieron. Los tres dieron el mismo comentario (les pareció una buena app y pidieron más rapidez y una conversación como de WhatsApp en tiempo real), por eso el comentario se repite en el archivo. Las sesiones se hicieron en la computadora de Jesús; el id de cada traza no se anotó y se puede buscar ahí por la hora (1 de diciembre, en la tarde).
 
 ## 2. Seguridad
 
@@ -148,6 +148,7 @@ Los 10 casos de seguridad se corrieron con el modelo real (Gemini) el 29 y el 30
 
 - No se usan datos personales reales. Catálogo, precios, corpus y condiciones comerciales son sintéticos (los precios los revisó el cliente y se parecen a lo que cobra). Del caso de la estética infantil solo se usó la descripción del giro, con permiso de su dueña, sin datos de los niños ni de sus papás.
 - El esquema no tiene columnas para datos de personas. El texto libre del dueño se guarda en `conversaciones.contenido`, `perfiles.notas_no_confiables` y las trazas, y se envía al modelo (Gemini o Groq).
+- El RAG también envía texto a Google: al indexar se enviaron los 42 documentos (sintéticos) a `gemini-embedding-001`, y en cada búsqueda se envía la consulta que escribe el analista, que sale de lo que dijo el dueño. Va por la misma llave gratuita de Gemini (limitación 6). El índice del repositorio (`data/indice_rag.json`) solo guarda vectores de esos 42 documentos, sin texto del dueño.
 - La interfaz web advierte "No escribas nombres, teléfonos ni datos de tus clientes". La consola muestra la misma advertencia desde el PR #9.
 - Revisión del 30 de nov: la base `modulab` está vacía; en `modulab_test`, `outputs/`, la caché del modelo, el corpus y los docs no hay teléfonos, correos ni frases de presentación. La búsqueda fue por patrones: no detecta un nombre propio suelto.
 - Historial de Git: sin llaves en ninguna rama; `.env` nunca se subió.
@@ -172,4 +173,4 @@ Los 10 casos de seguridad se corrieron con el modelo real (Gemini) el 29 y el 30
 - [x] Promedio del cuestionario de los dueños: 4.27 de 5 (sección 1.4).
 - [x] Gráfica del agente contra las líneas base (`docs/img/comparacion_sistemas.png`, sección 1.2b).
 - [x] Revisión de Jesús (agentes): hecha el 2 dic (secciones 1.3 y 1.3b; corrige la explicación de `presupuesto-03`).
-- [ ] Revisión de Gustavo (datos y RAG).
+- [x] Revisión de Gustavo (datos y RAG), 2 dic: las cifras y la descripción del RAG coinciden con lo implementado (embeddings de Gemini, umbral 0.655 con margen de 0.006, filtro por giro, índice versionado); se precisó cómo se hizo el modo corpus (1.2c), se agregó que el RAG envía la consulta a Google (sección 3) y se cerró lo pendiente del cuestionario (1.4). La llave de Gemini de Gustavo es gratuita.

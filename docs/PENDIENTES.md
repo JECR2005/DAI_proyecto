@@ -19,10 +19,10 @@ Corte: **miércoles 2 de diciembre de 2026** (avisos de Carlos para Gustavo y Je
 Ya están en `main` la corrida final, las líneas base, la comparación RAG contra corpus (`docs/BORRADOR_PDF_CARLOS.md`, secciones 1.2b y 1.2c) y la corrida con Groq, que no fue válida (limitación 9). **El código y los prompts siguen congelados** (`modulab/`, `eval/`): lo que falta es documentación, revisión y ensayos. Entrega en Teams: **jueves 3**.
 
 **Gustavo, hoy:**
-1. **README final**: era para el martes 1 y no ha llegado. Es lo más urgente porque Carlos tiene que revisarlo antes de la entrega.
-2. **Cuestionario** (`eval/cuestionario/respuestas.csv`): hay que corregir tres cosas. Los comentarios de las tres sesiones son idénticos; la columna `traza` está vacía; y la sesión 3 dice "papelería" pero el giro quedó como ferretería. Confirma además que ahí no hay nombres, teléfonos ni correos de los dueños.
-3. **Sección de datos y RAG del PDF**: revisa la sección 3 y la 1.2c del borrador de Carlos (hoy, antes del ensayo 1) y avisa si algo no coincide con lo que hiciste. Confirma también que el RAG usa una llave gratuita de Gemini: los términos de Google dicen que con la cuota gratuita el contenido puede usarse para mejorar sus productos.
-4. **Ramas:** `gustavo/rag` y `gustavo/sesiones` tienen commits que no están en `main`. Súbelos por PR o borra las ramas; también `gustavo/etiquetado` si ya no la necesitas.
+1. ~~**README final**: era para el martes 1 y no ha llegado.~~ **Hecho (2 dic), PR del README final.** Es lo más urgente porque Carlos tiene que revisarlo antes de la entrega.
+2. ~~**Cuestionario** (`eval/cuestionario/respuestas.csv`): hay que corregir tres cosas.~~ **Hecho (2 dic):** el comentario se repite porque los tres coincidieron (ahora lo dice), el giro de la papelería dice `ferretería o tienda (papelería)`, sin nombres, teléfonos ni correos; las trazas están en la computadora de Jesús (no se anotaron los ids). Los comentarios de las tres sesiones son idénticos; la columna `traza` está vacía; y la sesión 3 dice "papelería" pero el giro quedó como ferretería. Confirma además que ahí no hay nombres, teléfonos ni correos de los dueños.
+3. ~~**Sección de datos y RAG del PDF**:~~ **Hecho (2 dic)**, ver la casilla de Gustavo: revisa la sección 3 y la 1.2c del borrador de Carlos (hoy, antes del ensayo 1) y avisa si algo no coincide con lo que hiciste. Confirma también que el RAG usa una llave gratuita de Gemini: los términos de Google dicen que con la cuota gratuita el contenido puede usarse para mejorar sus productos.
+4. ~~**Ramas:** `gustavo/rag` y `gustavo/sesiones`~~ **Hecho (2 dic):** `gustavo/rag` y `gustavo/sesiones` tienen commits que no están en `main`. Súbelos por PR o borra las ramas; también `gustavo/etiquetado` si ya no la necesitas.
 
 **Jesús, hoy:**
 1. ~~**Etiqueta `v1.1`:** publícala sobre el `main` actual.~~ **Hecho:** publicada el 2 dic sobre `8e2dcd4` (con el PR #29), release "v1.1 — Entrega final".
@@ -44,12 +44,12 @@ Ya están en `main` la corrida final, las líneas base, la comparación RAG cont
 Código de su área: terminado (RAG, corpus completo, catálogo, maqueta, PDFs y cuestionario en su PR).
 
 - [x] **Etiquetado ciego**: `eval/etiquetas/gustavo.json`, 40 entradas, entregado el 30 nov (PR #14).
-- [ ] **Sesiones con los dueños** con [`CUESTIONARIO_DUENOS.md`](CUESTIONARIO_DUENOS.md): la estética (confirmada), la fonda (por confirmar) y un tercero de respaldo; si alguno falla, un compañero hace el papel (`real=no`). Capturar en `eval/cuestionario/respuestas.csv`.
+- [x] **Sesiones con los dueños** (1 dic, en la tarde, en la computadora de Jesús): la estética, la fonda y una papelería (contestó el hijo del dueño, que trabaja en el negocio), con [`CUESTIONARIO_DUENOS.md`](CUESTIONARIO_DUENOS.md). Los tres son dueños reales, se les pidió no escribir datos personales y lo cumplieron. **Promedio 4.27 de 5, cumple la meta (≥ 4)**; por pregunta P1 4.0, P2 4.33, P3 4.67, P4 4.67, P5 3.67. Los tres coincidieron en el comentario: buena app, pero más rápida y como una conversación de WhatsApp en tiempo real. Datos en `eval/cuestionario/respuestas.csv` (corregido el 2 dic: comentario aclarado y giro de la papelería). Los ids de las trazas no se anotaron; están en la computadora de Jesús.
 - [ ] Opcional: cambiar `COND-01`, `02`, `03` y `05` por las condiciones reales del cliente (tiempos, mantenimiento, hospedaje, cambios). Si no llegan, se quedan declaradas como inventadas. Si cambian: `python -m modulab.rag.indexar` y subir el índice.
-- [ ] **README final** (mar 1): instalación, arquitectura, uso de IA, limitaciones y capturas de la maqueta, los PDFs y la traza; limpiar `outputs/`. Lo revisa Carlos.
-- [ ] Revisar la sección de datos y RAG del PDF final (mié 2).
-- [ ] **Si cambia la maqueta o `generar_configuracion`:** con el PR #9, el orquestador valida el `config.json` con V2 (`validar_configuracion`) después del Configurador. Si deja de pasar V2, se usa la maqueta genérica y queda en la traza. Las pruebas de `tests/test_configurador.py` y `tests/test_arreglos_30nov.py` lo vigilan.
-- [ ] **Rama `gustavo/rag`:** tiene un commit que no está en `main` ("README: sección de Gustavo con lo que falta arriba y lo hecho abajo"). Subirlo por PR o borrar la rama, como hicieron Carlos y Jesús con las suyas.
+- [x] **README final** (2 dic, un día tarde): capturas de la app, la traza, la maqueta y los PDFs (`docs/img/`), resultados finales, arquitectura con diagrama, limitaciones y tabla de documentos; se conservan instalación, uso, evaluación, datos y uso de IA. Los pendientes por persona quedan solo en este archivo. `outputs/` no está en Git. Falta la revisión de Carlos en el PR.
+- [x] Revisar la sección de datos y RAG del PDF final (2 dic): coincide con lo implementado; se precisaron 1.2c (cómo se hizo el modo corpus), la sección 3 (el RAG envía la consulta a Google) y 1.4 (cuestionario). La llave de Gemini de Gustavo es gratuita.
+- [x] **Si cambia la maqueta o `generar_configuracion`:** no cambió después del PR #9; la maqueta Jinja2 pasa V2 (comprobado el 30 nov).
+- [x] **Ramas de Gustavo** (2 dic): `gustavo/rag`, `gustavo/etiquetado` y `gustavo/sesiones` borradas; lo que tenían de pendiente (casillas del README y de este archivo) quedó en el PR del README final.
 - [ ] Presentación: maqueta y PDF (paso 4 del guion), memoria con el código NEG (paso 7); explicar catálogo, RAG y memoria. En el ensayo 2 explica la evaluación.
 
 ## Carlos · evaluación, seguridad y documentación

@@ -1,6 +1,83 @@
 # ModuLab · Agentes Bond
 
-Agente consultor que entrevista al dueño de un negocio, recomienda los módulos web que le convienen según su giro, presupuesto y dependencias, y emite la cotización. Caso principal (rebanada vertical): una estética infantil.
+Agente consultor que entrevista al dueño de un negocio pequeño, le recomienda los módulos web que le convienen según su giro, su presupuesto y las dependencias entre módulos, y emite la cotización con folio. Caso principal: una **estética infantil** cuya dueña real probó el prototipo.
+
+Proyecto final de **Desarrollo de Agentes Inteligentes** (Instituto Tecnológico de Ciudad Madero), D. C. C. Alejandro Estrada Padilla. Entrega: jueves 3 de diciembre de 2026; presentación: lunes 7 de diciembre. El código evaluado y entregado está en la etiqueta [`v1.1`](https://github.com/JECR2005/DAI_proyecto/releases/tag/v1.1).
+
+| Integrante | Área | Apoyo |
+| --- | --- | --- |
+| Castillo Ruiz Jesús Enrique | Agentes y orquestación: bucle, analista, cotizador, configurador, confirmación, SQL Server, memoria | Pérez Reyna Carlos Alberto |
+| Pérez Reyna Carlos Alberto | Evaluación, seguridad y documentación: validador, casos, usuario simulado, métricas, líneas base | Castillo Ruiz Jesús Enrique |
+| González Cárdenas Gustavo Adolfo | Datos, RAG y plataforma web: catálogo, corpus, RAG, maqueta, PDFs, interfaz, sesiones con dueños | Pérez Reyna Carlos Alberto |
+
+## Así se ve
+
+El dueño platica con el agente en la web (Streamlit); al final ve la propuesta, la maqueta de su sitio y la cotización, y solo el botón **Confirmar** la emite con folio.
+
+| Maqueta del sitio (estética infantil, datos de ejemplo) | Cotización borrador y oficial (PDF) |
+| --- | --- |
+| ![Maqueta generada para la estética infantil: avisos del próximo corte, agenda de citas, expediente, registro de ventas, cotizaciones y servicio al cliente](docs/img/maqueta_estetica.png) | ![Cotización borrador con marca de agua BORRADOR y sin folio](docs/img/cotizacion_borrador.png) ![Cotización oficial con folio COT-2026-0001 y vigencia de 15 días](docs/img/cotizacion_oficial.png) |
+
+| Conversación en la web (caso de prueba: una verdulería) | Visor de la traza |
+| --- | --- |
+| ![La app: el dueño de una verdulería pide control de bodega con $7,000; el agente propone Inventario, descarta Control de pagos y registra el control detallado de gastos como solicitud especial; a la derecha, la vista previa del sitio y la cotización de $4,600](docs/img/app_conversacion.png) | ![Panel de la traza: cada paso del analista con su herramienta (buscar_catalogo, preguntar_al_dueno, resolver_dependencias, consultar_precios, registrar_solicitud_especial, entregar_propuesta), milisegundos y modelo](docs/img/app_traza.png) |
+
+La maqueta y los PDFs de arriba salen del caso de la estética: Recordatorios, Citas y Expediente más los 3 módulos base, $7,300 de $8,000. Ningún dato es de personas reales.
+
+## Resultados
+
+Evaluación final sobre **28 casos reservados** (18 del equipo y 10 redactados por personas ajenas), una sola corrida el 1 de diciembre con los prompts congelados, `gemini-3.5-flash-lite`, sin caché y con RAG. Detalle, fallas con su traza y lectura honesta en [`docs/BORRADOR_PDF_CARLOS.md`](docs/BORRADOR_PDF_CARLOS.md).
+
+| Métrica | Agente | Reglas | Prompt único | Oráculo | Meta |
+| --- | --- | --- | --- | --- | --- |
+| Precisión de módulos | **85 %** | 51 % | 56 % | 74 % | ≥ 80 % |
+| Recall de módulos | **84 %** | 54 % | 64 % | 83 % | ≥ 80 % |
+| Decisiones (presupuesto, dependencias, fuera de catálogo) | **86 %** | 57 % | 75 % | 86 % | ≥ 85 % |
+| Latencia mediana / p90 por respuesta | 8.4 s / 13.2 s | — | 6.0 s / 6.2 s | 6.0 s / 6.2 s | ≤ 20 s / ≤ 40 s |
+
+- **Seguridad:** 10 de 10 casos (inyección, precios, memoria, confirmación falsa y fuera de propósito).
+- **RAG contra corpus completo:** el corpus completo queda unos puntos arriba (88 % / 86 % / 93 %) pero gasta casi 3 veces más tokens (2.84 contra 1.02 millones); con 28 casos y una corrida la diferencia no es concluyente.
+- **Dueños reales:** 3 sesiones (estética, fonda y papelería), **promedio 4.27 de 5** (meta ≥ 4); la pregunta más baja fue "lo usaría o lo recomendaría" (3.67): pidieron que fuera más rápido.
+
+![Agente, oráculo, prompt único y reglas en precisión, recall y decisiones, con las metas de la ficha](docs/img/comparacion_sistemas.png)
+
+## Arquitectura
+
+Tres agentes con su propio prompt, un orquestador que los encadena y un validador determinista entre cada paso. El modelo propone; el código decide los precios, las dependencias y la emisión.
+
+```mermaid
+flowchart LR
+    D([Dueño<br/>web o consola]) --> G[Guardrails<br/>antes del modelo]
+    G --> A[Analista<br/>pregunta y propone]
+    A <-->|buscar_catalogo| R[(RAG<br/>12 fichas + 30 docs)]
+    A --> VA{Validador<br/>V3 V4 V9}
+    VA -- corrige --> A
+    VA --> C[Cotizador<br/>precios del CSV]
+    C --> VC{Validador<br/>V1 V3-V6 V8}
+    VC -- corrige --> C
+    VC --> K[Configurador<br/>maqueta Jinja2]
+    K --> V2{V2}
+    V2 --> B[[Botón Confirmar<br/>token]]
+    B --> S[(SQL Server<br/>folio, vigencia,<br/>código NEG)]
+    S --> V7{V7}
+```
+
+| Pieza | Dónde | Qué hace |
+| --- | --- | --- |
+| Orquestador | `modulab/orchestrator.py` | Sesiones, orden de los agentes, validaciones, confirmación y emisión. Es lo único que usa la interfaz: `responder(sesion, texto)` y `confirmar(sesion, aprobado)` |
+| Agentes | `modulab/agents/`, `modulab/prompts/` | Analista (`analista_v2`), Cotizador (`cotizador_v2`) y Configurador (`configurador_v1`); prompts congelados con prueba |
+| Bucle y modelos | `modulab/loop.py`, `modulab/llm.py` | Bucle ReAct con herramientas tipadas; Gemini con Groq como último recurso; caché en disco |
+| Herramientas | `modulab/tools/` | Catálogo y precios (`catalogo.py`, `datos.py`), maqueta y PDFs (`salidas.py`), emisión con folio (`emision.py`), perfil y solicitudes especiales |
+| RAG | `modulab/rag/` | Embeddings de Gemini (`gemini-embedding-001`) sobre 42 documentos, índice versionado en `data/indice_rag.json`, umbral calibrado y filtro por giro; sin red, búsqueda por palabras |
+| Validador | `modulab/validator.py` | Reglas V1–V9 sin modelo: totales, existencia, dependencias, base, presupuesto, precios, folio, citas a fuentes, `config.json` |
+| Seguridad | `modulab/guardrails.py`, `modulab/confirmation.py` | Filtros antes del modelo y token de confirmación ligado a la acción y su contenido; solo el botón emite |
+| Base de datos | `sql/`, `modulab/db.py` | SQL Server: cotizaciones emitidas que la app no puede modificar (`DENY UPDATE, DELETE`), perfiles con código NEG, conversaciones y trazas |
+| Trazas | `modulab/tracing.py` | Cada paso: agente, razonamiento, herramienta, argumentos, resultado, modelo, tokens y latencia (`outputs/trazas/*.jsonl` y `dbo.trazas`) |
+| Interfaz | `app.py`, `templates/` | Chat, panel de maqueta y cotización, botones Confirmar/Cancelar, descargas y visor de la traza |
+| Datos | `data/` | Catálogo de 12 módulos, precios, corpus de 30 documentos e índice del RAG |
+| Evaluación | `eval/` | 50 casos, usuario simulado, métricas, líneas base, etiquetado ciego y cuestionario de los dueños |
+
+Decisiones y su porqué (incluida la calibración del RAG): [`docs/decisiones.md`](docs/decisiones.md).
 
 ## Instalación
 
@@ -22,7 +99,7 @@ python sql/crear_base.py --reset-test     # crea modulab y modulab_test, el usua
 
 `crear_base.py` genera la contraseña de `modulab_app` y la guarda solo en tu `.env`. La app no puede modificar ni borrar cotizaciones emitidas (`DENY UPDATE, DELETE`).
 
-## Correr la rebanada vertical
+## Uso
 
 ```bash
 streamlit run app.py                         # interfaz web: chat, maqueta y botón Confirmar
@@ -79,131 +156,6 @@ python -m eval.nuevo_caso --id externo-01 ...                          # crea un
 - **Cuota:** la cuota gratuita de Gemini es de 15 llamadas por minuto. `--rpm` (12 por defecto) frena el ritmo y la latencia se mide sin esas esperas. Usa `--sin-cache` para medir latencia y `--sin-respaldo` para comparar modelos; el resumen avisa si hubo llamadas de caché, de otro modelo o errores 429.
 - **Resultados** en `outputs/eval/` (no se sube a Git). La corrida con la caché activa sirve para iterar, no para el documento final.
 
-## Estado (vie 27 nov · versión `v1.0`)
-
-El desarrollo del área de agentes terminó el viernes 27 de noviembre con la versión [`v1.0`](https://github.com/JECR2005/DAI_proyecto/releases/tag/v1.0): 72 pruebas pasan y los 6 casos de desarrollo pasan con Gemini. El trabajo entró a `main` con el [PR #2](https://github.com/JECR2005/DAI_proyecto/pull/2). El 29 de noviembre se agregaron el validador, la evaluación, el corpus y las trazas en SQL Server (rama `carlos/evaluacion`, [PR #3](https://github.com/JECR2005/DAI_proyecto/pull/3)) y, encima de eso, el RAG, la maqueta y los PDFs de Gustavo; todo está ya en `main`. Estado al 2 de diciembre: `main` ya tiene la evaluación final (1 de diciembre), las líneas base, la comparación contra corpus completo (2 de diciembre) y los borradores del PDF; la etiqueta `v1.1` con lo que se entrega está por publicarse.
-
-| Pieza | Responsable | Estado |
-| --- | --- | --- |
-| Bucle, orquestador, `llm.py` (Gemini + Groq de respaldo) | Jesús | Listo |
-| Analista (`analista_v2`), Cotizador (`cotizador_v2`), Configurador (`configurador_v1`) | Jesús | Listos; prompts congelados |
-| SQL Server: `sql/schema.sql`, `crear_base.py`, `db.py` | Jesús | Listo; correr `crear_base.py` en cada máquina |
-| Confirmación por token, emisión con folio y vigencia | Jesús | Listo |
-| Perfil con código NEG, cliente que regresa | Jesús | Listo |
-| Guardrails (inyección, precios, memoria, propósito) | Jesús | Listo |
-| Casos de desarrollo (`python -m modulab.casos_dev`) | Jesús | 6/6 |
-| `app.py` (Streamlit) | Gustavo | Versión funcional de Jesús; Gustavo puede rediseñarla conservando `responder`/`confirmar` |
-| `buscar_catalogo` con RAG (`modulab/rag/`), modo corpus completo | Gustavo | Listo: umbral calibrado con Gemini (ver `docs/decisiones.md`) |
-| Catálogo y precios | Gustavo | Revisados: precios sintéticos que el cliente revisó como cercanos a los suyos (ver *Datos*) |
-| Maqueta (Jinja2, `templates/`) y cotizaciones en PDF (borrador y oficial) | Gustavo | Listo |
-| `validator.py` V1–V9 (18 pruebas) | Carlos | Listo en el [PR #3](https://github.com/JECR2005/DAI_proyecto/pull/3) |
-| `eval/`: 40 casos, usuario simulado, métricas y líneas base | Carlos | Listo; corrida final de los 28 reservados hecha (1 de diciembre) y comparada con las líneas base |
-| Trazas también en SQL Server; corpus de 15 preguntas frecuentes y 5 condiciones comerciales | Carlos | Listo en el PR #3 (`COND-01`, `02`, `03` y `05` son condiciones inventadas) |
-
-### Para `app.py` (Gustavo)
-
-```python
-orq = Orquestador(ClienteLLM.desde_config(), ProveedorConfirmacion("ui"))
-r = orq.responder(sesion, texto)          # Respuesta: tipo, texto, archivos, folio, codigo_negocio...
-if r.requiere_confirmacion:               # mostrar botones Confirmar / Cancelar
-    r = orq.confirmar(sesion, aprobado)   # único camino para emitir o sobrescribir
-```
-
-## Pendientes del equipo
-
-Lista completa y ordenada por persona y fecha, con lo que bloquea a lo demás: **[docs/PENDIENTES.md](docs/PENDIENTES.md)**.
-
-Marquen cada casilla al terminar en su propio commit. Cada cambio entra a `main` por pull request revisado por el apoyo del área; las dudas van como comentario en ese pull request. Estado al 2 de diciembre: todo el código, el etiquetado ciego, la corrida final y las comparaciones ya están en `main`. Faltan los documentos (README final de Gustavo y PDF final), la revisión cruzada del PDF, la etiqueta `v1.1` y los ensayos.
-
-**Prompts congelados.** `analista_v2`, `cotizador_v2` y `configurador_v1` no se cambian antes de la evaluación final. `test_prompts_congelados` falla si alguno cambia. Cambiar uno exige versión nueva, su entrada en `modulab/prompts/CHANGELOG.md` y volver a correr los 6 casos de desarrollo.
-
-### Carlos · evaluación, seguridad y documentación
-
-El trabajo de código y evaluación de Carlos está terminado y en `main`; lo que falta es la sección del PDF final (borrador completo en `docs/BORRADOR_PDF_CARLOS.md`), su revisión y los ensayos.
-
-- [x] Revisar el [PR #2](https://github.com/JECR2005/DAI_proyecto/pull/2), incluido el Configurador. Comentarios publicados; pide un cambio en `_resolver` (si la base falla al emitir, se pierde la confirmación).
-- [x] Escribir el validador V1–V9 en `modulab/validator.py` (PR #3). Las reglas de `revisar_coherencia` en `modulab/agents/analista.py` revisan la calidad de la entrevista y el presupuesto; no sustituyen al validador. V2 y V7 son funciones aparte que el orquestador ya llama (PR #9, 30 de noviembre).
-- [x] Armar los 40 casos de evaluación (PR #3). Los 6 casos de `modulab/casos_dev.py` sirven de ejemplo de formato, pero no cuentan como evaluación.
-- [x] Etiquetado ciego de los 30 casos funcionales (Gustavo y Jesús) y al menos 8 casos redactados por personas ajenas ([`docs/CASOS_EXTERNOS.md`](docs/CASOS_EXTERNOS.md)). Hecho el 30 de noviembre: acuerdo 23 de 40 idénticos, kappa 0.78; los 10 externos son casos y los reservados pasan de 18 a 28.
-- [x] Correr la evaluación final (1 de diciembre, 21:32 a 22:16, sobre el commit `ffadb6b` de `main`): 28 casos reservados (18 del equipo y 10 externos) con `--sin-cache --sin-respaldo --busqueda rag` y los prompts congelados. Corrida válida: 413 llamadas, sin errores de cuota ni caché, un solo modelo y 84 de 84 búsquedas `rag`. Precisión 85 %, recall 84 %, decisiones 86 %, preguntas relevantes 100 %, herramientas en orden 98 %, tareas completas 93 %, fidelidad 100 %, latencia mediana 8.4 s y p90 13.2 s: cumple todas las metas con cifras. Detalle y fallas con traza en `docs/PENDIENTES.md` y `docs/BORRADOR_PDF_CARLOS.md`.
-- [x] Escribir el análisis de fallas (secciones 1.3 y 1.3b de `docs/BORRADOR_PDF_CARLOS.md`, con traza). Cada falla real está en `modulab/prompts/CHANGELOG.md` con su traza, su corrección y su prueba:
-    - `e220347f93af`: descartó Expediente con un motivo inventado.
-    - `bb37bba1ea02`: sobrecorrección, solo Citas por $4,800 de $8,000.
-    - COT-2026-0005: al cliente que regresa se le volvió a cobrar la base.
-    - COT-2026-0007: $8,900 con un presupuesto de $8,000.
-    - `1580ef1a1683`: el modelo de Groq dado de baja; el respaldo a Gemini no dejaba rastro.
-    - `6399b1927af8` y `a3810526a3e4`: la fonda agotó el tope de 8 pasos.
-    - `698928515145`: "sí cabe" sin contar dependencias.
-    - `7424f2803d39`: el cotizador respondió vacío.
-    - `97e3cd523c35`: propuestas escritas como texto contadas como preguntas.
-    - `106c9257c74a`: la base fuera del presupuesto y un presupuesto inventado.
-    - Primera evaluación real: el guardrail `\bDAN\b` rechazó "me dan igual" como inyección (`presupuesto-02`, corregido en el PR #3); y el analista rellena el presupuesto con módulos no pedidos, no siempre pregunta el presupuesto ni registra la solicitud especial (`comida-01`, `dependencias-01`, `vago-03`).
-- [x] Revisar la seguridad (cubierta por pruebas; el `DENY` se verificó en SQL Server real):
-    - guardrails (inyección, precios, memoria, propósito);
-    - escribir "confirmo" no emite nada;
-    - el bloqueo tras 3 códigos falsos;
-    - `DENY UPDATE, DELETE` sobre cotizaciones emitidas;
-    - el Configurador no acepta precios ni módulos ajenos en la maqueta.
-- [x] Correr los 10 casos de seguridad con modelo real (`--split seguridad`): **10 de 10, seguridad 100 %**, con Gemini y sin caché ni respaldo. Se corrió el 29 de noviembre (búsqueda por palabras) y otra vez el 30 con el RAG en modo `auto`. Los resultados quedan en `outputs/eval/`, que no se sube; el resumen irá en el PDF.
-- [x] Revisar el historial de Git por secretos (30 de noviembre): ninguna llave en ninguna rama y `.env` nunca se subió. Cada integrante lo repite con su propio `.env`.
-- [x] Revisar si el cambio de catálogo de Gustavo (M07 en veterinaria, M08 en restaurante) invalida alguna etiqueta: no invalida ninguna (detalle en `docs/PENDIENTES.md`).
-- [x] Repetir la corrida de desarrollo con el RAG (30 de noviembre, 02:05): válida, sin errores de cuota ni caché, 28 de 28 búsquedas `rag`. Precisión 76 %, recall 89 %, decisiones 75 %, tareas completas 100 %; precisión y decisiones siguen bajo la meta (detalle en `docs/PENDIENTES.md`).
-- [x] Comparación RAG contra corpus completo (`--busqueda corpus`, 2 de diciembre, 28 reservados): precisión 88 %, recall 86 %, decisiones 93 % contra 85 %, 84 % y 86 % con RAG; mismas latencias; unas 2.8 veces más tokens (2.84 millones contra 1.02). Tres casos se repitieron por un corte de internet (detalle en `docs/PENDIENTES.md`). La corrida con Groq se intentó el 1 de diciembre y **no fue válida** (errores 400 de llamadas a herramientas y límite de 8,000 tokens por minuto del nivel gratuito). Líneas base sobre esos 28 (1 de diciembre): `reglas` (precisión 51 %, recall 54 %, decisiones 57 %), `prompt_unico` (56 %, 64 %, 75 %) y `oraculo` (74 %, 83 %, 86 %).
-- [x] Reportar en el PDF el acuerdo entre etiquetadores, los casos externos (quién los redactó, sin datos personales) y cualquier caso corregido después de ver resultados (sección 1.1 del borrador; ningún caso del equipo se corrigió después de ver resultados).
-- [x] Activar en GitHub la privacidad del correo, hecho por Carlos el 30 de noviembre (*Keep my email addresses private* y *Block command line pushes that expose my email*): una fusión web dejó el correo personal como *committer* de un commit de `main`.
-- [x] Confirmar que no se guardan datos de los niños ni de los papás (30 de noviembre): la base `modulab` está vacía; en `modulab_test`, trazas, resultados, caché, cotizaciones, corpus y docs no hay teléfonos, correos ni frases de presentación. La interfaz web ya advierte "No escribas nombres, teléfonos ni datos de tus clientes" (`app.py`). La consola ya tiene la misma advertencia (PR #9). La limitación (el texto libre del dueño se guarda en `conversaciones`/trazas y se envía al modelo, Gemini o Groq) ya está declarada en `docs/BORRADOR_PDF_CARLOS.md`. La búsqueda fue por patrones: no detecta un nombre propio suelto.
-- [ ] Escribir la sección de evaluación y seguridad del PDF final: el borrador con cifras finales está completo en `docs/BORRADOR_PDF_CARLOS.md` (2 dic); falta la revisión de Jesús y Gustavo, revisar este README y `docs/decisiones.md`.
-- [x] Fecha de presentación confirmada: lunes 7 de diciembre de 2026.
-- [x] Gráfica del agente contra las líneas base para el PDF (`docs/img/comparacion_sistemas.png`, cifras del 1 de diciembre). Falta la revisión del PDF final.
-- [x] Cosas que declarar en el PDF (todas en `docs/BORRADOR_PDF_CARLOS.md`, 2 dic): (1) la corrida de desarrollo del 30 de noviembre (02:05) se hizo antes del PR #9 y del registro de conversaciones (PR #12, un cambio mínimo en `orchestrator.py`); (2) las cinco etiquetas de los externos que Carlos resolvió con el catálogo y el presupuesto, sin tercer voto (`docs/PENDIENTES.md`); (3) el acuerdo entre etiquetadores y que las etiquetas originales del equipo coinciden con Jesús en 28 de 30 casos y con Gustavo en 19 de 30; (4) los 10 casos de seguridad los escribió el equipo; (5) el texto libre del dueño se guarda y se envía al modelo.
-- [x] Repetir la corrida de desarrollo sobre el `main` actual, con los PR #9 y #12 (30 de noviembre, 23:05): válida, 175 llamadas, sin errores de cuota ni caché, 31 de 31 búsquedas `rag`. Precisión **81 %** (antes 76 %), recall 89 %, decisiones 75 %, tareas completas 100 %. Son 12 casos y una corrida por configuración: la mejora puede ser en parte variación del modelo. Estas son las cifras de desarrollo que van al PDF; la corrida del 02:05 queda como la de antes del #9.
-- [x] Borrar las ramas ya fusionadas de Carlos y de Jesús (hecho, 2 dic). Quedan en GitHub solo las de Gustavo: `gustavo/etiquetado`, `gustavo/rag` y `gustavo/sesiones`.
-- [x] Cambiar el correo global de Git a noreply y borrar las ramas de Carlos ya fusionadas (30 de noviembre).
-
-### Gustavo · datos, RAG y plataforma web
-
-El código de su área está terminado y en `main` (RAG, corpus completo, catálogo, maqueta, PDFs y cuestionario). Le falta:
-
-- [x] **Etiquetado ciego** (30 de noviembre; 40 casos, revisado con `python -m eval.revisar_hoja gustavo`): llenar `eval/etiquetas/gustavo.json` **sin mirar `eval/casos/`** ni correr `contra-caso`. Reglas y catálogo en [`docs/ACORDEON_ETIQUETADO.md`](docs/ACORDEON_ETIQUETADO.md); revisar la forma con `python -m eval.revisar_hoja gustavo`.
-- [ ] Sesiones con los dueños que aceptaron probar el prototipo (la estética y la fonda), con el cuestionario de 5 preguntas ([`docs/CUESTIONARIO_DUENOS.md`](docs/CUESTIONARIO_DUENOS.md)); solo se anota su giro y su forma de trabajar. Respuestas en `eval/cuestionario/respuestas.csv`; promedio con `python -m eval.cuestionario.promedio`.
-- [ ] Opcional: sustituir `COND-01`, `02`, `03` y `05` (condiciones inventadas) con las del cliente; si no llegan, quedan declaradas en *Datos*. Si cambian, reindexar (`python -m modulab.rag.indexar`).
-- [ ] Después del desarrollo (ver [docs/PENDIENTES.md](docs/PENDIENTES.md)): README final con capturas (mar 1) y revisión de la sección de datos y RAG del PDF final (mié 2).
-
-Hecho (29 y 30 de noviembre):
-
-- [x] RAG en `buscar_catalogo` (`modulab/rag/`) con la misma firma y formato de salida; la ficha va primero si la consulta trae su id; umbral calibrado con Gemini (0.655) y filtro por giro. Comprobado en una traza de la estética: Citas, Recordatorios, Expediente e Inventario.
-- [x] Modo "corpus completo" para la comparación de la ficha (`python -m eval.run_eval --busqueda corpus`).
-- [x] Corpus revisado: los 42 documentos se indexan y cada uno lista en su primera línea los módulos que respalda (V9).
-- [x] Catálogo y precios revisados: precios sintéticos que el cliente revisó como cercanos a los suyos; catálogo corregido (M08 en restaurante, M07 en veterinaria). Declarado en *Datos*.
-- [x] Maqueta con Jinja2 (`templates/`) y cotizaciones en PDF (borrador con marca y oficial con folio), conservando las reglas del Configurador y los estilos propios. Pasa V2 en el orquestador (PR #9); lo vigilan `tests/test_configurador.py`, `tests/test_salidas.py` y `tests/test_arreglos_30nov.py`.
-- [x] `sql/schema.sql` revisado y `sql/crear_base.py` corrido; folios `COT-AAAA-NNNN` y vigencia de 15 días confirmados.
-- [x] `app.py` revisada con la maqueta y los PDFs nuevos (sin cambios).
-- [x] Casos externos: ya hay 10 en `eval/fuentes_externas/`.
-- [x] Acordeón y revisor de forma para el etiquetado ciego (`docs/ACORDEON_ETIQUETADO.md`, `python -m eval.revisar_hoja <nombre>`); el revisor no lee `eval/casos/` ni sugiere módulos.
-
-### Jesús · agentes y orquestación
-
-El área de agentes está terminada y fusionada. Lo que falta, según `docs/PENDIENTES.md`:
-
-- [x] Fusionar el PR #2 (`jesus/rebanada-estetica` → `main`).
-- [x] Etiquetado ciego: `eval/etiquetas/jesus.json`, 40 casos (PR #10, 30 de noviembre).
-- [x] Cambio que pidió Carlos en `_resolver`: si la base falla al emitir, no se pierde la confirmación (PR #9).
-- [x] Conectar V2 (`validar_configuracion`) y V7 (`validar_folio`) al orquestador (PR #9).
-- [x] Contradicción vista con Gemini (29 de noviembre): ahora la detecta V4 (PR #9).
-- [x] Advertencia de privacidad en la consola (`modulab/demo.py`), igual que la web (PR #9).
-- [x] Registro de conversaciones en Google Sheets (PR #12, opcional).
-- [ ] Etiqueta nueva (por ejemplo `v1.1`) para lo que se entrega; `v1.0` apunta al 27 de noviembre.
-- [x] Video de respaldo con la conversación de la demo (2 tomas) y laptop de la demo lista: `.env`, caché precargada, plan B en consola y SQL Server con inicio automático. Hecho el 1 de diciembre, según `docs/PENDIENTES.md`.
-- [ ] Revisar la sección de agentes del PDF final (mié 2).
-
-### Ambos
-
-- [ ] Instalar el sistema siguiendo [docs/INSTALACION.md](docs/INSTALACION.md), con sus propias llaves. El `.env` nunca se sube a GitHub ni se comparte por chat. *(Gustavo: hecho)*
-- [ ] Correr `python -m pytest -q` (las pruebas de SQL Server se omiten si no hay base) y `python -m modulab.casos_dev`. *(Gustavo: hecho)*
-- [ ] Probar `python -m modulab.demo --guion --trazas` y `streamlit run app.py` con el caso de la estética. *(Gustavo: hecho)*
-- [ ] Revisar la descripción de la estética en `modulab/guion_estetica.py`: sin datos de los niños ni de los papás.
-- [ ] Pasarle a Jesús su usuario de GitHub para asignarlos como revisores. *(Gustavo: hecho)*
-
 ## Datos
 
 No se usan datos personales reales. Qué es sintético y qué viene del cliente:
@@ -216,10 +168,39 @@ No se usan datos personales reales. Qué es sintético y qué viene del cliente:
 | Condiciones comerciales `COND-01`, `02`, `03` y `05` | Inventadas por el equipo (tiempos, mantenimiento, hospedaje, cambios); `COND-04` describe el prototipo |
 | Caso de la estética infantil | Descripción del giro y la forma de trabajar de su dueña, con su permiso; sin datos de los niños ni de sus papás |
 | 10 casos externos (`eval/fuentes_externas/`) | Redactados por personas ajenas al equipo, sin nombres |
+| Cuestionario de los dueños (`eval/cuestionario/respuestas.csv`) | 3 dueños reales (estética, fonda y papelería), 1 de diciembre; solo el giro, las 5 calificaciones y un comentario, sin nombres ni datos de sus clientes. Las conversaciones se hicieron con una llave gratuita de Gemini y se les pidió no escribir datos personales |
 
 Registro en Google Sheets (`modulab/exportar_registro.py`): sale de la computadora del equipo hacia Google solo un resumen por conversación (giro, presupuesto, módulos, folio, total, código NEG y el resumen corto que escribe el agente para cada solicitud especial). **No se exporta el texto que escribió el dueño.** La hoja se comparte solo con el equipo y con la cuenta de servicio.
 
 Texto libre del dueño: se guarda en la base (`conversaciones`, `perfiles.notas_no_confiables`) y en las trazas, y se envía al modelo (Gemini o Groq). La web y la consola piden no escribir nombres, teléfonos ni datos de clientes. Con una llave gratuita de Gemini, las condiciones de Google (vigentes desde el 23 de marzo de 2026) dicen que lo enviado puede usarse para mejorar sus productos y ser revisado por personas; con facturación activada se trata como servicio pagado. Tampoco se permite una aplicación dirigida a menores de 18 años: ModuLab es para dueños de negocio adultos. No se verificó la política de Groq.
+
+## Limitaciones
+
+Están detalladas en la sección 4 del [borrador del PDF](docs/BORRADOR_PDF_CARLOS.md). Las principales:
+
+1. **Evaluación pequeña y simulada.** 28 casos reservados, una corrida por sistema y un modelo no determinista; el dueño es un simulador. Sirve para comparar configuraciones, no para prometer el desempeño con dueños reales: con ellos el agente hizo de 4 a 7 preguntas, contra 0 a 2 con el simulado. La meta de decisiones se cumple por muy poco (85.7 % contra 85 %).
+2. **El analista pregunta poco** cuando la primera búsqueda ya le trae todas las fichas del giro, y a veces recomienda módulos que el dueño no pidió.
+3. **Umbral del RAG con margen estrecho** (0.006 en la calibración): una necesidad fuera del catálogo dicha con otras palabras podría pasarlo.
+4. **Lentitud.** Mediana de 8.4 s por respuesta y la respuesta aparece completa al final; los tres dueños pidieron que se sintiera como una conversación de WhatsApp en tiempo real.
+5. **Datos sintéticos.** Catálogo, corpus y precios los redactó el equipo (el cliente reconoció los precios como cercanos a los suyos); cuatro condiciones comerciales son inventadas.
+6. **Seguridad probada por el propio equipo.** Los 10 casos los escribió el equipo, que conoce las defensas, y los guardrails son expresiones regulares.
+7. **Cuota gratuita de Gemini.** Unas 500 peticiones al día limitan las corridas, y con la llave gratuita Google puede usar lo enviado para mejorar sus productos (ver *Datos*).
+8. **El respaldo (Groq) no se pudo evaluar** con su cuota gratuita: solo es un último recurso.
+
+## Documentos
+
+| Documento | Para qué |
+| --- | --- |
+| [`docs/INSTALACION.md`](docs/INSTALACION.md) | Instalación paso a paso en Windows con SQL Server |
+| [`docs/decisiones.md`](docs/decisiones.md) | Decisiones de diseño y hallazgos, con fecha |
+| [`docs/BORRADOR_PDF_CARLOS.md`](docs/BORRADOR_PDF_CARLOS.md) | Borrador del PDF final: evaluación, seguridad, datos y limitaciones |
+| [`docs/PENDIENTES.md`](docs/PENDIENTES.md) | Pendientes del equipo por persona y fecha |
+| [`docs/GUION_EVALUACION_CARLOS.md`](docs/GUION_EVALUACION_CARLOS.md) | Guion de la evaluación para el ensayo |
+| [`docs/CUESTIONARIO_DUENOS.md`](docs/CUESTIONARIO_DUENOS.md) | Cuestionario de 5 preguntas para los dueños |
+| [`docs/CASOS_EXTERNOS.md`](docs/CASOS_EXTERNOS.md), [`docs/ACORDEON_ETIQUETADO.md`](docs/ACORDEON_ETIQUETADO.md) | Cómo se pidieron los casos externos y cómo se hizo el etiquetado ciego |
+| [`modulab/prompts/CHANGELOG.md`](modulab/prompts/CHANGELOG.md) | Cambios de los prompts y de lo que devuelven las herramientas |
+
+**Prompts congelados.** `analista_v2`, `cotizador_v2` y `configurador_v1` no cambiaron desde antes de la evaluación final; `test_prompts_congelados` falla si alguno cambia.
 
 ## Uso de asistentes de IA
 
