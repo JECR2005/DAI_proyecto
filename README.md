@@ -178,7 +178,7 @@ Texto libre del dueño: se guarda en la base (`conversaciones`, `perfiles.notas_
 
 Están detalladas en la sección 4 del [borrador del PDF](docs/BORRADOR_PDF_CARLOS.md). Las principales:
 
-1. **Evaluación pequeña y simulada.** 28 casos reservados, una corrida por sistema y un modelo no determinista; el dueño es un simulador. Sirve para comparar configuraciones, no para prometer el desempeño con dueños reales: con ellos el agente hizo de 4 a 7 preguntas, contra 0 a 2 con el simulado. La meta de decisiones se cumple por muy poco (85.7 % contra 85 %).
+1. **Evaluación pequeña y simulada.** 28 casos reservados, una corrida por sistema y un modelo no determinista; el dueño es un simulador. Sirve para comparar configuraciones, no para prometer el desempeño con dueños reales: con ellos el agente hizo de 4 a 7 preguntas; con el simulado, 27 de los 28 casos reservados hicieron de 0 a 2 (uno hizo 6; promedio 0.7). La meta de decisiones se cumple por muy poco (85.7 % contra 85 %).
 2. **El analista pregunta poco** cuando la primera búsqueda ya le trae todas las fichas del giro, y a veces recomienda módulos que el dueño no pidió.
 3. **Umbral del RAG con margen estrecho** (0.006 en la calibración): una necesidad fuera del catálogo dicha con otras palabras podría pasarlo.
 4. **Lentitud.** Mediana de 8.4 s por respuesta y la respuesta aparece completa al final; los tres dueños pidieron que se sintiera como una conversación de WhatsApp en tiempo real.

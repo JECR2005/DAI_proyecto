@@ -14,20 +14,20 @@ Corte: **miércoles 2 de diciembre de 2026** (avisos de Carlos para Gustavo y Je
 | Sáb 5 – dom 6 dic | Holgura y ensayo final con la laptop de la demo |
 | **Lun 7 dic** | **Presentación del proyecto (fecha confirmada por el maestro)** |
 
-## Avisos de Carlos (mié 2 dic) para Gustavo y Jesús
+## Avisos de Carlos (mié 2 dic) para Gustavo y Jesús: cerrados
 
-Ya están en `main` la corrida final, las líneas base, la comparación RAG contra corpus (`docs/BORRADOR_PDF_CARLOS.md`, secciones 1.2b y 1.2c) y la corrida con Groq, que no fue válida (limitación 9). **El código y los prompts siguen congelados** (`modulab/`, `eval/`): lo que falta es documentación, revisión y ensayos. Entrega en Teams: **jueves 3**.
+Los avisos del 2 de diciembre se cumplieron ese mismo día y se verificaron (Carlos, 2 dic). **El código y los prompts siguen congelados** (`modulab/`, `eval/`): lo que falta es documentación, revisión y ensayos. Entrega en Teams: **jueves 3**.
 
-**Gustavo, hoy:**
-1. ~~**README final**: era para el martes 1 y no ha llegado.~~ **Hecho (2 dic), PR del README final.** Es lo más urgente porque Carlos tiene que revisarlo antes de la entrega.
-2. ~~**Cuestionario** (`eval/cuestionario/respuestas.csv`): hay que corregir tres cosas.~~ **Hecho (2 dic):** el comentario se repite porque los tres coincidieron (ahora lo dice), el giro de la papelería dice `ferretería o tienda (papelería)`, sin nombres, teléfonos ni correos; las trazas están en la computadora de Jesús (no se anotaron los ids). Los comentarios de las tres sesiones son idénticos; la columna `traza` está vacía; y la sesión 3 dice "papelería" pero el giro quedó como ferretería. Confirma además que ahí no hay nombres, teléfonos ni correos de los dueños.
-3. ~~**Sección de datos y RAG del PDF**:~~ **Hecho (2 dic)**, ver la casilla de Gustavo: revisa la sección 3 y la 1.2c del borrador de Carlos (hoy, antes del ensayo 1) y avisa si algo no coincide con lo que hiciste. Confirma también que el RAG usa una llave gratuita de Gemini: los términos de Google dicen que con la cuota gratuita el contenido puede usarse para mejorar sus productos.
-4. ~~**Ramas:** `gustavo/rag` y `gustavo/sesiones`~~ **Hecho (2 dic):** `gustavo/rag` y `gustavo/sesiones` tienen commits que no están en `main`. Súbelos por PR o borra las ramas; también `gustavo/etiquetado` si ya no la necesitas.
+**Gustavo (PR del README final, #31):**
+- [x] README final con capturas, resultados, arquitectura y limitaciones.
+- [x] Cuestionario: el giro de la papelería dice `ferretería o tienda (papelería)`; el comentario se repite porque los tres dueños coincidieron y ahora lo dice; sin nombres, teléfonos ni correos. La columna `traza` queda vacía: las sesiones se hicieron en la computadora de Jesús y no se anotaron los ids.
+- [x] Sección de datos y RAG del PDF revisada (agregó que el RAG envía la consulta a Google). La llave de Gemini es gratuita.
+- [x] Ramas `gustavo/rag`, `gustavo/sesiones` y `gustavo/etiquetado` borradas; lo que tenían quedó en el PR del README final.
 
-**Jesús, hoy:**
-1. ~~**Etiqueta `v1.1`:** publícala sobre el `main` actual.~~ **Hecho:** publicada el 2 dic sobre `8e2dcd4` (con el PR #29), release "v1.1 — Entrega final".
-2. **Hecho (PR #29):** ~~**Sección de agentes del PDF:**~~ revisa las secciones 1.3 y 1.3b del borrador de Carlos (fallas con su traza y tu causa) y confirma que la explicación es correcta. Mira en especial `presupuesto-03`: el validador rechazó la cotización y aun así el agente la emitió después de los reintentos. Está declarado como límite de diseño y no se cambió.
-3. **Hecho (PR #29, último recurso):** ~~**Modelo de respaldo:**~~ Groq (`openai/gpt-oss-120b`) no se pudo evaluar con la cuota gratuita (errores 400 de llamadas a herramientas y límite de 8,000 tokens por minuto). Decide si en la demo se menciona solo como último recurso; la laptop ya tiene la llave.
+**Jesús (PR #29 y #30):**
+- [x] Etiqueta `v1.1` publicada el 2 dic sobre `8e2dcd4` (con el PR #29; no incluye el README final ni el cuestionario corregido, que son solo documentación), release "v1.1 — Entrega final".
+- [x] Sección de agentes del PDF revisada: 1.3 correcta; en 1.3b se corrigió `presupuesto-03` (fue la revisión de coherencia del analista, que no bloquea, no el validador V1–V9).
+- [x] Groq en la demo: se presenta solo como último recurso, no evaluado (limitación 9).
 
 **Todos:** ensayo 1 hoy (mié 2), ensayo 2 con roles cruzados el viernes 4, presentación el **lunes 7**. Marquen sus casillas en su propio commit.
 
