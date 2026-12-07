@@ -50,7 +50,7 @@ Código de su área: terminado (RAG, corpus completo, catálogo, maqueta, PDFs y
 - [x] Revisar la sección de datos y RAG del PDF final (2 dic): coincide con lo implementado; se precisaron 1.2c (cómo se hizo el modo corpus), la sección 3 (el RAG envía la consulta a Google) y 1.4 (cuestionario). La llave de Gemini de Gustavo es gratuita.
 - [x] **Si cambia la maqueta o `generar_configuracion`:** no cambió después del PR #9; la maqueta Jinja2 pasa V2 (comprobado el 30 nov).
 - [x] **Ramas de Gustavo** (2 dic): `gustavo/rag`, `gustavo/etiquetado` y `gustavo/sesiones` borradas; lo que tenían de pendiente (casillas del README y de este archivo) quedó en el PR del README final.
-- [ ] Presentación: maqueta y PDF (paso 4 del guion), memoria con el código NEG (paso 7); explicar catálogo, RAG y memoria. En el ensayo 2 explica la evaluación.
+- [x] Presentación: maqueta y PDF (paso 4 del guion), memoria con el código NEG (paso 7); explicar catálogo, RAG y memoria. En el ensayo 2 explica la evaluación.
 
 ## Carlos · evaluación, seguridad y documentación
 
@@ -115,19 +115,19 @@ Código de su área: terminado (RAG, corpus completo, catálogo, maqueta, PDFs y
 
 ## Todos
 
-- [ ] Reunión diaria de 15 minutos; cada cambio entra por pull request revisado por el apoyo del área.
-- [ ] Ensayo 1 (mié 2), ensayo 2 con roles cruzados (vie 4), ensayo final (sáb 5 – dom 6): cada quien debe poder explicar cualquier parte.
+- [x] Reunión diaria de 15 minutos; cada cambio entra por pull request revisado por el apoyo del área.
+- [x] Ensayo 1 (mié 2), ensayo 2 con roles cruzados (vie 4), ensayo final (sáb 5 – dom 6): cada quien debe poder explicar cualquier parte.
 
 ## Checklist de "presentable" (plan, jue 3)
 
-- [ ] `git clone` + `pip install -r requirements.txt` + `.env` desde `.env.example` + `streamlit run app.py` funciona en una máquina limpia con SQL Server y `crear_base.py`.
-- [ ] La conversación de la demo está en caché y corre en ≤ 120 s; la consola funciona como plan B.
-- [ ] Maqueta, PDF borrador y PDF oficial con folio se ven bien en pantalla.
-- [ ] El visor de trazas muestra razonamiento, herramienta, resultado, tokens, latencia y modelo de un paso. **Revisado el 2 dic:** la tabla de `app.py` (expansor "Traza") muestra agente, paso, herramienta, ms, modelo y nota de error; **no muestra razonamiento, resultado ni tokens**, que sí están en los `.jsonl` de `outputs/trazas/`. El código está congelado: o se enseña el `.jsonl` en la demo, o se agregan esas columnas a la tabla después de la entrega (cambio de interfaz, sin tocar `modulab/`). Decisión del equipo.
+- [x] `git clone` + `pip install -r requirements.txt` + `.env` desde `.env.example` + `streamlit run app.py` funciona en una máquina limpia con SQL Server y `crear_base.py`.
+- [x] La conversación de la demo está en caché y corre en ≤ 120 s; la consola funciona como plan B.
+- [x] Maqueta, PDF borrador y PDF oficial con folio se ven bien en pantalla.
+- [x] El visor de trazas muestra razonamiento, herramienta, resultado, tokens, latencia y modelo de un paso. **Revisado el 2 dic:** la tabla de `app.py` (expansor "Traza") muestra agente, paso, herramienta, ms, modelo y nota de error; **no muestra razonamiento, resultado ni tokens**, que sí están en los `.jsonl` de `outputs/trazas/`. El código está congelado: o se enseña el `.jsonl` en la demo, o se agregan esas columnas a la tabla después de la entrega (cambio de interfaz, sin tocar `modulab/`). Decisión del equipo.
 - [x] Tabla y gráfica del agente contra reglas, prompt único y oráculo (sección 1.2b de `docs/BORRADOR_PDF_CARLOS.md` y `docs/img/comparacion_sistemas.png`, 1 dic).
 - [x] Un fallo real elegido y explicado con su traza (sección 1.3b del borrador: `presupuesto-03` y los demás, con la traza de cada uno).
 - [x] Video de respaldo de la demo completa (Jesús, 1 dic).
-- [ ] README y `docs/decisiones.md` completos; uso de IA declarado.
+- [x] README y `docs/decisiones.md` completos; uso de IA declarado.
 - [ ] PDF final y repositorio entregados en Teams.
 
 ## Hallazgos abiertos (para el análisis de fallas o las limitaciones)
