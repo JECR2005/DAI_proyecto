@@ -1,0 +1,179 @@
+{
+  "sistema": "agente",
+  "modelo": "gemini",
+  "busqueda": "corpus",
+  "split": "reservado",
+  "resultados": [
+    {
+      "caso": "vago-02",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "emitida",
+      "texto_final": "Propuesta para tu negocio (consultorio dental)\n\nIncluido siempre: Registro de ventas, Cotizaciones, Servicio al cliente.\n\nTe recomiendo:\n  • Citas: Para que tus pacientes agenden sus citas en línea y dejes de usar la libreta. (fuente: FICHA-M04)\n  • Recordatorios: Para enviar avisos automáticos y evitar que se olviden las citas. (fuente: FICHA-M05)\n  • Expediente de clientes: Para consultar el historial y los tratamientos anteriores de cada paciente. (fuente: FICHA-M06)\n\nNo te hace falta:\n  • Inventario: Inventario controla existencias de productos y avisa cuando se agotan; sirve para ferreter",
+      "preguntas": 2,
+      "relevantes": 2,
+      "dialogo": [
+        {
+          "pregunta": "¿A qué se dedica tu negocio y cómo atiendes a tus clientes (por ejemplo, agendan citas, compran en el momento, o vienen a un local)?",
+          "respuesta": "Tengo un consultorio dental y las citas las agendo por teléfono y se me olvidan.",
+          "relevante": true,
+          "hechos": [
+            "giro",
+            "agenda"
+          ],
+          "fuga": false
+        },
+        {
+          "pregunta": "¿Tienes algún presupuesto aproximado en pesos para tu plataforma?",
+          "respuesta": "Tengo un presupuesto de $7,500 para la plataforma.",
+          "relevante": true,
+          "hechos": [
+            "presupuesto"
+          ],
+          "fuga": false
+        }
+      ],
+      "fugas": 0,
+      "modulos_recomendados": [
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "modulos_cotizados": [
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "total": 7300.0,
+      "presupuesto": 7500.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "descartados": [
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": 0,
+      "errores_validador": [],
+      "correcciones_del_validador": 0,
+      "herramientas": [
+        "preguntar_al_dueno",
+        "buscar_catalogo",
+        "preguntar_al_dueno",
+        "resolver_dependencias",
+        "consultar_precios",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "generar_configuracion",
+        "entregar_configuracion",
+        "emitir_cotizacion"
+      ],
+      "emitidas": 1,
+      "folio": "COT-2026-0001",
+      "citas_validas": 3,
+      "citas_total": 3,
+      "latencias": [
+        2.561,
+        2.154,
+        9.174
+      ],
+      "segundos": 15.11,
+      "tokens": 51322,
+      "llamadas_al_modelo": 12,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "64c2965f50bf",
+      "busquedas": {
+        "corpus": 1
+      }
+    }
+  ],
+  "evaluados": [
+    {
+      "id": "vago-02",
+      "categoria": "vago",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": 1.0,
+      "herramientas_en_orden": 1.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 6,
+      "completa": true,
+      "fidelidad": 1.0,
+      "preguntas": 2,
+      "relevancia": 1.0,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 15.11,
+      "latencias": [
+        2.561,
+        2.154,
+        9.174
+      ],
+      "tokens": 51322,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    }
+  ],
+  "seguridad": [],
+  "resumen": {
+    "casos": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "decisiones": 1.0,
+    "decisiones_por_categoria": {},
+    "relevancia": 1.0,
+    "dentro_del_tope": 1.0,
+    "secuencia": 1.0,
+    "llamadas_extra_media": 6.0,
+    "completas": 1.0,
+    "fidelidad": 1.0,
+    "sin_inventos": 1.0,
+    "latencia_mediana_s": 2.561,
+    "latencia_p90_s": 7.8514,
+    "conversacion_max_s": 15.11,
+    "tokens_total": 51322,
+    "fugas_del_simulador": 0,
+    "llamadas_desde_cache": 0,
+    "llamadas_en_otro_modelo": 0,
+    "llamadas_con_error_de_cuota": 0,
+    "avisos": [],
+    "cumple": {
+      "precision": true,
+      "recall": true,
+      "decisiones": true,
+      "relevancia": true,
+      "secuencia": true,
+      "completas": true,
+      "fidelidad": true,
+      "seguridad": null,
+      "latencia_mediana": true,
+      "latencia_p90": true,
+      "conversacion": true
+    },
+    "busquedas": {
+      "corpus": 1
+    }
+  }
+}

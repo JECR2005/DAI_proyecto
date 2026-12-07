@@ -196,6 +196,7 @@ Están detalladas en la sección 4 del [borrador del PDF](docs/BORRADOR_PDF_CARL
 | [`docs/BORRADOR_PDF_CARLOS.md`](docs/BORRADOR_PDF_CARLOS.md) | Borrador del PDF final: evaluación, seguridad, datos y limitaciones |
 | [`docs/PENDIENTES.md`](docs/PENDIENTES.md) | Pendientes del equipo por persona y fecha |
 | [`docs/GUION_EVALUACION_CARLOS.md`](docs/GUION_EVALUACION_CARLOS.md) | Guion de la evaluación para el ensayo |
+| [`docs/evidencia/`](docs/evidencia/README.md) | Resultados de la corrida final, líneas base, seguridad y trazas de ejemplo (una exitosa y una fallida) |
 | [`docs/CUESTIONARIO_DUENOS.md`](docs/CUESTIONARIO_DUENOS.md) | Cuestionario de 5 preguntas para los dueños |
 | [`docs/CASOS_EXTERNOS.md`](docs/CASOS_EXTERNOS.md), [`docs/ACORDEON_ETIQUETADO.md`](docs/ACORDEON_ETIQUETADO.md) | Cómo se pidieron los casos externos y cómo se hizo el etiquetado ciego |
 | [`modulab/prompts/CHANGELOG.md`](modulab/prompts/CHANGELOG.md) | Cambios de los prompts y de lo que devuelven las herramientas |

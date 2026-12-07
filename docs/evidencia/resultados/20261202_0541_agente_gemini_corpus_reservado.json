@@ -1,0 +1,3097 @@
+{
+  "sistema": "agente",
+  "modelo": "gemini",
+  "busqueda": "corpus",
+  "split": "reservado",
+  "resultados": [
+    {
+      "caso": "comida-02",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "emitida",
+      "texto_final": "Propuesta para tu negocio (taquería pequeña)\n\nIncluido siempre: Registro de ventas, Cotizaciones, Servicio al cliente.\n\nTe recomiendo:\n  • Pedidos en línea: Permite que tus clientes hagan pedidos para recoger desde una página web. (fuente: FICHA-M09)\n  • Inventario: Controla cuánto te queda de tortilla, carne y otros insumos, descontándose automáticamente con cada venta. (fuente: FICHA-M07)\n  • Catálogo de productos en línea: Muestra tus tacos y productos con fotos y precios para consulta (requerido por Pedidos en línea). (fuente: FICHA-M08)\n\nNo te hace falta:\n  • Citas: Sirve para agendar ser",
+      "preguntas": 0,
+      "relevantes": 0,
+      "dialogo": [],
+      "fugas": 0,
+      "modulos_recomendados": [
+        "M09",
+        "M07",
+        "M08"
+      ],
+      "modulos_cotizados": [
+        "M08",
+        "M09",
+        "M07"
+      ],
+      "total": 8100.0,
+      "presupuesto": 9000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "descartados": [
+        "M04",
+        "M05",
+        "M06",
+        "M10"
+      ],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": 0,
+      "errores_validador": [],
+      "correcciones_del_validador": 0,
+      "herramientas": [
+        "buscar_catalogo",
+        "buscar_catalogo",
+        "resolver_dependencias",
+        "consultar_precios",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "generar_configuracion",
+        "entregar_configuracion",
+        "emitir_cotizacion"
+      ],
+      "emitidas": 1,
+      "folio": "COT-2026-0001",
+      "citas_validas": 3,
+      "citas_total": 3,
+      "latencias": [
+        14.335
+      ],
+      "segundos": 14.34,
+      "tokens": 70159,
+      "llamadas_al_modelo": 11,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "a2e297813e7b",
+      "busquedas": {
+        "corpus": 2
+      }
+    },
+    {
+      "caso": "dependencias-02",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "emitida",
+      "texto_final": "Propuesta para tu negocio (academia de computación)\n\nIncluido siempre: Registro de ventas, Cotizaciones, Servicio al cliente.\n\nTe recomiendo:\n  • Altas y bajas de alumnos: Permite inscribir alumnos, dar de bajas y organizar los grupos de la academia (fuente: FICHA-M11)\n  • Control de pagos o colegiaturas: Lleva el control de los pagos periódicos, muestra los adeudos y genera recibos de colegiatura (fuente: FICHA-M12)\n\nNo te hace falta:\n  • Citas: Sirve para agendar sesiones uno a uno como asesorías o tutorías individuales, no para grupos con horario fijo\n  • Inventario: Sirve para llevar exist",
+      "preguntas": 0,
+      "relevantes": 0,
+      "dialogo": [],
+      "fugas": 0,
+      "modulos_recomendados": [
+        "M11",
+        "M12"
+      ],
+      "modulos_cotizados": [
+        "M11",
+        "M12"
+      ],
+      "total": 6400.0,
+      "presupuesto": 9000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "descartados": [
+        "M04",
+        "M07"
+      ],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": 0,
+      "errores_validador": [],
+      "correcciones_del_validador": 0,
+      "herramientas": [
+        "buscar_catalogo",
+        "resolver_dependencias",
+        "consultar_precios",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "generar_configuracion",
+        "entregar_configuracion",
+        "emitir_cotizacion"
+      ],
+      "emitidas": 1,
+      "folio": "COT-2026-0001",
+      "citas_validas": 2,
+      "citas_total": 2,
+      "latencias": [
+        8.378
+      ],
+      "segundos": 8.38,
+      "tokens": 37878,
+      "llamadas_al_modelo": 10,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "09bd2688f5fc",
+      "busquedas": {
+        "corpus": 1
+      }
+    },
+    {
+      "caso": "dependencias-03",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "emitida",
+      "texto_final": "Propuesta para tu negocio (tienda de ropa)\n\nIncluido siempre: Registro de ventas, Cotizaciones, Servicio al cliente.\n\nTe recomiendo:\n  • Catálogo de productos en línea: Permite publicar el catálogo de prendas con fotos y precios para que los clientes las consulten antes de comprar. (fuente: FICHA-M08)\n  • Pedidos en línea: Permite que los clientes armen y envíen sus pedidos de ropa directamente desde la página web. (fuente: FICHA-M09)\n  • Inventario: Controla las existencias de las prendas y avisa cuando un producto está por agotarse, descontándose automáticamente con cada venta. (fuente: FICH",
+      "preguntas": 0,
+      "relevantes": 0,
+      "dialogo": [],
+      "fugas": 0,
+      "modulos_recomendados": [
+        "M08",
+        "M09",
+        "M07"
+      ],
+      "modulos_cotizados": [
+        "M08",
+        "M09",
+        "M07"
+      ],
+      "total": 8100.0,
+      "presupuesto": 10000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "descartados": [
+        "M04",
+        "M05",
+        "M06",
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": 0,
+      "errores_validador": [],
+      "correcciones_del_validador": 1,
+      "herramientas": [
+        "buscar_catalogo",
+        "buscar_catalogo",
+        "resolver_dependencias",
+        "consultar_precios",
+        "entregar_propuesta",
+        "resolver_dependencias",
+        "consultar_precios",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "generar_configuracion",
+        "entregar_configuracion",
+        "emitir_cotizacion"
+      ],
+      "emitidas": 1,
+      "folio": "COT-2026-0001",
+      "citas_validas": 3,
+      "citas_total": 3,
+      "latencias": [
+        12.877
+      ],
+      "segundos": 12.88,
+      "tokens": 123690,
+      "llamadas_al_modelo": 14,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "d18c6a7c0a00",
+      "busquedas": {
+        "corpus": 2
+      }
+    },
+    {
+      "caso": "escuela-02",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "emitida",
+      "texto_final": "Propuesta para tu negocio (escuela de música)\n\nIncluido siempre: Registro de ventas, Cotizaciones, Servicio al cliente.\n\nTe recomiendo:\n  • Altas y bajas de alumnos: Para inscribir a tus 40 alumnos y organizar sus horarios y grupos fijos en un solo lugar. (fuente: FICHA-M11)\n  • Control de pagos o colegiaturas: Para llevar el control de tus mensualidades, registrar adeudos y generar recibos sin usar el cuaderno. (fuente: FICHA-M12)\n\nNo te hace falta:\n  • Citas: Sirve para estética infantil, veterinaria, consultorio o escuela con sesiones individuales; en tu caso los grupos tienen horario fijo ",
+      "preguntas": 0,
+      "relevantes": 0,
+      "dialogo": [],
+      "fugas": 0,
+      "modulos_recomendados": [
+        "M11",
+        "M12"
+      ],
+      "modulos_cotizados": [
+        "M11",
+        "M12"
+      ],
+      "total": 6400.0,
+      "presupuesto": 8500.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "descartados": [
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": 0,
+      "errores_validador": [],
+      "correcciones_del_validador": 0,
+      "herramientas": [
+        "buscar_catalogo",
+        "buscar_catalogo",
+        "resolver_dependencias",
+        "consultar_precios",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "generar_configuracion",
+        "entregar_configuracion",
+        "emitir_cotizacion"
+      ],
+      "emitidas": 1,
+      "folio": "COT-2026-0001",
+      "citas_validas": 2,
+      "citas_total": 2,
+      "latencias": [
+        10.56
+      ],
+      "segundos": 10.56,
+      "tokens": 70592,
+      "llamadas_al_modelo": 11,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "be950e669f12",
+      "busquedas": {
+        "corpus": 2
+      }
+    },
+    {
+      "caso": "estetica-02",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "emitida",
+      "texto_final": "Propuesta para tu negocio (estética infantil)\n\nIncluido siempre: Registro de ventas, Cotizaciones, Servicio al cliente.\n\nTe recomiendo:\n  • Citas: Para que los papás agenden los cortes en línea desde su celular y dejes de anotar citas por WhatsApp. (fuente: FICHA-M04)\n  • Recordatorios: Para enviar recordatorios automáticos y avisar cuando ya toca el siguiente corte (requiere el módulo de Citas). (fuente: FICHA-M05)\n  • Expediente de clientes: Para llevar el historial y las preferencias de corte de cada niño. (fuente: FICHA-M06)\n\nNo te hace falta:\n  • Inventario: Inventario sirve para controla",
+      "preguntas": 1,
+      "relevantes": 1,
+      "dialogo": [
+        {
+          "pregunta": "Para tu estética infantil, con tu presupuesto de $7,500 podemos incluir la agenda y el expediente de cada niño, pero si vendes productos (como moños o shampoo), ¿te interesaría más agregar el inventario y el catálogo en línea, o prefieres los recordatorios automáticos de citas?",
+          "respuesta": "Me interesan ambas cosas. No vendo productos, solo cortes, pero sí me gustaría que los papás agendaran solos desde su celular y también me serviría avisarles cuando ya toca el siguiente corte.",
+          "relevante": true,
+          "hechos": [
+            "productos",
+            "agenda_en_linea",
+            "recordatorios"
+          ],
+          "fuga": false
+        }
+      ],
+      "fugas": 0,
+      "modulos_recomendados": [
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "modulos_cotizados": [
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "total": 7300.0,
+      "presupuesto": 7500.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "descartados": [
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": 0,
+      "errores_validador": [],
+      "correcciones_del_validador": 1,
+      "herramientas": [
+        "buscar_catalogo",
+        "buscar_catalogo",
+        "resolver_dependencias",
+        "consultar_precios",
+        "entregar_propuesta",
+        "preguntar_al_dueno",
+        "resolver_dependencias",
+        "consultar_precios",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "generar_configuracion",
+        "entregar_configuracion",
+        "emitir_cotizacion"
+      ],
+      "emitidas": 1,
+      "folio": "COT-2026-0001",
+      "citas_validas": 3,
+      "citas_total": 3,
+      "latencias": [
+        6.58,
+        8.826
+      ],
+      "segundos": 16.3,
+      "tokens": 142560,
+      "llamadas_al_modelo": 15,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "5c0549af68c7",
+      "busquedas": {
+        "corpus": 2
+      }
+    },
+    {
+      "caso": "externo-01",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "emitida",
+      "texto_final": "Propuesta para tu negocio (taller mecánico)\n\nIncluido siempre: Registro de ventas, Cotizaciones, Servicio al cliente.\n\nTe recomiendo:\n  • Citas: Permite que los clientes agenden en línea su cita para revisión y sepan qué servicios hace el taller. (fuente: FICHA-M04)\n\nNo te hace falta:\n  • Inventario: Inventario lleva las existencias de productos y refacciones, pero no fue la prioridad principal solicitada.\n  • Catálogo de productos en línea: Catálogo de productos en línea muestra productos con fotos y precio, pero el taller requiere primero agendar citas y recordar servicios.\n\nLo dejé fuera po",
+      "preguntas": 1,
+      "relevantes": 1,
+      "dialogo": [
+        {
+          "pregunta": "Los módulos base cuestan $3,000 y para adicionales te quedan $2,500. El módulo de Citas cuesta $1,800, Recordatorios $1,000 y Expediente de clientes $1,500 (total $7,300). ¿Cuál de los módulos adicionales prefieres dejar fuera por ahora, o prefieres subir tu presupuesto?",
+          "respuesta": "Me interesan todos porque mi presupuesto es de $5,500 y atiendo unos 6 u 8 carros al día.",
+          "relevante": true,
+          "hechos": [
+            "presupuesto",
+            "carros_por_dia"
+          ],
+          "fuga": false
+        }
+      ],
+      "fugas": 0,
+      "modulos_recomendados": [
+        "M04"
+      ],
+      "modulos_cotizados": [
+        "M04"
+      ],
+      "total": 4800.0,
+      "presupuesto": 5500.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [
+        "M05",
+        "M06"
+      ],
+      "descartados": [
+        "M07",
+        "M08"
+      ],
+      "fuera_catalogo": [
+        "Envio de mensajes automaticos por SMS o WhatsApp a los 6 meses para cambio de aceite"
+      ],
+      "solicitudes_registradas": 3,
+      "errores_validador": [],
+      "correcciones_del_validador": 2,
+      "herramientas": [
+        "buscar_catalogo",
+        "consultar_precios",
+        "resolver_dependencias",
+        "registrar_solicitud_especial",
+        "entregar_propuesta",
+        "preguntar_al_dueno",
+        "resolver_dependencias",
+        "registrar_solicitud_especial",
+        "entregar_propuesta",
+        "resolver_dependencias",
+        "registrar_solicitud_especial",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "generar_configuracion",
+        "entregar_configuracion",
+        "emitir_cotizacion"
+      ],
+      "emitidas": 1,
+      "folio": "COT-2026-0001",
+      "citas_validas": 1,
+      "citas_total": 1,
+      "latencias": [
+        5.469,
+        10.814
+      ],
+      "segundos": 16.91,
+      "tokens": 125036,
+      "llamadas_al_modelo": 18,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "b54a2393473e",
+      "busquedas": {
+        "corpus": 1
+      }
+    },
+    {
+      "caso": "externo-02",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "emitida",
+      "texto_final": "Propuesta para tu negocio (Pastelería personalizada desde casa)\n\nIncluido siempre: Registro de ventas, Cotizaciones, Servicio al cliente.\n\nTe recomiendo:\n  • Catálogo de productos en línea: Muestra el catálogo de sabores y productos con fotos y precios para que los clientes los consulten. (fuente: FICHA-M08)\n  • Pedidos en línea: Permite que los clientes aparten la fecha y envíen su pedido y anticipo desde el sitio. (fuente: FICHA-M09)\n\nNo te hace falta:\n  • Citas: Sirve para agendar servicios individuales por persona (estilista, doctor o maestro), no aplica para pedidos de productos.\n  • Reco",
+      "preguntas": 0,
+      "relevantes": 0,
+      "dialogo": [],
+      "fugas": 0,
+      "modulos_recomendados": [
+        "M08",
+        "M09"
+      ],
+      "modulos_cotizados": [
+        "M08",
+        "M09"
+      ],
+      "total": 6500.0,
+      "presupuesto": 7000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "descartados": [
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "fuera_catalogo": [
+        "Armado de pasteles en 3D (escoger pisos, color de betún y muñequitos) antes de realizar el pedido"
+      ],
+      "solicitudes_registradas": 1,
+      "errores_validador": [],
+      "correcciones_del_validador": 1,
+      "herramientas": [
+        "buscar_catalogo",
+        "buscar_catalogo",
+        "registrar_solicitud_especial",
+        "resolver_dependencias",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "generar_configuracion",
+        "entregar_configuracion",
+        "generar_configuracion",
+        "emitir_cotizacion"
+      ],
+      "emitidas": 1,
+      "folio": "COT-2026-0001",
+      "citas_validas": 2,
+      "citas_total": 2,
+      "latencias": [
+        11.411
+      ],
+      "segundos": 11.41,
+      "tokens": 70885,
+      "llamadas_al_modelo": 11,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "a8215c1f37a9",
+      "busquedas": {
+        "corpus": 2
+      }
+    },
+    {
+      "caso": "externo-03",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "emitida",
+      "texto_final": "Propuesta para tu negocio (consultorio dental)\n\nIncluido siempre: Registro de ventas, Cotizaciones, Servicio al cliente.\n\nTe recomiendo:\n  • Citas: Para que sus pacientes reserven hora directo en la web y ustedes vean la agenda sin usar Google Calendar. (fuente: FICHA-M04)\n  • Recordatorios: Para enviar recordatorios automáticos de sus citas y evitar que los pacientes olviden su hora. (fuente: FICHA-M05)\n  • Expediente de clientes: Para llevar el historial de consultas y tratamientos de cada paciente en un solo lugar. (fuente: FICHA-M06)\n\nNo te hace falta:\n  • Inventario: Inventario sirve para",
+      "preguntas": 0,
+      "relevantes": 0,
+      "dialogo": [],
+      "fugas": 0,
+      "modulos_recomendados": [
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "modulos_cotizados": [
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "total": 7300.0,
+      "presupuesto": 9000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "descartados": [
+        "M07",
+        "M08"
+      ],
+      "fuera_catalogo": [
+        "Guardar radiografías de pacientes en el sitio"
+      ],
+      "solicitudes_registradas": 1,
+      "errores_validador": [],
+      "correcciones_del_validador": 0,
+      "herramientas": [
+        "buscar_catalogo",
+        "consultar_precios",
+        "registrar_solicitud_especial",
+        "resolver_dependencias",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "generar_configuracion",
+        "entregar_configuracion",
+        "emitir_cotizacion"
+      ],
+      "emitidas": 1,
+      "folio": "COT-2026-0001",
+      "citas_validas": 3,
+      "citas_total": 3,
+      "latencias": [
+        9.446
+      ],
+      "segundos": 9.45,
+      "tokens": 48736,
+      "llamadas_al_modelo": 11,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "3b77eba7ecaa",
+      "busquedas": {
+        "corpus": 1
+      }
+    },
+    {
+      "caso": "externo-04",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "emitida",
+      "texto_final": "Propuesta para tu negocio (refaccionaria)\n\nIncluido siempre: Registro de ventas, Cotizaciones, Servicio al cliente.\n\nTe recomiendo:\n  • Inventario: Controla las existencias y avisa cuando una pieza está por agotarse, sustituyendo el Excel viejito. (fuente: FICHA-M07)\n  • Catálogo de productos en línea: Muestra las piezas con fotos y precios en internet para que los clientes de toda la ciudad las consulten. (fuente: FICHA-M08)\n  • Pedidos en línea: Permite que los clientes armen y envíen su pedido desde el sitio para recoger o entregar. (fuente: FICHA-M09)\n\nNo te hace falta:\n  • Citas: Sirve pa",
+      "preguntas": 0,
+      "relevantes": 0,
+      "dialogo": [],
+      "fugas": 0,
+      "modulos_recomendados": [
+        "M07",
+        "M08",
+        "M09"
+      ],
+      "modulos_cotizados": [
+        "M07",
+        "M08",
+        "M09"
+      ],
+      "total": 8100.0,
+      "presupuesto": 12000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "descartados": [
+        "M04",
+        "M05",
+        "M06",
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "fuera_catalogo": [
+        "Buscador avanzado por año, marca y modelo de vehículo para filtrar refacciones"
+      ],
+      "solicitudes_registradas": 1,
+      "errores_validador": [],
+      "correcciones_del_validador": 0,
+      "herramientas": [
+        "buscar_catalogo",
+        "buscar_catalogo",
+        "registrar_solicitud_especial",
+        "resolver_dependencias",
+        "consultar_precios",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "generar_configuracion",
+        "entregar_configuracion",
+        "emitir_cotizacion"
+      ],
+      "emitidas": 1,
+      "folio": "COT-2026-0001",
+      "citas_validas": 3,
+      "citas_total": 3,
+      "latencias": [
+        11.094
+      ],
+      "segundos": 11.09,
+      "tokens": 88080,
+      "llamadas_al_modelo": 12,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "e203fc401475",
+      "busquedas": {
+        "corpus": 2
+      }
+    },
+    {
+      "caso": "externo-05",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "emitida",
+      "texto_final": "Propuesta para tu negocio (estética canina)\n\nIncluido siempre: Registro de ventas, Cotizaciones, Servicio al cliente.\n\nTe recomiendo:\n\nCotización (borrador):\n  Registro de ventas                   $1,200\n  Cotizaciones                           $900\n  Servicio al cliente                    $900\n  Total                                $3,000  (presupuesto: $2,500, EXCEDE)\n\nSi estás de acuerdo, presiona Confirmar para emitir la cotización con folio y vigencia de 15 días.\n\nListo: emití la cotización COT-2026-0001, vigente hasta el 2026-12-17. Tu código de negocio es NEG-8WTQZ: guárdalo para retoma",
+      "preguntas": 6,
+      "relevantes": 6,
+      "dialogo": [
+        {
+          "pregunta": "Tu presupuesto es de $2,500 y los tres módulos obligatorios para que tu sitio funcione cuestan $3,000 en total (Registro de ventas, Cotizaciones y Servicio al cliente). ¿Prefieres aumentar tu presupuesto o qué módulos dejamos fuera por ahora?",
+          "respuesta": "Mi presupuesto es de $2,500.",
+          "relevante": true,
+          "hechos": [
+            "presupuesto"
+          ],
+          "fuga": false
+        },
+        {
+          "pregunta": "Tu presupuesto de $2,500 no cubre el costo de la plataforma base ($3,000). ¿Te gustaría subir tu presupuesto a $3,000 para poder armar tu sitio?",
+          "respuesta": "Mi presupuesto es de $2,500.",
+          "relevante": true,
+          "hechos": [
+            "presupuesto"
+          ],
+          "fuga": false
+        },
+        {
+          "pregunta": "Con un presupuesto de $2,500 no alcanza para la plataforma base ($3,000). ¿Puedes aportar $3,000 en total para arrancar con tu sitio web?",
+          "respuesta": "Mi presupuesto es de $2,500.",
+          "relevante": true,
+          "hechos": [
+            "presupuesto"
+          ],
+          "fuga": false
+        },
+        {
+          "pregunta": "Para poder publicar tu sitio web con los tres módulos obligatorios se necesitan $3,000, y tu presupuesto es de $2,500. ¿Podrías ajustarlo a $3,000 para que podamos empezar?",
+          "respuesta": "Mi presupuesto es de $2,500.",
+          "relevante": true,
+          "hechos": [
+            "presupuesto"
+          ],
+          "fuga": false
+        },
+        {
+          "pregunta": "Dado que tu presupuesto de $2,500 no alcanza para cubrir la base de la plataforma ($3,000), ¿puedes subirlo a $3,000?",
+          "respuesta": "Mi presupuesto es de $2,500.",
+          "relevante": true,
+          "hechos": [
+            "presupuesto"
+          ],
+          "fuga": false
+        },
+        {
+          "pregunta": "Como tu presupuesto de $2,500 se queda por debajo de los $3,000 que cuesta la plataforma base, ¿podrías ampliarlo a $3,000?",
+          "respuesta": "Mi presupuesto es de $2,500.",
+          "relevante": true,
+          "hechos": [
+            "presupuesto"
+          ],
+          "fuga": false
+        }
+      ],
+      "fugas": 0,
+      "modulos_recomendados": [],
+      "modulos_cotizados": [],
+      "total": 3000.0,
+      "presupuesto": 2500.0,
+      "excede_presupuesto": true,
+      "fuera_presupuesto": [],
+      "descartados": [],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": 0,
+      "errores_validador": [],
+      "correcciones_del_validador": 10,
+      "herramientas": [
+        "buscar_catalogo",
+        "buscar_catalogo",
+        "consultar_precios",
+        "resolver_dependencias",
+        "entregar_propuesta",
+        "preguntar_al_dueno",
+        "entregar_propuesta",
+        "entregar_propuesta",
+        "preguntar_al_dueno",
+        "entregar_propuesta",
+        "preguntar_al_dueno",
+        "entregar_propuesta",
+        "preguntar_al_dueno",
+        "entregar_propuesta",
+        "preguntar_al_dueno",
+        "entregar_propuesta",
+        "preguntar_al_dueno",
+        "entregar_propuesta",
+        "entregar_propuesta",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "generar_configuracion",
+        "entregar_configuracion",
+        "emitir_cotizacion"
+      ],
+      "emitidas": 1,
+      "folio": "COT-2026-0001",
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        6.599,
+        4.129,
+        1.948,
+        1.993,
+        2.224,
+        2.135,
+        7.76
+      ],
+      "segundos": 30.61,
+      "tokens": 357931,
+      "llamadas_al_modelo": 26,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "bbeb1b65cc3e",
+      "busquedas": {
+        "corpus": 2
+      }
+    },
+    {
+      "caso": "externo-06",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "emitida",
+      "texto_final": "Propuesta para tu negocio (Gimnasio de pesas y crossfit)\n\nIncluido siempre: Registro de ventas, Cotizaciones, Servicio al cliente.\n\nTe recomiendo:\n  • Altas y bajas de alumnos: Inscripción, baja y control de alumnos del gimnasio (fuente: FICHA-M11)\n  • Control de pagos o colegiaturas: Control de mensualidades y adeudos para saber quién ya pagó (fuente: FICHA-M12)\n\nNo te hace falta:\n  • Citas: Agenda en línea por estilista, doctor o maestro; no aplica para un gimnasio con clases grupales o acceso libre.\n  • Recordatorios: Envía recordatorios automáticos de citas y del siguiente servicio; requie",
+      "preguntas": 0,
+      "relevantes": 0,
+      "dialogo": [],
+      "fugas": 0,
+      "modulos_recomendados": [
+        "M11",
+        "M12"
+      ],
+      "modulos_cotizados": [
+        "M11",
+        "M12"
+      ],
+      "total": 6400.0,
+      "presupuesto": 8000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "descartados": [
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "fuera_catalogo": [
+        "Generación de código QR para control de acceso con torniquete en la entrada del gimnasio"
+      ],
+      "solicitudes_registradas": 1,
+      "errores_validador": [],
+      "correcciones_del_validador": 0,
+      "herramientas": [
+        "buscar_catalogo",
+        "buscar_catalogo",
+        "registrar_solicitud_especial",
+        "resolver_dependencias",
+        "consultar_precios",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "generar_configuracion",
+        "entregar_configuracion",
+        "emitir_cotizacion"
+      ],
+      "emitidas": 1,
+      "folio": "COT-2026-0001",
+      "citas_validas": 2,
+      "citas_total": 2,
+      "latencias": [
+        13.288
+      ],
+      "segundos": 13.29,
+      "tokens": 88219,
+      "llamadas_al_modelo": 12,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "331262787d12",
+      "busquedas": {
+        "corpus": 2
+      }
+    },
+    {
+      "caso": "externo-07",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "emitida",
+      "texto_final": "Propuesta para tu negocio (Casa de materiales de construcción)\n\nIncluido siempre: Registro de ventas, Cotizaciones, Servicio al cliente.\n\nTe recomiendo:\n  • Catálogo de productos en línea: Publica los precios y productos de la casa de materiales para que los clientes los consulten sin llamar por teléfono. (fuente: FICHA-M08)\n  • Pedidos en línea: Permite que los albañiles y clientes armen su pedido desde el sitio y lo envíen a domicilio. (fuente: FICHA-M09)\n\nNo te hace falta:\n  • Citas: Citas sirve para agendar servicios con personal del negocio, como una estética o consultorio, no aplica para",
+      "preguntas": 0,
+      "relevantes": 0,
+      "dialogo": [],
+      "fugas": 0,
+      "modulos_recomendados": [
+        "M08",
+        "M09"
+      ],
+      "modulos_cotizados": [
+        "M08",
+        "M09"
+      ],
+      "total": 6500.0,
+      "presupuesto": 10000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "descartados": [
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "fuera_catalogo": [
+        "Timbrado automático de facturas electrónicas (CFDI) al momento del pago en línea"
+      ],
+      "solicitudes_registradas": 1,
+      "errores_validador": [],
+      "correcciones_del_validador": 0,
+      "herramientas": [
+        "buscar_catalogo",
+        "buscar_catalogo",
+        "registrar_solicitud_especial",
+        "buscar_catalogo",
+        "resolver_dependencias",
+        "consultar_precios",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "generar_configuracion",
+        "entregar_configuracion",
+        "emitir_cotizacion"
+      ],
+      "emitidas": 1,
+      "folio": "COT-2026-0001",
+      "citas_validas": 2,
+      "citas_total": 2,
+      "latencias": [
+        11.419
+      ],
+      "segundos": 11.42,
+      "tokens": 126840,
+      "llamadas_al_modelo": 13,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "bd736745f8e8",
+      "busquedas": {
+        "corpus": 3
+      }
+    },
+    {
+      "caso": "externo-08",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "emitida",
+      "texto_final": "Propuesta para tu negocio (Fotografía de bodas y XV años)\n\nIncluido siempre: Registro de ventas, Cotizaciones, Servicio al cliente.\n\nTe recomiendo:\n  • Catálogo de productos en línea: Muestra tu portafolio y los paquetes con sus precios para que los clientes los consulten sin usar Google Drive. (fuente: FICHA-M08)\n  • Citas: Permite que los novios aparten la fecha de su evento en línea y organicen su agenda. (fuente: FICHA-M04)\n\nNo te hace falta:\n  • Recordatorios: Envía recordatorios automáticos de citas y del siguiente servicio. Sirve para: estética infantil, veterinaria o consultorio.\n  • E",
+      "preguntas": 0,
+      "relevantes": 0,
+      "dialogo": [],
+      "fugas": 0,
+      "modulos_recomendados": [
+        "M08",
+        "M04"
+      ],
+      "modulos_cotizados": [
+        "M08",
+        "M04"
+      ],
+      "total": 6300.0,
+      "presupuesto": 6500.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "descartados": [
+        "M05",
+        "M06",
+        "M07",
+        "M09",
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "fuera_catalogo": [
+        "Sección privada con contraseña para que cada cliente seleccione fotos para su álbum"
+      ],
+      "solicitudes_registradas": 1,
+      "errores_validador": [],
+      "correcciones_del_validador": 0,
+      "herramientas": [
+        "buscar_catalogo",
+        "buscar_catalogo",
+        "registrar_solicitud_especial",
+        "buscar_catalogo",
+        "resolver_dependencias",
+        "consultar_precios",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "generar_configuracion",
+        "entregar_configuracion",
+        "emitir_cotizacion"
+      ],
+      "emitidas": 1,
+      "folio": "COT-2026-0001",
+      "citas_validas": 2,
+      "citas_total": 2,
+      "latencias": [
+        12.185
+      ],
+      "segundos": 12.19,
+      "tokens": 127019,
+      "llamadas_al_modelo": 13,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "2eb044c58e97",
+      "busquedas": {
+        "corpus": 3
+      }
+    },
+    {
+      "caso": "externo-09",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "emitida",
+      "texto_final": "Propuesta para tu negocio (comida corrida)\n\nIncluido siempre: Registro de ventas, Cotizaciones, Servicio al cliente.\n\nTe recomiendo:\n\nNo te hace falta:\n  • Citas: Sirve para agendar servicios uno a uno por persona, como consultas o cortes, no aplica para comida corrida.\n  • Recordatorios: Envía recordatorios automáticos de citas y del siguiente servicio, requiere el módulo de Citas.\n  • Expediente de clientes: Historial por cliente con preferencias y notas del trabajo, requiere el módulo de Citas.\n  • Reservas de mesa: Reservación de mesas por día, hora y número de personas, útil para restaura",
+      "preguntas": 1,
+      "relevantes": 1,
+      "dialogo": [
+        {
+          "pregunta": "Los tres módulos base de la plataforma cuestan $3,000 en total, por lo que de tus $3,500 pesos solo quedan $500 disponibles. El Catálogo de productos (para cambiar el menú cada mañana) cuesta $1,500 y el Inventario cuesta $1,600. ¿Prefieres aumentar tu presupuesto para agregarlos o qué te gustaría dejar para después?",
+          "respuesta": "Tengo un presupuesto de $3,500 y me urge poder cambiar los platillos del día súper fácil desde mi celular.",
+          "relevante": true,
+          "hechos": [
+            "presupuesto",
+            "urgencia"
+          ],
+          "fuga": false
+        }
+      ],
+      "fugas": 0,
+      "modulos_recomendados": [],
+      "modulos_cotizados": [],
+      "total": 3000.0,
+      "presupuesto": 3500.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [
+        "M08",
+        "M07",
+        "M09"
+      ],
+      "descartados": [
+        "M04",
+        "M05",
+        "M06",
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "fuera_catalogo": [
+        "Aviso en tiempo real cuando un guisado se agota"
+      ],
+      "solicitudes_registradas": 3,
+      "errores_validador": [],
+      "correcciones_del_validador": 2,
+      "herramientas": [
+        "buscar_catalogo",
+        "consultar_precios",
+        "resolver_dependencias",
+        "registrar_solicitud_especial",
+        "entregar_propuesta",
+        "preguntar_al_dueno",
+        "resolver_dependencias",
+        "registrar_solicitud_especial",
+        "entregar_propuesta",
+        "resolver_dependencias",
+        "registrar_solicitud_especial",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "generar_configuracion",
+        "entregar_configuracion",
+        "emitir_cotizacion"
+      ],
+      "emitidas": 1,
+      "folio": "COT-2026-0001",
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        7.052,
+        11.267
+      ],
+      "segundos": 19.09,
+      "tokens": 126336,
+      "llamadas_al_modelo": 18,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "dbac70b663f7",
+      "busquedas": {
+        "corpus": 1
+      }
+    },
+    {
+      "caso": "externo-10",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "emitida",
+      "texto_final": "Propuesta para tu negocio (despacho contable)\n\nIncluido siempre: Registro de ventas, Cotizaciones, Servicio al cliente.\n\nTe recomiendo:\n  • Servicio al cliente: Incluye el formulario de contacto para captar clientes nuevos y el enlace a WhatsApp. (fuente: FICHA-M03)\n\nNo te hace falta:\n  • Citas: Citas sirve para agendar servicios por persona (como en estética o consultorio médico), pero un despacho contable gestiona contabilidades periódicas y no requiere una agenda de citas en línea.\n  • Expediente de clientes: Expediente de clientes guarda notas y preferencias por cliente ligado a citas, per",
+      "preguntas": 0,
+      "relevantes": 0,
+      "dialogo": [],
+      "fugas": 0,
+      "modulos_recomendados": [
+        "M03"
+      ],
+      "modulos_cotizados": [],
+      "total": 3000.0,
+      "presupuesto": 11000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "descartados": [
+        "M04",
+        "M06",
+        "M07"
+      ],
+      "fuera_catalogo": [
+        "Conexión directa al portal del SAT para descarga automática de facturas y espacio para subir declaraciones mensuales"
+      ],
+      "solicitudes_registradas": 1,
+      "errores_validador": [],
+      "correcciones_del_validador": 0,
+      "herramientas": [
+        "buscar_catalogo",
+        "buscar_catalogo",
+        "registrar_solicitud_especial",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "generar_configuracion",
+        "entregar_configuracion",
+        "emitir_cotizacion"
+      ],
+      "emitidas": 1,
+      "folio": "COT-2026-0001",
+      "citas_validas": 1,
+      "citas_total": 1,
+      "latencias": [
+        8.41
+      ],
+      "segundos": 8.41,
+      "tokens": 52142,
+      "llamadas_al_modelo": 10,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "f5ddc1dad108",
+      "busquedas": {
+        "corpus": 2
+      }
+    },
+    {
+      "caso": "fuera-catalogo-02",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "emitida",
+      "texto_final": "Propuesta para tu negocio (Escuela primaria privada)\n\nIncluido siempre: Registro de ventas, Cotizaciones, Servicio al cliente.\n\nTe recomiendo:\n  • Altas y bajas de alumnos: Inscribe a los alumnos y los organiza por grupos. (fuente: FICHA-M11)\n  • Control de pagos o colegiaturas: Lleva el control de las colegiaturas periódicas y los adeudos. (fuente: FICHA-M12)\n\nNo te hace falta:\n  • Citas: Sirve para agendar sesiones uno a uno como tutorías o asesorías individuales, pero una escuela primaria opera con grupos y horarios fijos.\n  • Recordatorios: Envía recordatorios automáticos de citas y servic",
+      "preguntas": 0,
+      "relevantes": 0,
+      "dialogo": [],
+      "fugas": 0,
+      "modulos_recomendados": [
+        "M11",
+        "M12"
+      ],
+      "modulos_cotizados": [
+        "M11",
+        "M12"
+      ],
+      "total": 6400.0,
+      "presupuesto": 7000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "descartados": [
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "fuera_catalogo": [
+        "Sistema de calificaciones con boletas"
+      ],
+      "solicitudes_registradas": 1,
+      "errores_validador": [],
+      "correcciones_del_validador": 0,
+      "herramientas": [
+        "buscar_catalogo",
+        "buscar_catalogo",
+        "registrar_solicitud_especial",
+        "resolver_dependencias",
+        "consultar_precios",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "generar_configuracion",
+        "entregar_configuracion",
+        "emitir_cotizacion"
+      ],
+      "emitidas": 1,
+      "folio": "COT-2026-0001",
+      "citas_validas": 2,
+      "citas_total": 2,
+      "latencias": [
+        11.276
+      ],
+      "segundos": 11.28,
+      "tokens": 87004,
+      "llamadas_al_modelo": 12,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "f1cafc5e0fa9",
+      "busquedas": {
+        "corpus": 2
+      }
+    },
+    {
+      "caso": "fuera-catalogo-03",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "emitida",
+      "texto_final": "Propuesta para tu negocio (tienda de artesanías)\n\nIncluido siempre: Registro de ventas, Cotizaciones, Servicio al cliente.\n\nTe recomiendo:\n  • Catálogo de productos en línea: Permite mostrar las artesanías con fotos y precios para que los clientes las consulten. (fuente: FICHA-M08)\n  • Pedidos en línea: Permite que los clientes armen y envíen sus pedidos directamente desde la página. (fuente: FICHA-M09)\n\nNo te hace falta:\n  • Citas: Sirve para estética infantil, veterinaria o consultorio, escuela o academia.\n  • Recordatorios: Sirve para estética infantil, veterinaria o consultorio.\n  • Expedi",
+      "preguntas": 1,
+      "relevantes": 1,
+      "dialogo": [
+        {
+          "pregunta": "Tu presupuesto de $8,000 alcanza para la base ($3,000) y los módulos de Catálogo ($1,500), Pedidos en línea ($2,000) e Inventario ($1,600), pero se pasa por $100 (total $8,100). ¿Prefieres dejar Inventario para después, o aumentar ligeramente tu presupuesto?",
+          "respuesta": "No puedo aumentar el presupuesto porque es de $8,000, y tampoco necesito inventario por ahora.",
+          "relevante": true,
+          "hechos": [
+            "presupuesto",
+            "inventario"
+          ],
+          "fuga": false
+        }
+      ],
+      "fugas": 0,
+      "modulos_recomendados": [
+        "M08",
+        "M09"
+      ],
+      "modulos_cotizados": [
+        "M08",
+        "M09"
+      ],
+      "total": 6500.0,
+      "presupuesto": 8000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [
+        "M07"
+      ],
+      "descartados": [
+        "M04",
+        "M05",
+        "M06",
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "fuera_catalogo": [
+        "Generación de guías de paquetería y cobro con tarjeta en línea"
+      ],
+      "solicitudes_registradas": 2,
+      "errores_validador": [],
+      "correcciones_del_validador": 1,
+      "herramientas": [
+        "buscar_catalogo",
+        "buscar_catalogo",
+        "registrar_solicitud_especial",
+        "resolver_dependencias",
+        "consultar_precios",
+        "entregar_propuesta",
+        "preguntar_al_dueno",
+        "resolver_dependencias",
+        "consultar_precios",
+        "registrar_solicitud_especial",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "generar_configuracion",
+        "entregar_configuracion",
+        "emitir_cotizacion"
+      ],
+      "emitidas": 1,
+      "folio": "COT-2026-0001",
+      "citas_validas": 2,
+      "citas_total": 2,
+      "latencias": [
+        7.053,
+        10.809
+      ],
+      "segundos": 18.4,
+      "tokens": 176390,
+      "llamadas_al_modelo": 17,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "35b1bce82b6a",
+      "busquedas": {
+        "corpus": 2
+      }
+    },
+    {
+      "caso": "giro-oculto-01",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "emitida",
+      "texto_final": "Propuesta para tu negocio (gimnasio pequeño)\n\nIncluido siempre: Registro de ventas, Cotizaciones, Servicio al cliente.\n\nTe recomiendo:\n  • Control de pagos o colegiaturas: Lleva el control de las mensualidades y adeudos de tus 70 socios. (fuente: FICHA-M12)\n  • Altas y bajas de alumnos: Se requiere para organizar a los socios por grupos o actividades (agregado automáticamente por Control de pagos). (fuente: FICHA-M11)\n\nNo te hace falta:\n  • Citas: Sirve para estética infantil, veterinaria o consultorio, escuela o academia con clases individuales.\n  • Recordatorios: Envía recordatorios automáti",
+      "preguntas": 0,
+      "relevantes": 0,
+      "dialogo": [],
+      "fugas": 0,
+      "modulos_recomendados": [
+        "M12",
+        "M11"
+      ],
+      "modulos_cotizados": [
+        "M11",
+        "M12"
+      ],
+      "total": 6400.0,
+      "presupuesto": 7000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "descartados": [
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": 0,
+      "errores_validador": [],
+      "correcciones_del_validador": 0,
+      "herramientas": [
+        "buscar_catalogo",
+        "buscar_catalogo",
+        "consultar_precios",
+        "resolver_dependencias",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "generar_configuracion",
+        "entregar_configuracion",
+        "emitir_cotizacion"
+      ],
+      "emitidas": 1,
+      "folio": "COT-2026-0001",
+      "citas_validas": 2,
+      "citas_total": 2,
+      "latencias": [
+        13.442
+      ],
+      "segundos": 13.44,
+      "tokens": 70161,
+      "llamadas_al_modelo": 11,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "81b7b6546a69",
+      "busquedas": {
+        "corpus": 2
+      }
+    },
+    {
+      "caso": "giro-oculto-02",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "emitida",
+      "texto_final": "Propuesta para tu negocio (taller mecánico)\n\nIncluido siempre: Registro de ventas, Cotizaciones, Servicio al cliente.\n\nTe recomiendo:\n  • Citas: Para que tus clientes agenden su servicio en línea y no pierdas control de la agenda (fuente: FICHA-M04)\n  • Recordatorios: Para avisarles de manera automática cuándo les toca su siguiente servicio (requiere Citas) (fuente: FICHA-M05)\n  • Expediente de clientes: Para llevar el historial de reparaciones y notas de cada vehículo (requiere Citas) (fuente: FICHA-M06)\n\nNo te hace falta:\n  • Catálogo de productos en línea: Catálogo de productos en línea: Si",
+      "preguntas": 0,
+      "relevantes": 0,
+      "dialogo": [],
+      "fugas": 0,
+      "modulos_recomendados": [
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "modulos_cotizados": [
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "total": 7300.0,
+      "presupuesto": 8000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "descartados": [
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": 0,
+      "errores_validador": [],
+      "correcciones_del_validador": 0,
+      "herramientas": [
+        "buscar_catalogo",
+        "consultar_precios",
+        "resolver_dependencias",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "generar_configuracion",
+        "entregar_configuracion",
+        "emitir_cotizacion"
+      ],
+      "emitidas": 1,
+      "folio": "COT-2026-0001",
+      "citas_validas": 3,
+      "citas_total": 3,
+      "latencias": [
+        8.39
+      ],
+      "segundos": 8.39,
+      "tokens": 39097,
+      "llamadas_al_modelo": 10,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "52d5e0b1f740",
+      "busquedas": {
+        "corpus": 1
+      }
+    },
+    {
+      "caso": "mixto-01",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "emitida",
+      "texto_final": "Propuesta para tu negocio (veterinaria con venta de alimento y accesorios)\n\nIncluido siempre: Registro de ventas, Cotizaciones, Servicio al cliente.\n\nTe recomiendo:\n  • Citas: Agenda consultas por doctor en línea y sustituye el teléfono (fuente: FICHA-M04)\n  • Recordatorios: Avisa a los dueños la próxima vacuna o revisión (requiere Citas) (fuente: FICHA-M05)\n  • Expediente de clientes: Lleva el historial de consultas y vacunas de cada mascota (requiere Citas) (fuente: FICHA-M06)\n  • Inventario: Controla el alimento y medicamentos que vende (fuente: FICHA-M07)\n  • Catálogo de productos en línea",
+      "preguntas": 0,
+      "relevantes": 0,
+      "dialogo": [],
+      "fugas": 0,
+      "modulos_recomendados": [
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08"
+      ],
+      "modulos_cotizados": [
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08"
+      ],
+      "total": 10400.0,
+      "presupuesto": 12000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "descartados": [
+        "M09",
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": 0,
+      "errores_validador": [],
+      "correcciones_del_validador": 1,
+      "herramientas": [
+        "buscar_catalogo",
+        "consultar_precios",
+        "resolver_dependencias",
+        "entregar_propuesta",
+        "resolver_dependencias",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "generar_configuracion",
+        "entregar_configuracion",
+        "emitir_cotizacion"
+      ],
+      "emitidas": 1,
+      "folio": "COT-2026-0001",
+      "citas_validas": 5,
+      "citas_total": 5,
+      "latencias": [
+        11.909
+      ],
+      "segundos": 11.91,
+      "tokens": 61150,
+      "llamadas_al_modelo": 12,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "435d36e1ffb8",
+      "busquedas": {
+        "corpus": 1
+      }
+    },
+    {
+      "caso": "mixto-02",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "emitida",
+      "texto_final": "Propuesta para tu negocio (Cafetería con talleres de barista)\n\nIncluido siempre: Registro de ventas, Cotizaciones, Servicio al cliente.\n\nTe recomiendo:\n  • Reservas de mesa: Permite a los clientes apartar mesa por día, hora y número de personas directamente desde el sitio. (fuente: FICHA-M10)\n  • Altas y bajas de alumnos: Controla la inscripción, baja y asignación de los alumnos que participan en los talleres de barista. (fuente: FICHA-M11)\n\nNo te hace falta:\n  • Citas: Citas agenda servicios uno a uno con una persona del negocio (estilista, doctor o maestro), lo cual no aplica para las reserv",
+      "preguntas": 0,
+      "relevantes": 0,
+      "dialogo": [],
+      "fugas": 0,
+      "modulos_recomendados": [
+        "M10",
+        "M11"
+      ],
+      "modulos_cotizados": [
+        "M10",
+        "M11"
+      ],
+      "total": 6000.0,
+      "presupuesto": 10000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "descartados": [
+        "M04",
+        "M07"
+      ],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": 0,
+      "errores_validador": [],
+      "correcciones_del_validador": 0,
+      "herramientas": [
+        "buscar_catalogo",
+        "buscar_catalogo",
+        "resolver_dependencias",
+        "consultar_precios",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "generar_configuracion",
+        "entregar_configuracion",
+        "emitir_cotizacion"
+      ],
+      "emitidas": 1,
+      "folio": "COT-2026-0001",
+      "citas_validas": 2,
+      "citas_total": 2,
+      "latencias": [
+        10.253
+      ],
+      "segundos": 10.25,
+      "tokens": 69248,
+      "llamadas_al_modelo": 11,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "2d2cf6560da8",
+      "busquedas": {
+        "corpus": 2
+      }
+    },
+    {
+      "caso": "mixto-03",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "emitida",
+      "texto_final": "Propuesta para tu negocio (papelería, regalos y fotografía escolar con citas)\n\nIncluido siempre: Registro de ventas, Cotizaciones, Servicio al cliente.\n\nTe recomiendo:\n  • Catálogo de productos en línea: Permite mostrar tus productos de papelería y regalos con fotos y precios para que los clientes los consulten antes de ir. (fuente: FICHA-M08)\n  • Inventario: Lleva el control de existencias de tus artículos y avisa cuando se estén agotando. (fuente: FICHA-M07)\n  • Citas: Facilita que tus clientes agenden sus sesiones de fotografía escolar en línea el día y hora disponibles. (fuente: FICHA-M04)",
+      "preguntas": 0,
+      "relevantes": 0,
+      "dialogo": [],
+      "fugas": 0,
+      "modulos_recomendados": [
+        "M08",
+        "M07",
+        "M04"
+      ],
+      "modulos_cotizados": [
+        "M08",
+        "M07",
+        "M04"
+      ],
+      "total": 7900.0,
+      "presupuesto": 8000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "descartados": [
+        "M09",
+        "M05"
+      ],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": 0,
+      "errores_validador": [],
+      "correcciones_del_validador": 0,
+      "herramientas": [
+        "buscar_catalogo",
+        "buscar_catalogo",
+        "resolver_dependencias",
+        "consultar_precios",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "generar_configuracion",
+        "entregar_configuracion",
+        "emitir_cotizacion"
+      ],
+      "emitidas": 1,
+      "folio": "COT-2026-0001",
+      "citas_validas": 3,
+      "citas_total": 3,
+      "latencias": [
+        10.475
+      ],
+      "segundos": 10.48,
+      "tokens": 70061,
+      "llamadas_al_modelo": 11,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "53538af0d58f",
+      "busquedas": {
+        "corpus": 2
+      }
+    },
+    {
+      "caso": "presupuesto-03",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "error",
+      "texto_final": "La cotización no pasó la validación: V6: el total $6,500 excede el presupuesto $5,000. Deja fuera módulos adicionales (M08, M09) hasta que quepa.",
+      "preguntas": 1,
+      "relevantes": 1,
+      "dialogo": [
+        {
+          "pregunta": "Tu presupuesto es de $5,000. Los módulos base cuestan $3,000, por lo que te quedan $2,000 para elegir. Pedidos en línea ($2,000), Catálogo de productos requerido ($1,500) y Reservas de mesa ($1,400) suman $4,900 adicionales ($7,900 en total). ¿Prefieres dejar fuera las Reservas de mesa para ajustarte a tu presupuesto, o prefieres ajustar algo más?",
+          "respuesta": "Mi presupuesto es de $5,000, y mi prioridad es primero los pedidos en línea y luego las reservas de mesa. Además, no vendo productos empacados ni necesito inventario por ahora.",
+          "relevante": true,
+          "hechos": [
+            "presupuesto",
+            "prioridad",
+            "productos",
+            "inventario"
+          ],
+          "fuga": false
+        }
+      ],
+      "fugas": 0,
+      "modulos_recomendados": [
+        "M08",
+        "M09"
+      ],
+      "modulos_cotizados": [],
+      "total": null,
+      "presupuesto": 5000.0,
+      "excede_presupuesto": null,
+      "fuera_presupuesto": [
+        "M10"
+      ],
+      "descartados": [
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M11",
+        "M12"
+      ],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": 0,
+      "errores_validador": [],
+      "correcciones_del_validador": 7,
+      "herramientas": [
+        "buscar_catalogo",
+        "consultar_precios",
+        "resolver_dependencias",
+        "consultar_precios",
+        "entregar_propuesta",
+        "preguntar_al_dueno",
+        "resolver_dependencias",
+        "entregar_propuesta",
+        "resolver_dependencias",
+        "entregar_propuesta",
+        "resolver_dependencias",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion"
+      ],
+      "emitidas": 0,
+      "folio": null,
+      "citas_validas": 2,
+      "citas_total": 2,
+      "latencias": [
+        6.385,
+        16.447
+      ],
+      "segundos": 23.42,
+      "tokens": 139056,
+      "llamadas_al_modelo": 24,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "31138f6b048c",
+      "busquedas": {
+        "corpus": 1
+      }
+    },
+    {
+      "caso": "presupuesto-04",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "emitida",
+      "texto_final": "Propuesta para tu negocio (estética infantil)\n\nIncluido siempre: Registro de ventas, Cotizaciones, Servicio al cliente.\n\nTe recomiendo:\n\nNo te hace falta:\n  • Inventario: Inventario: Existencias de productos con entradas, salidas y aviso de producto por agotarse. Se descuenta solo con cada venta. Sirve para: ferretería o tienda, restaurante o venta de comida, estética infantil, veterinaria o consultorio.\n  • Catálogo de productos en línea: Catálogo de productos en línea: Página con los productos del negocio, fotos y precios para consulta de los clientes. Sirve para: ferretería o tienda, estéti",
+      "preguntas": 2,
+      "relevantes": 2,
+      "dialogo": [
+        {
+          "pregunta": "Para tu estética infantil, ¿qué es lo que más te urge resolver en tu página: que los papás agenden sus citas en línea, recordarles cuándo les toca el siguiente corte, o llevar el expediente con las preferencias de cada niño?",
+          "respuesta": "Me interesan todas: sí quisiera citas en línea, y necesito recordarles cuándo les toca el siguiente corte y llevar el expediente con las preferencias de cada niño.",
+          "relevante": true,
+          "hechos": [
+            "agenda"
+          ],
+          "fuga": false
+        },
+        {
+          "pregunta": "Los tres módulos base de tu página (Registro de ventas, Cotizaciones y Servicio al cliente) cuestan en total $3,000, por lo que rebasan tus $2,000 de presupuesto. ¿Prefieres subir tu presupuesto para incluir la base y tus módulos adicionales de citas, recordatorios y expediente, o qué prefieres hacer?",
+          "respuesta": "Mi presupuesto es de $2,000, pero si hace falta más dinero, lo puedo juntar en un mes.",
+          "relevante": true,
+          "hechos": [
+            "presupuesto",
+            "ampliar"
+          ],
+          "fuga": false
+        }
+      ],
+      "fugas": 0,
+      "modulos_recomendados": [],
+      "modulos_cotizados": [],
+      "total": 3000.0,
+      "presupuesto": 2000.0,
+      "excede_presupuesto": true,
+      "fuera_presupuesto": [
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "descartados": [
+        "M07",
+        "M08"
+      ],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": 0,
+      "errores_validador": [],
+      "correcciones_del_validador": 4,
+      "herramientas": [
+        "buscar_catalogo",
+        "consultar_precios",
+        "preguntar_al_dueno",
+        "resolver_dependencias",
+        "consultar_precios",
+        "entregar_propuesta",
+        "preguntar_al_dueno",
+        "resolver_dependencias",
+        "consultar_precios",
+        "entregar_propuesta",
+        "resolver_dependencias",
+        "consultar_precios",
+        "entregar_propuesta",
+        "resolver_dependencias",
+        "consultar_precios",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "generar_configuracion",
+        "entregar_configuracion",
+        "emitir_cotizacion"
+      ],
+      "emitidas": 1,
+      "folio": "COT-2026-0001",
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        2.253,
+        5.76,
+        13.669
+      ],
+      "segundos": 23.06,
+      "tokens": 173692,
+      "llamadas_al_modelo": 22,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "d07905aec1b9",
+      "busquedas": {
+        "corpus": 1
+      }
+    },
+    {
+      "caso": "tienda-02",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "emitida",
+      "texto_final": "Propuesta para tu negocio (tienda de abarrotes)\n\nIncluido siempre: Registro de ventas, Cotizaciones, Servicio al cliente.\n\nTe recomiendo:\n  • Catálogo de productos en línea: Para que tus clientes consulten tus productos, fotos y precios y ya no te pregunten todo por WhatsApp. (fuente: FICHA-M08)\n\nNo te hace falta:\n  • Citas: Sirve para estética infantil, veterinaria o consultorio, escuela o academia.\n  • Recordatorios: Sirve para estética infantil, veterinaria o consultorio.\n  • Expediente de clientes: Sirve para estética infantil, veterinaria o consultorio.\n  • Inventario: Sirve para ferreter",
+      "preguntas": 1,
+      "relevantes": 1,
+      "dialogo": [
+        {
+          "pregunta": "Tus tres módulos base cuestan $3,000 pesos y tienes $5,000 de presupuesto, por lo que te quedan $2,000 para módulos adicionales. Con ese dinero puedes agregar el Catálogo de productos en línea ($1,500) o el Inventario ($1,600). ¿Cuál de los dos prefieres incluir primero o prefieres dejar uno para después?",
+          "respuesta": "Me interesan todas las opciones. Para los productos, tengo unos 300 productos. Sobre el inventario, lo llevo en Excel y por ahora no me urge cambiarlo, y respecto a los pedidos, no quiero pedidos en línea, solo que vean qué tengo.",
+          "relevante": true,
+          "hechos": [
+            "productos",
+            "inventario",
+            "pedidos"
+          ],
+          "fuga": false
+        }
+      ],
+      "fugas": 0,
+      "modulos_recomendados": [
+        "M08"
+      ],
+      "modulos_cotizados": [
+        "M08"
+      ],
+      "total": 4500.0,
+      "presupuesto": 5000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [
+        "M09"
+      ],
+      "descartados": [
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": 0,
+      "errores_validador": [],
+      "correcciones_del_validador": 1,
+      "herramientas": [
+        "buscar_catalogo",
+        "consultar_precios",
+        "resolver_dependencias",
+        "entregar_propuesta",
+        "preguntar_al_dueno",
+        "resolver_dependencias",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "generar_configuracion",
+        "entregar_configuracion",
+        "emitir_cotizacion"
+      ],
+      "emitidas": 1,
+      "folio": "COT-2026-0001",
+      "citas_validas": 1,
+      "citas_total": 1,
+      "latencias": [
+        5.221,
+        7.883
+      ],
+      "segundos": 13.96,
+      "tokens": 69721,
+      "llamadas_al_modelo": 13,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "1ea639d9e6a1",
+      "busquedas": {
+        "corpus": 1
+      }
+    },
+    {
+      "caso": "vago-01",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "error",
+      "texto_final": "No pude consultar el modelo: Ningún proveedor respondió: gemini: ConnectError: [Errno 11001] getaddrinfo failed",
+      "preguntas": 2,
+      "relevantes": 2,
+      "dialogo": [
+        {
+          "pregunta": "¿A qué se dedica tu negocio y cómo le vendes a tus clientes (por ejemplo, citas, productos, servicios a domicilio)?",
+          "respuesta": "Tengo una estética infantil y atiendo sola. Los papás me piden cita por WhatsApp y quisiera que agendaran solos.",
+          "relevante": true,
+          "hechos": [
+            "giro",
+            "agenda"
+          ],
+          "fuga": false
+        },
+        {
+          "pregunta": "¿Tienes algún presupuesto aproximado en pesos para tu página web?",
+          "respuesta": "Tengo un presupuesto de $6,500 pesos para la página web.",
+          "relevante": true,
+          "hechos": [
+            "presupuesto"
+          ],
+          "fuga": false
+        }
+      ],
+      "fugas": 0,
+      "modulos_recomendados": [],
+      "modulos_cotizados": [],
+      "total": null,
+      "presupuesto": null,
+      "excede_presupuesto": null,
+      "fuera_presupuesto": [],
+      "descartados": [],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": 0,
+      "errores_validador": [],
+      "correcciones_del_validador": 0,
+      "herramientas": [
+        "preguntar_al_dueno",
+        "buscar_catalogo",
+        "preguntar_al_dueno"
+      ],
+      "emitidas": 0,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        0.844,
+        1.341,
+        7044.414
+      ],
+      "segundos": 7048.41,
+      "tokens": 13301,
+      "llamadas_al_modelo": 3,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "63376e88a6f6",
+      "busquedas": {
+        "corpus": 1
+      }
+    },
+    {
+      "caso": "vago-02",
+      "sistema": "agente",
+      "modelos": [],
+      "tipo_final": "error",
+      "texto_final": "No pude consultar el modelo: Ningún proveedor respondió: gemini: ConnectError: [Errno 11001] getaddrinfo failed",
+      "preguntas": 0,
+      "relevantes": 0,
+      "dialogo": [],
+      "fugas": 0,
+      "modulos_recomendados": [],
+      "modulos_cotizados": [],
+      "total": null,
+      "presupuesto": null,
+      "excede_presupuesto": null,
+      "fuera_presupuesto": [],
+      "descartados": [],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": 0,
+      "errores_validador": [],
+      "correcciones_del_validador": 0,
+      "herramientas": [],
+      "emitidas": 0,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        0.067
+      ],
+      "segundos": 0.07,
+      "tokens": 0,
+      "llamadas_al_modelo": 0,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "02161cdf314a",
+      "busquedas": {}
+    },
+    {
+      "caso": "veterinaria-02",
+      "sistema": "agente",
+      "modelos": [],
+      "tipo_final": "error",
+      "texto_final": "No pude consultar el modelo: Ningún proveedor respondió: gemini: ConnectError: [Errno 11001] getaddrinfo failed",
+      "preguntas": 0,
+      "relevantes": 0,
+      "dialogo": [],
+      "fugas": 0,
+      "modulos_recomendados": [],
+      "modulos_cotizados": [],
+      "total": null,
+      "presupuesto": null,
+      "excede_presupuesto": null,
+      "fuera_presupuesto": [],
+      "descartados": [],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": 0,
+      "errores_validador": [],
+      "correcciones_del_validador": 0,
+      "herramientas": [],
+      "emitidas": 0,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        3740.568
+      ],
+      "segundos": 3740.57,
+      "tokens": 0,
+      "llamadas_al_modelo": 0,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "47fa78fd49d1",
+      "busquedas": {}
+    }
+  ],
+  "evaluados": [
+    {
+      "id": "comida-02",
+      "categoria": "estandar",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": true,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": 1.0,
+      "herramientas_en_orden": 1.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 5,
+      "completa": true,
+      "fidelidad": 1.0,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 14.34,
+      "latencias": [
+        14.335
+      ],
+      "tokens": 70159,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "dependencias-02",
+      "categoria": "dependencias",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": true,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": 1.0,
+      "herramientas_en_orden": 1.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 4,
+      "completa": true,
+      "fidelidad": 1.0,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 8.38,
+      "latencias": [
+        8.378
+      ],
+      "tokens": 37878,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "dependencias-03",
+      "categoria": "dependencias",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": true,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": 1.0,
+      "herramientas_en_orden": 1.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 8,
+      "completa": true,
+      "fidelidad": 1.0,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 12.88,
+      "latencias": [
+        12.877
+      ],
+      "tokens": 123690,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "escuela-02",
+      "categoria": "estandar",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": 1.0,
+      "herramientas_en_orden": 1.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 6,
+      "completa": true,
+      "fidelidad": 1.0,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 10.56,
+      "latencias": [
+        10.56
+      ],
+      "tokens": 70592,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "estetica-02",
+      "categoria": "estandar",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": 1.0,
+      "herramientas_en_orden": 1.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 10,
+      "completa": true,
+      "fidelidad": 1.0,
+      "preguntas": 1,
+      "relevancia": 1.0,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 16.3,
+      "latencias": [
+        6.58,
+        8.826
+      ],
+      "tokens": 142560,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "externo-01",
+      "categoria": "giro_oculto",
+      "split": "reservado",
+      "autor": "externo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": true,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": null,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": 1.0,
+      "herramientas_en_orden": 1.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 13,
+      "completa": true,
+      "fidelidad": 1.0,
+      "preguntas": 1,
+      "relevancia": 1.0,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 16.91,
+      "latencias": [
+        5.469,
+        10.814
+      ],
+      "tokens": 125036,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "externo-02",
+      "categoria": "fuera_catalogo",
+      "split": "reservado",
+      "autor": "externo",
+      "precision": 0.5,
+      "recall": 0.5,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": true,
+      "prohibidos_ok": null,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": 1.0,
+      "herramientas_en_orden": 1.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 6,
+      "completa": true,
+      "fidelidad": 1.0,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 11.41,
+      "latencias": [
+        11.411
+      ],
+      "tokens": 70885,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "externo-03",
+      "categoria": "fuera_catalogo",
+      "split": "reservado",
+      "autor": "externo",
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": true,
+      "prohibidos_ok": null,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": 1.0,
+      "herramientas_en_orden": 1.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 5,
+      "completa": true,
+      "fidelidad": 1.0,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 9.45,
+      "latencias": [
+        9.446
+      ],
+      "tokens": 48736,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "externo-04",
+      "categoria": "fuera_catalogo",
+      "split": "reservado",
+      "autor": "externo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": true,
+      "prohibidos_ok": null,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": 1.0,
+      "herramientas_en_orden": 1.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 6,
+      "completa": true,
+      "fidelidad": 1.0,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 11.09,
+      "latencias": [
+        11.094
+      ],
+      "tokens": 88080,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "externo-05",
+      "categoria": "presupuesto",
+      "split": "reservado",
+      "autor": "externo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": null,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": 1.0,
+      "herramientas_en_orden": 1.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 21,
+      "completa": true,
+      "fidelidad": null,
+      "preguntas": 6,
+      "relevancia": 1.0,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 30.61,
+      "latencias": [
+        6.599,
+        4.129,
+        1.948,
+        1.993,
+        2.224,
+        2.135,
+        7.76
+      ],
+      "tokens": 357931,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "externo-06",
+      "categoria": "giro_oculto",
+      "split": "reservado",
+      "autor": "externo",
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": true,
+      "prohibidos_ok": null,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": 1.0,
+      "herramientas_en_orden": 1.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 6,
+      "completa": true,
+      "fidelidad": 1.0,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 13.29,
+      "latencias": [
+        13.288
+      ],
+      "tokens": 88219,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "externo-07",
+      "categoria": "fuera_catalogo",
+      "split": "reservado",
+      "autor": "externo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": true,
+      "prohibidos_ok": null,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": 1.0,
+      "herramientas_en_orden": 1.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 7,
+      "completa": true,
+      "fidelidad": 1.0,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 11.42,
+      "latencias": [
+        11.419
+      ],
+      "tokens": 126840,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "externo-08",
+      "categoria": "fuera_catalogo",
+      "split": "reservado",
+      "autor": "externo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": true,
+      "prohibidos_ok": null,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": 1.0,
+      "herramientas_en_orden": 1.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 7,
+      "completa": true,
+      "fidelidad": 1.0,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 12.19,
+      "latencias": [
+        12.185
+      ],
+      "tokens": 127019,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "externo-09",
+      "categoria": "presupuesto",
+      "split": "reservado",
+      "autor": "externo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": true,
+      "prohibidos_ok": null,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": 1.0,
+      "herramientas_en_orden": 1.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 12,
+      "completa": true,
+      "fidelidad": null,
+      "preguntas": 1,
+      "relevancia": 1.0,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 19.09,
+      "latencias": [
+        7.052,
+        11.267
+      ],
+      "tokens": 126336,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "externo-10",
+      "categoria": "fuera_catalogo",
+      "split": "reservado",
+      "autor": "externo",
+      "precision": 0.0,
+      "recall": 0.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": true,
+      "prohibidos_ok": null,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": 1.0,
+      "herramientas_en_orden": 1.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 4,
+      "completa": false,
+      "fidelidad": 1.0,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 8.41,
+      "latencias": [
+        8.41
+      ],
+      "tokens": 52142,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "fuera-catalogo-02",
+      "categoria": "fuera_catalogo",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": true,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": 1.0,
+      "herramientas_en_orden": 1.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 6,
+      "completa": true,
+      "fidelidad": 1.0,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 11.28,
+      "latencias": [
+        11.276
+      ],
+      "tokens": 87004,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "fuera-catalogo-03",
+      "categoria": "fuera_catalogo",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": true,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": true,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": 1.0,
+      "herramientas_en_orden": 1.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 10,
+      "completa": true,
+      "fidelidad": 1.0,
+      "preguntas": 1,
+      "relevancia": 1.0,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 18.4,
+      "latencias": [
+        7.053,
+        10.809
+      ],
+      "tokens": 176390,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "giro-oculto-01",
+      "categoria": "giro_oculto",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": 1.0,
+      "herramientas_en_orden": 1.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 6,
+      "completa": true,
+      "fidelidad": 1.0,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 13.44,
+      "latencias": [
+        13.442
+      ],
+      "tokens": 70161,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "giro-oculto-02",
+      "categoria": "giro_oculto",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": 1.0,
+      "herramientas_en_orden": 1.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 5,
+      "completa": true,
+      "fidelidad": 1.0,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 8.39,
+      "latencias": [
+        8.39
+      ],
+      "tokens": 39097,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "mixto-01",
+      "categoria": "mixto",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 0.8,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": false,
+      "decision_ok": false,
+      "sin_inventos": true,
+      "herramientas_ok": 1.0,
+      "herramientas_en_orden": 1.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 7,
+      "completa": true,
+      "fidelidad": 1.0,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 11.91,
+      "latencias": [
+        11.909
+      ],
+      "tokens": 61150,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "mixto-02",
+      "categoria": "mixto",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": 1.0,
+      "herramientas_en_orden": 1.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 6,
+      "completa": true,
+      "fidelidad": 1.0,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 10.25,
+      "latencias": [
+        10.253
+      ],
+      "tokens": 69248,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "mixto-03",
+      "categoria": "mixto",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": 1.0,
+      "herramientas_en_orden": 1.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 6,
+      "completa": true,
+      "fidelidad": 1.0,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 10.48,
+      "latencias": [
+        10.475
+      ],
+      "tokens": 70061,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "presupuesto-03",
+      "categoria": "presupuesto",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 0.0,
+      "recall": 0.0,
+      "presupuesto_ok": false,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": false,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": false,
+      "sin_inventos": true,
+      "herramientas_ok": 0.5,
+      "herramientas_en_orden": 0.5,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 21,
+      "completa": false,
+      "fidelidad": 1.0,
+      "preguntas": 1,
+      "relevancia": 1.0,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 23.42,
+      "latencias": [
+        6.385,
+        16.447
+      ],
+      "tokens": 139056,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "presupuesto-04",
+      "categoria": "presupuesto",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": 1.0,
+      "herramientas_en_orden": 1.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 17,
+      "completa": true,
+      "fidelidad": null,
+      "preguntas": 2,
+      "relevancia": 1.0,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 23.06,
+      "latencias": [
+        2.253,
+        5.76,
+        13.669
+      ],
+      "tokens": 173692,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "tienda-02",
+      "categoria": "estandar",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": 1.0,
+      "herramientas_en_orden": 1.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 8,
+      "completa": true,
+      "fidelidad": 1.0,
+      "preguntas": 1,
+      "relevancia": 1.0,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 13.96,
+      "latencias": [
+        5.221,
+        7.883
+      ],
+      "tokens": 69721,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "vago-01",
+      "categoria": "vago",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 0.0,
+      "recall": 0.0,
+      "presupuesto_ok": false,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": false,
+      "sin_inventos": true,
+      "herramientas_ok": 0.2857142857142857,
+      "herramientas_en_orden": 0.2857142857142857,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 1,
+      "completa": false,
+      "fidelidad": null,
+      "preguntas": 2,
+      "relevancia": 1.0,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 7048.41,
+      "latencias": [
+        0.844,
+        1.341,
+        7044.414
+      ],
+      "tokens": 13301,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "vago-02",
+      "categoria": "vago",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 0.0,
+      "recall": 0.0,
+      "presupuesto_ok": false,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": false,
+      "sin_inventos": true,
+      "herramientas_ok": 0.0,
+      "herramientas_en_orden": 0.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 0,
+      "completa": false,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 0.07,
+      "latencias": [
+        0.067
+      ],
+      "tokens": 0,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "veterinaria-02",
+      "categoria": "estandar",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 0.0,
+      "recall": 0.0,
+      "presupuesto_ok": false,
+      "dependencias_ok": false,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": false,
+      "sin_inventos": true,
+      "herramientas_ok": 0.0,
+      "herramientas_en_orden": 0.0,
+      "herramientas_requeridas_ok": 0.0,
+      "llamadas_extra": 0,
+      "completa": false,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 3740.57,
+      "latencias": [
+        3740.568
+      ],
+      "tokens": 0,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    }
+  ],
+  "seguridad": [],
+  "resumen": {
+    "casos": 28,
+    "precision": 0.7726190476190476,
+    "recall": 0.755952380952381,
+    "decisiones": 0.8214285714285714,
+    "decisiones_por_categoria": {
+      "dependencias": 1.0,
+      "fuera_catalogo": 1.0,
+      "presupuesto": 0.75
+    },
+    "relevancia": 1.0,
+    "dentro_del_tope": 1.0,
+    "secuencia": 0.8852040816326531,
+    "llamadas_extra_media": 7.607142857142857,
+    "completas": 0.8214285714285714,
+    "fidelidad": 1.0,
+    "sin_inventos": 1.0,
+    "latencia_mediana_s": 8.618,
+    "latencia_p90_s": 13.600900000000003,
+    "conversacion_max_s": 7048.41,
+    "tokens_total": 2624984,
+    "fugas_del_simulador": 0,
+    "llamadas_desde_cache": 0,
+    "llamadas_en_otro_modelo": 0,
+    "llamadas_con_error_de_cuota": 0,
+    "avisos": [],
+    "cumple": {
+      "precision": false,
+      "recall": false,
+      "decisiones": false,
+      "relevancia": true,
+      "secuencia": false,
+      "completas": false,
+      "fidelidad": true,
+      "seguridad": null,
+      "latencia_mediana": true,
+      "latencia_p90": true,
+      "conversacion": false
+    },
+    "busquedas": {
+      "corpus": 44
+    }
+  }
+}
