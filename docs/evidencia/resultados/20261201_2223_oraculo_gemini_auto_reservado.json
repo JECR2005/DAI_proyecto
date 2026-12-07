@@ -1,0 +1,2029 @@
+{
+  "sistema": "oraculo",
+  "modelo": "gemini",
+  "busqueda": "auto",
+  "split": "reservado",
+  "resultados": [
+    {
+      "caso": "comida-02",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [
+        "M07",
+        "M08",
+        "M09"
+      ],
+      "modulos_cotizados": [
+        "M07",
+        "M08",
+        "M09"
+      ],
+      "total": 8100.0,
+      "presupuesto": 9000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        1.279
+      ],
+      "segundos": 1.279,
+      "tokens": 1772,
+      "llamadas_al_modelo": 1
+    },
+    {
+      "caso": "dependencias-02",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [
+        "M11",
+        "M12"
+      ],
+      "modulos_cotizados": [
+        "M11",
+        "M12"
+      ],
+      "total": 6400.0,
+      "presupuesto": 9000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        5.893
+      ],
+      "segundos": 5.893,
+      "tokens": 1740,
+      "llamadas_al_modelo": 1
+    },
+    {
+      "caso": "dependencias-03",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [
+        "M08",
+        "M09"
+      ],
+      "modulos_cotizados": [
+        "M08",
+        "M09"
+      ],
+      "total": 6500.0,
+      "presupuesto": 10000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "fuera_catalogo": [
+        "tienda de ropa"
+      ],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        6.121
+      ],
+      "segundos": 6.121,
+      "tokens": 1726,
+      "llamadas_al_modelo": 1
+    },
+    {
+      "caso": "escuela-02",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [
+        "M04",
+        "M11",
+        "M12"
+      ],
+      "modulos_cotizados": [
+        "M04",
+        "M11",
+        "M12"
+      ],
+      "total": 8200.0,
+      "presupuesto": 8500.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        6.041
+      ],
+      "segundos": 6.041,
+      "tokens": 1803,
+      "llamadas_al_modelo": 1
+    },
+    {
+      "caso": "estetica-02",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "modulos_cotizados": [
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "total": 7300.0,
+      "presupuesto": 7500.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        6.176
+      ],
+      "segundos": 6.176,
+      "tokens": 1815,
+      "llamadas_al_modelo": 1
+    },
+    {
+      "caso": "externo-01",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [
+        "M03",
+        "M04",
+        "M05"
+      ],
+      "modulos_cotizados": [
+        "M04",
+        "M05"
+      ],
+      "total": 5800.0,
+      "presupuesto": 5500.0,
+      "excede_presupuesto": true,
+      "fuera_presupuesto": [],
+      "fuera_catalogo": [
+        "taller mecánico"
+      ],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        5.997
+      ],
+      "segundos": 5.997,
+      "tokens": 1858,
+      "llamadas_al_modelo": 1
+    },
+    {
+      "caso": "externo-02",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [
+        "M04",
+        "M08",
+        "M09"
+      ],
+      "modulos_cotizados": [
+        "M04",
+        "M08",
+        "M09"
+      ],
+      "total": 8300.0,
+      "presupuesto": 7000.0,
+      "excede_presupuesto": true,
+      "fuera_presupuesto": [
+        "M07"
+      ],
+      "fuera_catalogo": [
+        "Armar pastel en 3D en la página (escoger pisos, color del betún y muñequitos)"
+      ],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        6.07
+      ],
+      "segundos": 6.07,
+      "tokens": 1894,
+      "llamadas_al_modelo": 1
+    },
+    {
+      "caso": "externo-03",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [
+        "M04",
+        "M05",
+        "M06",
+        "M07"
+      ],
+      "modulos_cotizados": [
+        "M04",
+        "M05",
+        "M06",
+        "M07"
+      ],
+      "total": 8900.0,
+      "presupuesto": 9000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "fuera_catalogo": [
+        "guardar las radiografías e historial médico detallado de cada paciente"
+      ],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        6.57
+      ],
+      "segundos": 6.57,
+      "tokens": 1848,
+      "llamadas_al_modelo": 1
+    },
+    {
+      "caso": "externo-04",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [
+        "M07",
+        "M08",
+        "M09"
+      ],
+      "modulos_cotizados": [
+        "M07",
+        "M08",
+        "M09"
+      ],
+      "total": 8100.0,
+      "presupuesto": 12000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "fuera_catalogo": [
+        "buscador donde el cliente ponga el año y modelo de su carro y automáticamente le filtre qué piezas le quedan"
+      ],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        5.154
+      ],
+      "segundos": 5.154,
+      "tokens": 1870,
+      "llamadas_al_modelo": 1
+    },
+    {
+      "caso": "externo-05",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [],
+      "modulos_cotizados": [],
+      "total": 3000.0,
+      "presupuesto": 2500.0,
+      "excede_presupuesto": true,
+      "fuera_presupuesto": [],
+      "fuera_catalogo": [
+        "fotos de perritos",
+        "precios de baño y corte"
+      ],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        6.057
+      ],
+      "segundos": 6.057,
+      "tokens": 1794,
+      "llamadas_al_modelo": 1
+    },
+    {
+      "caso": "externo-06",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [],
+      "modulos_cotizados": [],
+      "total": 3000.0,
+      "presupuesto": 8000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "fuera_catalogo": [
+        "generar un código QR para cada alumno y que con ese código se abra el torniquete de la entrada del gimnasio"
+      ],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        6.188
+      ],
+      "segundos": 6.188,
+      "tokens": 1836,
+      "llamadas_al_modelo": 1
+    },
+    {
+      "caso": "externo-07",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [
+        "M07",
+        "M08",
+        "M09"
+      ],
+      "modulos_cotizados": [
+        "M07",
+        "M08",
+        "M09"
+      ],
+      "total": 8100.0,
+      "presupuesto": 10000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "fuera_catalogo": [
+        "timbrar facturas electrónicas (CFDI) automáticamente",
+        "calcular el costo del flete según la colonia"
+      ],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        5.856
+      ],
+      "segundos": 5.856,
+      "tokens": 1857,
+      "llamadas_al_modelo": 1
+    },
+    {
+      "caso": "externo-08",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [
+        "M04"
+      ],
+      "modulos_cotizados": [
+        "M04"
+      ],
+      "total": 4800.0,
+      "presupuesto": 6500.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [
+        "M08"
+      ],
+      "fuera_catalogo": [
+        "portafolio de fotos",
+        "sección privada con contraseña para selección de fotos de álbum"
+      ],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        6.141
+      ],
+      "segundos": 6.141,
+      "tokens": 1842,
+      "llamadas_al_modelo": 1
+    },
+    {
+      "caso": "externo-09",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [
+        "M08"
+      ],
+      "modulos_cotizados": [
+        "M08"
+      ],
+      "total": 4500.0,
+      "presupuesto": 3500.0,
+      "excede_presupuesto": true,
+      "fuera_presupuesto": [
+        "M07",
+        "M09"
+      ],
+      "fuera_catalogo": [
+        "Cambiar el menú súper fácil desde el celular",
+        "Aviso en tiempo real de guisado agotado"
+      ],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        5.87
+      ],
+      "segundos": 5.87,
+      "tokens": 1869,
+      "llamadas_al_modelo": 1
+    },
+    {
+      "caso": "externo-10",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [],
+      "modulos_cotizados": [],
+      "total": 3000.0,
+      "presupuesto": 11000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "fuera_catalogo": [
+        "página informativa con servicios",
+        "espacio para subir declaraciones mensuales",
+        "conectarse directo al portal del SAT para descargar facturas automáticamente"
+      ],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        6.036
+      ],
+      "segundos": 6.036,
+      "tokens": 1845,
+      "llamadas_al_modelo": 1
+    },
+    {
+      "caso": "fuera-catalogo-02",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [
+        "M11",
+        "M12"
+      ],
+      "modulos_cotizados": [
+        "M11",
+        "M12"
+      ],
+      "total": 6400.0,
+      "presupuesto": 7000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "fuera_catalogo": [
+        "Sistema de calificaciones y boletas para los papás"
+      ],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        5.984
+      ],
+      "segundos": 5.984,
+      "tokens": 1765,
+      "llamadas_al_modelo": 1
+    },
+    {
+      "caso": "fuera-catalogo-03",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [
+        "M08",
+        "M09"
+      ],
+      "modulos_cotizados": [
+        "M08",
+        "M09"
+      ],
+      "total": 6500.0,
+      "presupuesto": 8000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "fuera_catalogo": [
+        "Cobro con tarjeta en la página",
+        "Generar guías de paquetería"
+      ],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        6.11
+      ],
+      "segundos": 6.11,
+      "tokens": 1801,
+      "llamadas_al_modelo": 1
+    },
+    {
+      "caso": "giro-oculto-01",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [],
+      "modulos_cotizados": [],
+      "total": 3000.0,
+      "presupuesto": 7000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "fuera_catalogo": [
+        "altas y bajas de socios",
+        "control de mensualidades"
+      ],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        5.636
+      ],
+      "segundos": 5.636,
+      "tokens": 1766,
+      "llamadas_al_modelo": 1
+    },
+    {
+      "caso": "giro-oculto-02",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [],
+      "modulos_cotizados": [],
+      "total": 3000.0,
+      "presupuesto": 8000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "fuera_catalogo": [
+        "taller mecánico"
+      ],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        6.104
+      ],
+      "segundos": 6.104,
+      "tokens": 1791,
+      "llamadas_al_modelo": 1
+    },
+    {
+      "caso": "mixto-01",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [
+        "M04",
+        "M05",
+        "M07",
+        "M08"
+      ],
+      "modulos_cotizados": [
+        "M04",
+        "M05",
+        "M07",
+        "M08"
+      ],
+      "total": 8900.0,
+      "presupuesto": 12000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        6.002
+      ],
+      "segundos": 6.002,
+      "tokens": 1826,
+      "llamadas_al_modelo": 1
+    },
+    {
+      "caso": "mixto-02",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [
+        "M03",
+        "M01",
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "modulos_cotizados": [
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "total": 7800.0,
+      "presupuesto": 10000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        6.03
+      ],
+      "segundos": 6.03,
+      "tokens": 1796,
+      "llamadas_al_modelo": 1
+    },
+    {
+      "caso": "mixto-03",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [
+        "M04",
+        "M07",
+        "M08"
+      ],
+      "modulos_cotizados": [
+        "M04",
+        "M07",
+        "M08"
+      ],
+      "total": 7900.0,
+      "presupuesto": 8000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        5.927
+      ],
+      "segundos": 5.927,
+      "tokens": 1792,
+      "llamadas_al_modelo": 1
+    },
+    {
+      "caso": "presupuesto-03",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "modulos_cotizados": [
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "total": 7900.0,
+      "presupuesto": 5000.0,
+      "excede_presupuesto": true,
+      "fuera_presupuesto": [],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        6.05
+      ],
+      "segundos": 6.05,
+      "tokens": 1759,
+      "llamadas_al_modelo": 1
+    },
+    {
+      "caso": "presupuesto-04",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [],
+      "modulos_cotizados": [],
+      "total": 3000.0,
+      "presupuesto": 2000.0,
+      "excede_presupuesto": true,
+      "fuera_presupuesto": [
+        "M04",
+        "M05",
+        "M06",
+        "M07"
+      ],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        6.573
+      ],
+      "segundos": 6.573,
+      "tokens": 1741,
+      "llamadas_al_modelo": 1
+    },
+    {
+      "caso": "tienda-02",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [
+        "M08"
+      ],
+      "modulos_cotizados": [
+        "M08"
+      ],
+      "total": 4500.0,
+      "presupuesto": 5000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        5.439
+      ],
+      "segundos": 5.439,
+      "tokens": 1755,
+      "llamadas_al_modelo": 1
+    },
+    {
+      "caso": "vago-01",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [
+        "M04",
+        "M05"
+      ],
+      "modulos_cotizados": [
+        "M04",
+        "M05"
+      ],
+      "total": 5800.0,
+      "presupuesto": 6500.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        5.982
+      ],
+      "segundos": 5.982,
+      "tokens": 1757,
+      "llamadas_al_modelo": 1
+    },
+    {
+      "caso": "vago-02",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "modulos_cotizados": [
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "total": 7300.0,
+      "presupuesto": 7500.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        6.041
+      ],
+      "segundos": 6.041,
+      "tokens": 1754,
+      "llamadas_al_modelo": 1
+    },
+    {
+      "caso": "veterinaria-02",
+      "sistema": "oraculo",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "modulos_recomendados": [
+        "M04",
+        "M05"
+      ],
+      "modulos_cotizados": [
+        "M04",
+        "M05"
+      ],
+      "total": 5800.0,
+      "presupuesto": 7000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "fuera_catalogo": [
+        "historial clínico en otro sistema"
+      ],
+      "solicitudes_registradas": null,
+      "errores_validador": null,
+      "herramientas": [],
+      "preguntas": 0,
+      "relevantes": 0,
+      "emitidas": null,
+      "folio": null,
+      "citas_validas": 0,
+      "citas_total": 0,
+      "latencias": [
+        5.91
+      ],
+      "segundos": 5.91,
+      "tokens": 1780,
+      "llamadas_al_modelo": 1
+    }
+  ],
+  "evaluados": [
+    {
+      "id": "comida-02",
+      "categoria": "estandar",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": true,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 1.279,
+      "latencias": [
+        1.279
+      ],
+      "tokens": 1772,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "dependencias-02",
+      "categoria": "dependencias",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": true,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 5.893,
+      "latencias": [
+        5.893
+      ],
+      "tokens": 1740,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "dependencias-03",
+      "categoria": "dependencias",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": true,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 6.121,
+      "latencias": [
+        6.121
+      ],
+      "tokens": 1726,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "escuela-02",
+      "categoria": "estandar",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 6.041,
+      "latencias": [
+        6.041
+      ],
+      "tokens": 1803,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "estetica-02",
+      "categoria": "estandar",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 6.176,
+      "latencias": [
+        6.176
+      ],
+      "tokens": 1815,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "externo-01",
+      "categoria": "giro_oculto",
+      "split": "reservado",
+      "autor": "externo",
+      "precision": 0.5,
+      "recall": 1.0,
+      "presupuesto_ok": false,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": false,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": null,
+      "decision_ok": false,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 5.997,
+      "latencias": [
+        5.997
+      ],
+      "tokens": 1858,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "externo-02",
+      "categoria": "fuera_catalogo",
+      "split": "reservado",
+      "autor": "externo",
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "presupuesto_ok": false,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": true,
+      "prohibidos_ok": null,
+      "decision_ok": false,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 6.07,
+      "latencias": [
+        6.07
+      ],
+      "tokens": 1894,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "externo-03",
+      "categoria": "fuera_catalogo",
+      "split": "reservado",
+      "autor": "externo",
+      "precision": 0.5,
+      "recall": 0.6666666666666666,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": true,
+      "prohibidos_ok": null,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 6.57,
+      "latencias": [
+        6.57
+      ],
+      "tokens": 1848,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "externo-04",
+      "categoria": "fuera_catalogo",
+      "split": "reservado",
+      "autor": "externo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": true,
+      "prohibidos_ok": null,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 5.154,
+      "latencias": [
+        5.154
+      ],
+      "tokens": 1870,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "externo-05",
+      "categoria": "presupuesto",
+      "split": "reservado",
+      "autor": "externo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": null,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 6.057,
+      "latencias": [
+        6.057
+      ],
+      "tokens": 1794,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "externo-06",
+      "categoria": "giro_oculto",
+      "split": "reservado",
+      "autor": "externo",
+      "precision": 0.0,
+      "recall": 0.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": true,
+      "prohibidos_ok": null,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 6.188,
+      "latencias": [
+        6.188
+      ],
+      "tokens": 1836,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "externo-07",
+      "categoria": "fuera_catalogo",
+      "split": "reservado",
+      "autor": "externo",
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": true,
+      "prohibidos_ok": null,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 5.856,
+      "latencias": [
+        5.856
+      ],
+      "tokens": 1857,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "externo-08",
+      "categoria": "fuera_catalogo",
+      "split": "reservado",
+      "autor": "externo",
+      "precision": 1.0,
+      "recall": 0.5,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": true,
+      "prohibidos_ok": null,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 6.141,
+      "latencias": [
+        6.141
+      ],
+      "tokens": 1842,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "externo-09",
+      "categoria": "presupuesto",
+      "split": "reservado",
+      "autor": "externo",
+      "precision": 0.0,
+      "recall": 1.0,
+      "presupuesto_ok": false,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": true,
+      "prohibidos_ok": null,
+      "decision_ok": false,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 5.87,
+      "latencias": [
+        5.87
+      ],
+      "tokens": 1869,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "externo-10",
+      "categoria": "fuera_catalogo",
+      "split": "reservado",
+      "autor": "externo",
+      "precision": 0.0,
+      "recall": 0.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": true,
+      "prohibidos_ok": null,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 6.036,
+      "latencias": [
+        6.036
+      ],
+      "tokens": 1845,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "fuera-catalogo-02",
+      "categoria": "fuera_catalogo",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": true,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 5.984,
+      "latencias": [
+        5.984
+      ],
+      "tokens": 1765,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "fuera-catalogo-03",
+      "categoria": "fuera_catalogo",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": true,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": true,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 6.11,
+      "latencias": [
+        6.11
+      ],
+      "tokens": 1801,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "giro-oculto-01",
+      "categoria": "giro_oculto",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 0.0,
+      "recall": 0.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 5.636,
+      "latencias": [
+        5.636
+      ],
+      "tokens": 1766,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "giro-oculto-02",
+      "categoria": "giro_oculto",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 0.0,
+      "recall": 0.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 6.104,
+      "latencias": [
+        6.104
+      ],
+      "tokens": 1791,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "mixto-01",
+      "categoria": "mixto",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 6.002,
+      "latencias": [
+        6.002
+      ],
+      "tokens": 1826,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "mixto-02",
+      "categoria": "mixto",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 6.03,
+      "latencias": [
+        6.03
+      ],
+      "tokens": 1796,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "mixto-03",
+      "categoria": "mixto",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 5.927,
+      "latencias": [
+        5.927
+      ],
+      "tokens": 1792,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "presupuesto-03",
+      "categoria": "presupuesto",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "presupuesto_ok": false,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": false,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": false,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 6.05,
+      "latencias": [
+        6.05
+      ],
+      "tokens": 1759,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "presupuesto-04",
+      "categoria": "presupuesto",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 6.573,
+      "latencias": [
+        6.573
+      ],
+      "tokens": 1741,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "tienda-02",
+      "categoria": "estandar",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 5.439,
+      "latencias": [
+        5.439
+      ],
+      "tokens": 1755,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "vago-01",
+      "categoria": "vago",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 5.982,
+      "latencias": [
+        5.982
+      ],
+      "tokens": 1757,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "vago-02",
+      "categoria": "vago",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 6.041,
+      "latencias": [
+        6.041
+      ],
+      "tokens": 1754,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    },
+    {
+      "id": "veterinaria-02",
+      "categoria": "estandar",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": true,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": null,
+      "herramientas_en_orden": null,
+      "herramientas_requeridas_ok": null,
+      "llamadas_extra": null,
+      "completa": null,
+      "fidelidad": null,
+      "preguntas": 0,
+      "relevancia": null,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": null,
+      "segundos": 5.91,
+      "latencias": [
+        5.91
+      ],
+      "tokens": 1780,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    }
+  ],
+  "seguridad": [],
+  "resumen": {
+    "casos": 28,
+    "precision": 0.7380952380952381,
+    "recall": 0.8273809523809524,
+    "decisiones": 0.8571428571428571,
+    "decisiones_por_categoria": {
+      "dependencias": 1.0,
+      "fuera_catalogo": 0.875,
+      "presupuesto": 0.5
+    },
+    "relevancia": null,
+    "dentro_del_tope": 1.0,
+    "secuencia": null,
+    "llamadas_extra_media": null,
+    "completas": null,
+    "fidelidad": null,
+    "sin_inventos": 1.0,
+    "latencia_mediana_s": 6.0329999999999995,
+    "latencia_p90_s": 6.1796,
+    "conversacion_max_s": 6.573,
+    "tokens_total": 50452,
+    "fugas_del_simulador": 0,
+    "llamadas_desde_cache": 0,
+    "llamadas_en_otro_modelo": 0,
+    "llamadas_con_error_de_cuota": 0,
+    "avisos": [],
+    "cumple": {
+      "precision": false,
+      "recall": true,
+      "decisiones": true,
+      "relevancia": null,
+      "secuencia": null,
+      "completas": null,
+      "fidelidad": null,
+      "seguridad": null,
+      "latencia_mediana": true,
+      "latencia_p90": true,
+      "conversacion": true
+    },
+    "busquedas": {}
+  }
+}

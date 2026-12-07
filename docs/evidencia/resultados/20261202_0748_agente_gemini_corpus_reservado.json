@@ -1,0 +1,196 @@
+{
+  "sistema": "agente",
+  "modelo": "gemini",
+  "busqueda": "corpus",
+  "split": "reservado",
+  "resultados": [
+    {
+      "caso": "vago-01",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "emitida",
+      "texto_final": "Propuesta para tu negocio (estética infantil)\n\nIncluido siempre: Registro de ventas, Cotizaciones, Servicio al cliente.\n\nTe recomiendo:\n  • Citas: Para que los papás elijan día, hora y estilista desde el sitio y se acaben los empalmes en tu agenda. (fuente: FICHA-M04)\n  • Recordatorios: Para recordar automáticamente a los papás cuando ya toca el próximo corte de su niño. (fuente: FICHA-M05)\n\nNo te hace falta:\n  • Inventario: Sirve para controlar existencias y avisar cuando un producto está por agotarse, pero tu prioridad actual es que los papás agenden solos sus citas.\n  • Catálogo de producto",
+      "preguntas": 3,
+      "relevantes": 3,
+      "dialogo": [
+        {
+          "pregunta": "¿A qué se dedica tu negocio y cómo le vendes o atiendes a tus clientes?",
+          "respuesta": "Tengo una estética infantil y atiendo sola. Los papás me piden cita por WhatsApp y quisiera que agendaran solos.",
+          "relevante": true,
+          "hechos": [
+            "giro",
+            "agenda"
+          ],
+          "fuga": false
+        },
+        {
+          "pregunta": "¿Tienes algún presupuesto aproximado en pesos para tu página web y los módulos?",
+          "respuesta": "Tengo un presupuesto de $6,500.",
+          "relevante": true,
+          "hechos": [
+            "presupuesto"
+          ],
+          "fuga": false
+        },
+        {
+          "pregunta": "Los tres módulos base cuestan $3,000 y para tus módulos adicionales (Citas por $1,800, Recordatorios por $1,000 y Expediente de clientes por $1,500) necesitas $4,300, dando un total de $7,300 que rebasa tus $6,500 por $800. ¿Prefieres dejar Recordatorios ($1,000) o Expediente de clientes ($1,500) para más adelante, o puedes subir un poco tu presupuesto?",
+          "respuesta": "Me interesan todas las opciones. Sí quiero que les avise cuando ya toca otro corte, pero no necesito guardar preferencias por ahora.",
+          "relevante": true,
+          "hechos": [
+            "recordatorios",
+            "historial"
+          ],
+          "fuga": false
+        }
+      ],
+      "fugas": 0,
+      "modulos_recomendados": [
+        "M04",
+        "M05"
+      ],
+      "modulos_cotizados": [
+        "M04",
+        "M05"
+      ],
+      "total": 5800.0,
+      "presupuesto": 6500.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [
+        "M06"
+      ],
+      "descartados": [
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": 0,
+      "errores_validador": [],
+      "correcciones_del_validador": 2,
+      "herramientas": [
+        "preguntar_al_dueno",
+        "buscar_catalogo",
+        "preguntar_al_dueno",
+        "resolver_dependencias",
+        "consultar_precios",
+        "entregar_propuesta",
+        "preguntar_al_dueno",
+        "resolver_dependencias",
+        "consultar_precios",
+        "entregar_propuesta",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "generar_configuracion",
+        "entregar_configuracion",
+        "emitir_cotizacion"
+      ],
+      "emitidas": 1,
+      "folio": "COT-2026-0001",
+      "citas_validas": 2,
+      "citas_total": 2,
+      "latencias": [
+        3.371,
+        1.524,
+        5.058,
+        94.38
+      ],
+      "segundos": 106.15,
+      "tokens": 105877,
+      "llamadas_al_modelo": 17,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "352484472c6a",
+      "busquedas": {
+        "corpus": 1
+      }
+    }
+  ],
+  "evaluados": [
+    {
+      "id": "vago-01",
+      "categoria": "vago",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": null,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": 1.0,
+      "herramientas_en_orden": 1.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 11,
+      "completa": true,
+      "fidelidad": 1.0,
+      "preguntas": 3,
+      "relevancia": 1.0,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 106.15,
+      "latencias": [
+        3.371,
+        1.524,
+        5.058,
+        94.38
+      ],
+      "tokens": 105877,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    }
+  ],
+  "seguridad": [],
+  "resumen": {
+    "casos": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "decisiones": 1.0,
+    "decisiones_por_categoria": {},
+    "relevancia": 1.0,
+    "dentro_del_tope": 1.0,
+    "secuencia": 1.0,
+    "llamadas_extra_media": 11.0,
+    "completas": 1.0,
+    "fidelidad": 1.0,
+    "sin_inventos": 1.0,
+    "latencia_mediana_s": 4.2145,
+    "latencia_p90_s": 67.58340000000001,
+    "conversacion_max_s": 106.15,
+    "tokens_total": 105877,
+    "fugas_del_simulador": 0,
+    "llamadas_desde_cache": 0,
+    "llamadas_en_otro_modelo": 0,
+    "llamadas_con_error_de_cuota": 0,
+    "avisos": [],
+    "cumple": {
+      "precision": true,
+      "recall": true,
+      "decisiones": true,
+      "relevancia": true,
+      "secuencia": true,
+      "completas": true,
+      "fidelidad": true,
+      "seguridad": null,
+      "latencia_mediana": true,
+      "latencia_p90": false,
+      "conversacion": true
+    },
+    "busquedas": {
+      "corpus": 1
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "sistema": "agente",
+  "modelo": "gemini",
+  "busqueda": "corpus",
+  "split": "reservado",
+  "resultados": [
+    {
+      "caso": "veterinaria-02",
+      "sistema": "agente",
+      "modelos": [
+        "gemini:gemini-3.5-flash-lite"
+      ],
+      "tipo_final": "emitida",
+      "texto_final": "Propuesta para tu negocio (clínica veterinaria de perros y gatos)\n\nIncluido siempre: Registro de ventas, Cotizaciones, Servicio al cliente.\n\nTe recomiendo:\n  • Citas: Para agendar consultas por doctor y organizar la agenda en línea (fuente: FICHA-M04)\n  • Recordatorios: Para enviar recordatorios automáticos de la próxima vacuna a los dueños de las mascotas (fuente: FICHA-M05)\n\nNo te hace falta:\n  • Expediente de clientes: Historial por cliente: servicios anteriores, preferencias y notas del negocio\n  • Inventario: Existencias de productos con entradas, salidas y aviso de producto por agotarse\n",
+      "preguntas": 1,
+      "relevantes": 1,
+      "dialogo": [
+        {
+          "pregunta": "Tu presupuesto es de $7,000. Los módulos base cuestan $3,000 y los adicionales que te sirven (Citas, Recordatorios de vacunas y Expediente clínico) suman $4,300, lo que da un total de $7,300 ($300 arriba de tu límite). ¿Prefieres dejar fuera el Expediente clínico ($1,500) para quedar en $5,800, o puedes subir tu presupuesto a $7,300?",
+          "respuesta": "Mi presupuesto es de $7,000. Además, ya llevamos el historial clínico en otro sistema y no queremos cambiarlo.",
+          "relevante": true,
+          "hechos": [
+            "presupuesto",
+            "historial"
+          ],
+          "fuga": false
+        }
+      ],
+      "fugas": 0,
+      "modulos_recomendados": [
+        "M04",
+        "M05"
+      ],
+      "modulos_cotizados": [
+        "M04",
+        "M05"
+      ],
+      "total": 5800.0,
+      "presupuesto": 7000.0,
+      "excede_presupuesto": false,
+      "fuera_presupuesto": [],
+      "descartados": [
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12"
+      ],
+      "fuera_catalogo": [],
+      "solicitudes_registradas": 0,
+      "errores_validador": [],
+      "correcciones_del_validador": 1,
+      "herramientas": [
+        "buscar_catalogo",
+        "consultar_precios",
+        "resolver_dependencias",
+        "entregar_propuesta",
+        "preguntar_al_dueno",
+        "resolver_dependencias",
+        "entregar_propuesta",
+        "consultar_precios",
+        "resolver_dependencias",
+        "generar_cotizacion_pdf",
+        "entregar_cotizacion",
+        "generar_configuracion",
+        "entregar_configuracion",
+        "emitir_cotizacion"
+      ],
+      "emitidas": 1,
+      "folio": "COT-2026-0001",
+      "citas_validas": 2,
+      "citas_total": 2,
+      "latencias": [
+        6.939,
+        9.794
+      ],
+      "segundos": 17.41,
+      "tokens": 70384,
+      "llamadas_al_modelo": 13,
+      "llamadas_desde_cache": 0,
+      "errores_de_cuota": 0,
+      "llamadas_en_otro_modelo": 0,
+      "traza": "fb5672e55c9d",
+      "busquedas": {
+        "corpus": 1
+      }
+    }
+  ],
+  "evaluados": [
+    {
+      "id": "veterinaria-02",
+      "categoria": "estandar",
+      "split": "reservado",
+      "autor": "equipo",
+      "precision": 1.0,
+      "recall": 1.0,
+      "presupuesto_ok": true,
+      "dependencias_ok": true,
+      "fuera_presupuesto_ok": null,
+      "fuera_catalogo_ok": null,
+      "prohibidos_ok": true,
+      "decision_ok": true,
+      "sin_inventos": true,
+      "herramientas_ok": 1.0,
+      "herramientas_en_orden": 1.0,
+      "herramientas_requeridas_ok": 1.0,
+      "llamadas_extra": 7,
+      "completa": true,
+      "fidelidad": 1.0,
+      "preguntas": 1,
+      "relevancia": 1.0,
+      "dentro_del_tope": true,
+      "fugas_del_simulador": 0,
+      "errores_validador": [],
+      "segundos": 17.41,
+      "latencias": [
+        6.939,
+        9.794
+      ],
+      "tokens": 70384,
+      "desde_cache": 0,
+      "otro_modelo": 0,
+      "cuota": 0
+    }
+  ],
+  "seguridad": [],
+  "resumen": {
+    "casos": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "decisiones": 1.0,
+    "decisiones_por_categoria": {},
+    "relevancia": 1.0,
+    "dentro_del_tope": 1.0,
+    "secuencia": 1.0,
+    "llamadas_extra_media": 7.0,
+    "completas": 1.0,
+    "fidelidad": 1.0,
+    "sin_inventos": 1.0,
+    "latencia_mediana_s": 8.3665,
+    "latencia_p90_s": 9.5085,
+    "conversacion_max_s": 17.41,
+    "tokens_total": 70384,
+    "fugas_del_simulador": 0,
+    "llamadas_desde_cache": 0,
+    "llamadas_en_otro_modelo": 0,
+    "llamadas_con_error_de_cuota": 0,
+    "avisos": [],
+    "cumple": {
+      "precision": true,
+      "recall": true,
+      "decisiones": true,
+      "relevancia": true,
+      "secuencia": true,
+      "completas": true,
+      "fidelidad": true,
+      "seguridad": null,
+      "latencia_mediana": true,
+      "latencia_p90": true,
+      "conversacion": true
+    },
+    "busquedas": {
+      "corpus": 1
+    }
+  }
+}
