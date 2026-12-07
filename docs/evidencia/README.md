@@ -2,7 +2,7 @@
 
 Copia de los resultados y las trazas que sustentan las cifras del PDF. En el flujo normal, `outputs/` no se sube a GitHub (está en `.gitignore`); estos archivos se copiaron a mano para que quien revise pueda verlos sin volver a correr nada.
 
-Revisados antes de subirlos: sin llaves de API, sin correos, sin teléfonos ni rutas del equipo. Los casos son sintéticos o redactados por personas ajenas sin datos personales.
+Revisados antes de subirlos: sin llaves de API, sin correos y sin teléfonos. Los casos son sintéticos o redactados por personas ajenas sin datos personales. Las trazas conservan las rutas de salida de la computadora donde corrió el equipo (por ejemplo `D:\DAI_proyecto\outputs\...`), que no son datos personales.
 
 ## `resultados/` (salida de `python -m eval.run_eval`)
 
