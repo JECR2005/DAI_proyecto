@@ -2,7 +2,7 @@
 
 Agente consultor que entrevista al dueño de un negocio pequeño, le recomienda los módulos web que le convienen según su giro, su presupuesto y las dependencias entre módulos, y emite la cotización con folio. Caso principal: una **estética infantil** cuya dueña real probó el prototipo.
 
-Proyecto final de **Desarrollo de Agentes Inteligentes** (Instituto Tecnológico de Ciudad Madero), D. C. C. Alejandro Estrada Padilla. Entrega: jueves 3 de diciembre de 2026; presentación: lunes 7 de diciembre. El código evaluado y entregado está en la etiqueta [`v1.1`](https://github.com/JECR2005/DAI_proyecto/releases/tag/v1.1).
+Proyecto final de **Desarrollo de Agentes Inteligentes** (Instituto Tecnológico de Ciudad Madero), D. C. C. Alejandro Estrada Padilla. Entrega: antes de las 23:59 del jueves 10 de diciembre de 2026; presentación: viernes 11 de diciembre (8:27 a 8:49). La versión que se califica es la etiqueta [`entrega-final`](https://github.com/JECR2005/DAI_proyecto/tree/entrega-final); `v1.1` es la versión anterior, con la corrida final de la evaluación.
 
 | Integrante | Área | Apoyo |
 | --- | --- | --- |
